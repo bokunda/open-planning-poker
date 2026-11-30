@@ -30,7 +30,7 @@
   "homepage": "https://github.com/themesberg/landwind#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "marked": "^18.2.1",
+    "marked": "^18.3.0",
     "tailwindcss": "^4.3.5"
   }
 }
