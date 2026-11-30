@@ -14,7 +14,7 @@
     <PackageVersion Include="HotChocolate.AspNetCore" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.Fusion.AspNetCore" Version="16.7.7" />
+    <PackageVersion Include="HotChocolate.Fusion.AspNetCore" Version="16.7.8" />
     <PackageVersion Include="HotChocolate.Types" Version="16.7.7" />
     <PackageVersion Include="MediatR" Version="12.4.1" />
     <PackageVersion Include="MediatR.Contracts" Version="2.0.1" />
