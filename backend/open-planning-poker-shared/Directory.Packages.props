@@ -5,14 +5,14 @@
   <ItemGroup>
     <PackageVersion Include="HotChocolate" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Abstractions" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.7.7" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.7.8" />
+    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.7.8" />
+    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.7.8" />
     <PackageVersion Include="HotChocolate.Diagnostics" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Execution.Abstractions" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Subscriptions.Redis" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.Types" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.Types.Analyzers" Version="16.7.7" />
+    <PackageVersion Include="HotChocolate.Types" Version="16.7.8" />
+    <PackageVersion Include="HotChocolate.Types.Analyzers" Version="16.7.8" />
     <PackageVersion Include="HotChocolate.Utilities" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Validation" Version="16.7.7" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.23" />
