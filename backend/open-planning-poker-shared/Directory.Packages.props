@@ -5,23 +5,23 @@
   <ItemGroup>
     <PackageVersion Include="HotChocolate" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Abstractions" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.7.7" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.8.2" />
     <PackageVersion Include="HotChocolate.Diagnostics" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Execution.Abstractions" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Subscriptions.Redis" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.Types" Version="16.7.7" />
-    <PackageVersion Include="HotChocolate.Types.Analyzers" Version="16.7.7" />
+    <PackageVersion Include="HotChocolate.Types" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate.Types.Analyzers" Version="16.8.2" />
     <PackageVersion Include="HotChocolate.Utilities" Version="16.7.7" />
     <PackageVersion Include="HotChocolate.Validation" Version="16.7.7" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.23" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="9.10.0" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.23" />
     <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
-    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
   </ItemGroup>
