@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.0] — 2026-12-18
+
+New website guides for estimation, Slack, Microsoft Teams and retros, a blog feed, and fixes that help search engines index the right pages.
+
+### Added
+- **Website guides**: story points vs hours, Fibonacci estimation, backlog refinement, planning poker in Slack (`/poker`) and in Microsoft Teams, and sprint retrospective templates, in English, Serbian and German
+- **Longer pages** for Jira (story point fields, JQL examples, the comment saved with the estimate), GitHub, Linear, Azure DevOps, magic estimation, sprint planning, Scrum estimation for beginners, remote planning poker and the tools comparison, each with a short FAQ
+- **"Beyond the vote"** on the home page: integrations, Slack and Teams, magic estimation, capacity and retros, organizations and the public API at a glance. Integrations and Blog are in the header
+- **Blog feed** in Atom format for each language: `/blog/feed.xml`, `/sr/blog/feed.xml` and `/de/blog/feed.xml`
+
+### Fixed
+- Game rooms, team rooms, retros and session recaps are no longer offered to search engines; only the app's entry pages (`/`, `/game`, `/team`, `/org`) are, and those have a correct canonical link
+- The 404 page had two contradicting robots tags, and the servers sent an "index" header even on 404 pages; the internal API and monitoring hosts now send "noindex"
+- New pages are reported to Bing and other IndexNow search engines after each deploy; before, the key file was missing and the reports were rejected
+- Shorter page titles and descriptions, so search results no longer cut them off
+
+### Developers
+- `Microsoft.Bcl.Cryptography` is pinned to 10.0.16 in the Game Engine, the gateway and `OpenPlanningPoker.Shared` (GHSA-jhxf-6qff-p2jg, comes in through JwtBearer). `OpenPlanningPoker.Shared` 1.2.1 has the fix; the services keep 1.1.0
+- The deploy workflows take the optional `INDEX_NOW` secret; the website build writes the key file and the workflows submit the sitemap URLs to `api.indexnow.org`
+- The app's `/sitemap.xml` (Game Engine) lists `/`, `/game`, `/team` and `/org` and has no `lastmod`
+- Website JSON-LD: `@id` and `mainEntityOfPage` on every article, `BlogPosting` for blog posts, no `HowTo`; the app's `WebApplication` links to the website's organization
+
 ## [3.9.0] — 2026-11-27
 
 See who changed what in the room, the team room and the organization, with the app on Angular 22 and the backend on Hot Chocolate 16.

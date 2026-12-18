@@ -1,4 +1,27 @@
-<div class="changelog-content"><h2>[3.9.0] — 2026-11-27</h2>
+<div class="changelog-content"><h2>[3.10.0] — 2026-12-18</h2>
+<p>New website guides for estimation, Slack, Microsoft Teams and retros, a blog feed, and fixes that help search engines index the right pages.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Website guides</strong>: story points vs hours, Fibonacci estimation, backlog refinement, planning poker in Slack (<code>/poker</code>) and in Microsoft Teams, and sprint retrospective templates, in English, Serbian and German</li>
+<li><strong>Longer pages</strong> for Jira (story point fields, JQL examples, the comment saved with the estimate), GitHub, Linear, Azure DevOps, magic estimation, sprint planning, Scrum estimation for beginners, remote planning poker and the tools comparison, each with a short FAQ</li>
+<li><strong>&quot;Beyond the vote&quot;</strong> on the home page: integrations, Slack and Teams, magic estimation, capacity and retros, organizations and the public API at a glance. Integrations and Blog are in the header</li>
+<li><strong>Blog feed</strong> in Atom format for each language: <code>/blog/feed.xml</code>, <code>/sr/blog/feed.xml</code> and <code>/de/blog/feed.xml</code></li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Game rooms, team rooms, retros and session recaps are no longer offered to search engines; only the app&#39;s entry pages (<code>/</code>, <code>/game</code>, <code>/team</code>, <code>/org</code>) are, and those have a correct canonical link</li>
+<li>The 404 page had two contradicting robots tags, and the servers sent an &quot;index&quot; header even on 404 pages; the internal API and monitoring hosts now send &quot;noindex&quot;</li>
+<li>New pages are reported to Bing and other IndexNow search engines after each deploy; before, the key file was missing and the reports were rejected</li>
+<li>Shorter page titles and descriptions, so search results no longer cut them off</li>
+</ul>
+<h3>Developers</h3>
+<ul>
+<li><code>Microsoft.Bcl.Cryptography</code> is pinned to 10.0.16 in the Game Engine, the gateway and <code>OpenPlanningPoker.Shared</code> (GHSA-jhxf-6qff-p2jg, comes in through JwtBearer). <code>OpenPlanningPoker.Shared</code> 1.2.1 has the fix; the services keep 1.1.0</li>
+<li>The deploy workflows take the optional <code>INDEX_NOW</code> secret; the website build writes the key file and the workflows submit the sitemap URLs to <code>api.indexnow.org</code></li>
+<li>The app&#39;s <code>/sitemap.xml</code> (Game Engine) lists <code>/</code>, <code>/game</code>, <code>/team</code> and <code>/org</code> and has no <code>lastmod</code></li>
+<li>Website JSON-LD: <code>@id</code> and <code>mainEntityOfPage</code> on every article, <code>BlogPosting</code> for blog posts, no <code>HowTo</code>; the app&#39;s <code>WebApplication</code> links to the website&#39;s organization</li>
+</ul>
+<h2>[3.9.0] — 2026-11-27</h2>
 <p>See who changed what in the room, the team room and the organization, with the app on Angular 22 and the backend on Hot Chocolate 16.</p>
 <h3>Added</h3>
 <ul>

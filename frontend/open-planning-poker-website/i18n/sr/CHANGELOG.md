@@ -6,6 +6,28 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.0.0/), a verzije
 
 ## [Neobjavljeno]
 
+## [3.10.0] — 2026-12-18
+
+Novi vodiči na sajtu o proceni, Slacku, Microsoft Teamsu i retrospektivama, feed bloga i ispravke koje pomažu pretraživačima da indeksiraju prave stranice.
+
+### Dodato
+- **Vodiči na sajtu**: story poeni naspram sati, procena Fibonačijevim nizom, refinement backloga, planning poker u Slacku (`/poker`) i u Microsoft Teamsu i šabloni za sprint retrospektivu, na engleskom, srpskom i nemačkom
+- **Duže stranice** za Jiru (polja za story poene, primeri JQL-a, komentar koji se čuva uz procenu), GitHub, Linear, Azure DevOps, magic estimation, planiranje sprinta, Scrum procenu za početnike, planning poker na daljinu i poređenje alata, svaka sa kratkim pitanjima i odgovorima
+- **„Više od glasanja”** na početnoj strani: integracije, Slack i Teams, magic estimation, kapacitet i retrospektive, organizacije i javni API na jednom mestu. Integracije i Blog su u zaglavlju
+- **Feed bloga** u Atom formatu za svaki jezik: `/blog/feed.xml`, `/sr/blog/feed.xml` i `/de/blog/feed.xml`
+
+### Ispravljeno
+- Sobe za igru, sobe timova, retrospektive i rezimei sesija se više ne nude pretraživačima; nude se samo ulazne stranice aplikacije (`/`, `/game`, `/team`, `/org`), i one imaju ispravan canonical link
+- Stranica 404 je imala dve suprotne robots oznake, a serveri su slali zaglavlje „index” i na stranicama 404; interni API i nadzor sada šalju „noindex”
+- Nove stranice se posle svakog deploya prijavljuju Bingu i drugim IndexNow pretraživačima; ranije je fajl sa ključem nedostajao i prijave su odbijane
+- Kraći naslovi i opisi stranica, pa ih rezultati pretrage više ne seku
+
+### Za programere
+- `Microsoft.Bcl.Cryptography` je fiksiran na 10.0.16 u Game Engineu, gatewayu i `OpenPlanningPoker.Shared` (GHSA-jhxf-6qff-p2jg, stiže preko JwtBearera). `OpenPlanningPoker.Shared` 1.2.1 ima ispravku; servisi ostaju na 1.1.0
+- Deploy workflowi primaju opcioni secret `INDEX_NOW`; build sajta upisuje fajl sa ključem, a workflowi šalju URL-ove iz sitemapa na `api.indexnow.org`
+- `/sitemap.xml` aplikacije (Game Engine) navodi `/`, `/game`, `/team` i `/org` i nema `lastmod`
+- JSON-LD sajta: `@id` i `mainEntityOfPage` na svakom članku, `BlogPosting` za blog, bez `HowTo`; `WebApplication` aplikacije je povezan sa organizacijom sa sajta
+
 ## [3.9.0] — 2026-11-27
 
 Vidi ko je šta promenio u sobi, sobi tima i organizaciji, uz aplikaciju na Angularu 22 i backend na Hot Chocolate 16.

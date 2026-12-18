@@ -6,6 +6,28 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 
 ## [Unveröffentlicht]
 
+## [3.10.0] — 2026-12-18
+
+Neue Leitfäden auf der Website zu Schätzung, Slack, Microsoft Teams und Retros, ein Blog-Feed und Korrekturen, damit Suchmaschinen die richtigen Seiten indexieren.
+
+### Hinzugefügt
+- **Leitfäden auf der Website**: Story Points vs. Stunden, Schätzen mit Fibonacci, Backlog Refinement, Planning Poker in Slack (`/poker`) und in Microsoft Teams sowie Vorlagen für Sprint-Retrospektiven, auf Englisch, Serbisch und Deutsch
+- **Ausführlichere Seiten** für Jira (Story-Point-Felder, JQL-Beispiele, der mit der Schätzung gespeicherte Kommentar), GitHub, Linear, Azure DevOps, Magic Estimation, Sprintplanung, Scrum-Schätzung für Einsteiger, Remote Planning Poker und den Tool-Vergleich, jeweils mit kurzen FAQ
+- **„Mehr als abstimmen“** auf der Startseite: Integrationen, Slack und Teams, Magic Estimation, Kapazität und Retros, Organisationen und die öffentliche API auf einen Blick. Integrationen und Blog stehen in der Kopfzeile
+- **Blog-Feed** im Atom-Format für jede Sprache: `/blog/feed.xml`, `/sr/blog/feed.xml` und `/de/blog/feed.xml`
+
+### Behoben
+- Spielräume, Teamräume, Retros und Sitzungsrückblicke werden Suchmaschinen nicht mehr angeboten; nur die Einstiegsseiten der App (`/`, `/game`, `/team`, `/org`), und die haben einen korrekten Canonical-Link
+- Die 404-Seite hatte zwei widersprüchliche Robots-Tags, und die Server schickten auch auf 404-Seiten einen „index“-Header; die internen API- und Monitoring-Hosts schicken jetzt „noindex“
+- Neue Seiten werden nach jedem Deploy an Bing und andere IndexNow-Suchmaschinen gemeldet; vorher fehlte die Schlüsseldatei und die Meldungen wurden abgelehnt
+- Kürzere Seitentitel und Beschreibungen, damit Suchergebnisse sie nicht mehr abschneiden
+
+### Für Entwickler
+- `Microsoft.Bcl.Cryptography` ist in Game Engine, Gateway und `OpenPlanningPoker.Shared` auf 10.0.16 festgelegt (GHSA-jhxf-6qff-p2jg, kommt über JwtBearer). `OpenPlanningPoker.Shared` 1.2.1 enthält die Korrektur; die Dienste bleiben auf 1.1.0
+- Die Deploy-Workflows nehmen das optionale Secret `INDEX_NOW`; der Website-Build schreibt die Schlüsseldatei, und die Workflows senden die Sitemap-URLs an `api.indexnow.org`
+- Die `/sitemap.xml` der App (Game Engine) listet `/`, `/game`, `/team` und `/org` und hat kein `lastmod`
+- JSON-LD der Website: `@id` und `mainEntityOfPage` in jedem Artikel, `BlogPosting` für Blogbeiträge, kein `HowTo`; die `WebApplication` der App verweist auf die Organisation der Website
+
 ## [3.9.0] — 2026-11-27
 
 Sieh, wer was im Raum, im Teamraum und in der Organisation geändert hat, mit der App auf Angular 22 und dem Backend auf Hot Chocolate 16.
