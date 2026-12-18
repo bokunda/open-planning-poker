@@ -6,7 +6,7 @@ import json
 SITE = "https://openplanningpoker.com"
 APP = "https://app.openplanningpoker.com"
 LANG_CODE = {"en": "en", "sr": "sr-Latn", "de": "de"}
-OG_LOCALE = {"en": None, "sr": "sr_RS", "de": "de_DE"}
+OG_LOCALE = {"en": "en_US", "sr": "sr_RS", "de": "de_DE"}
 
 UI = {
     "en": {"home": "Home", "more": "Related pages", "faq": "Questions", "updated": "Last updated",
@@ -41,16 +41,19 @@ def render(slug, lang, p, related, date, kind="WebPage"):
     ui = UI[lang]
     url = f"{SITE}{prefix(lang)}{slug}/"
     esc = html.escape
+    is_article = kind in ("Article", "BlogPosting")
     graph = [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": ui["home"], "item": f"{SITE}{prefix(lang)}"},
             {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url},
         ]},
-        {"@type": kind, "name": p["title"], "headline": p["title"], "description": p["description"], "url": url,
-         "dateModified": date, "inLanguage": LANG_CODE[lang], "publisher": {"@id": f"{SITE}/#org"}},
+        {"@type": kind, "@id": f"{url}#{'article' if is_article else 'page'}", "name": p["title"], "headline": p["title"],
+         "description": p["description"], "url": url, "dateModified": date, "inLanguage": LANG_CODE[lang],
+         "publisher": {"@id": f"{SITE}/#org"}},
     ]
-    if kind == "Article":
-        graph[1]["datePublished"] = date
+    if is_article:
+        graph[1]["datePublished"] = p.get("datePublished", date)
+        graph[1]["mainEntityOfPage"] = {"@type": "WebPage", "@id": url}
         graph[1]["image"] = f"{SITE}/images/og-card.png"
         graph[1]["author"] = {"@type": "Organization", "name": "Open Planning Poker", "url": SITE}
         del graph[1]["name"]
@@ -59,16 +62,13 @@ def render(slug, lang, p, related, date, kind="WebPage"):
     if p.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
-    if p.get("howto"):
-        h = p["howto"]
-        graph.append({"@type": "HowTo", "name": h["name"], "inLanguage": LANG_CODE[lang], "totalTime": h.get("time", "PT10M"),
-                      "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": t} for i, (n, t) in enumerate(h["steps"])]})
     if p.get("app"):
         graph.append({"@type": "SoftwareApplication", "name": p["app"], "applicationCategory": "BusinessApplication",
                       "operatingSystem": "Web browser", "url": url, "isAccessibleForFree": True,
-                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": f"{SITE}/#org"}})
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": f"{SITE}/#org"}})
     ld = {"@context": "https://schema.org", "@graph": graph}
-    og_locale = f'\n    <meta property="og:locale" content="{OG_LOCALE[lang]}">' if OG_LOCALE[lang] else ""
+    og_locale = f'\n    <meta property="og:locale" content="{OG_LOCALE[lang]}">'
+    meta_title = p.get("metaTitle", f"{p['title']} | Open Planning Poker")
 
     faq_html = ""
     if p.get("faq"):
@@ -85,22 +85,24 @@ def render(slug, lang, p, related, date, kind="WebPage"):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{esc(p['title'])} | Open Planning Poker</title>
+    <title>{esc(meta_title)}</title>
     <meta name="description" content="{esc(p['description'])}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="{url}">
-    <meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">
+    <meta property="og:type" content="{'article' if is_article else 'website'}">
     <meta property="og:url" content="{url}">{og_locale}
     <meta property="og:title" content="{esc(p['title'])}">
     <meta property="og:description" content="{esc(p['description'])}">
     <meta property="og:image" content="{SITE}/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{esc(p['title'])}">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{esc(p['title'])}">
     <meta name="twitter:description" content="{esc(p['description'])}">
     <meta name="twitter:image" content="{SITE}/images/og-card.png">
+    <meta name="twitter:image:alt" content="{esc(p['title'])}">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}

@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan | Open Planning Poker</title>
-    <meta name="description" content="Plane einen Sprint mit den Zahlen deines Teams: verfügbare Tage jedes Mitglieds, ein Punkte-Budget aus vergangenen Sprints, die passenden Tickets und das Verschieben in einen Jira-Sprint. Kostenlos und Open Source.">
+    <title>Kostenloses Sprint-Planungstool | Open Planning Poker</title>
+    <meta name="description" content="Plane Sprints mit echten Teamzahlen: verfügbare Tage, Punkte-Budget aus der Velocity, Ticketauswahl und Übergabe in einen Jira-Sprint.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/de/sprint-planning-tool/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/de/sprint-planning-tool/">
     <meta property="og:locale" content="de_DE">
     <meta property="og:title" content="Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan">
-    <meta property="og:description" content="Plane einen Sprint mit den Zahlen deines Teams: verfügbare Tage jedes Mitglieds, ein Punkte-Budget aus vergangenen Sprints, die passenden Tickets und das Verschieben in einen Jira-Sprint. Kostenlos und Open Source.">
+    <meta property="og:description" content="Plane Sprints mit echten Teamzahlen: verfügbare Tage, Punkte-Budget aus der Velocity, Ticketauswahl und Übergabe in einen Jira-Sprint.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan">
-    <meta name="twitter:description" content="Plane einen Sprint mit den Zahlen deines Teams: verfügbare Tage jedes Mitglieds, ein Punkte-Budget aus vergangenen Sprints, die passenden Tickets und das Verschieben in einen Jira-Sprint. Kostenlos und Open Source.">
+    <meta name="twitter:description" content="Plane Sprints mit echten Teamzahlen: verfügbare Tage, Punkte-Budget aus der Velocity, Ticketauswahl und Übergabe in einen Jira-Sprint.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,15 +46,20 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/de/sprint-planning-tool/#article",
       "headline": "Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan",
-      "description": "Plane einen Sprint mit den Zahlen deines Teams: verfügbare Tage jedes Mitglieds, ein Punkte-Budget aus vergangenen Sprints, die passenden Tickets und das Verschieben in einen Jira-Sprint. Kostenlos und Open Source.",
+      "description": "Plane Sprints mit echten Teamzahlen: verfügbare Tage, Punkte-Budget aus der Velocity, Ticketauswahl und Übergabe in einen Jira-Sprint.",
       "url": "https://openplanningpoker.com/de/sprint-planning-tool/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "de",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
       },
-      "datePublished": "2026-11-21",
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/de/sprint-planning-tool/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
@@ -61,34 +68,31 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "So planst du einen Sprint mit den Zahlen deines Teams",
-      "inLanguage": "de",
-      "totalTime": "PT10M",
-      "step": [
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Schätzen",
-          "text": "Schätze die Kandidaten-Tickets mit Planning Poker oder dem Sortier-Board."
+          "@type": "Question",
+          "name": "Warum nutzt das Budget nur die letzten drei Sprints statt zehn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Teams und Codebasis verändern sich. Die jüngsten drei Sprints bilden die aktuelle Lieferfähigkeit deutlich genauer ab als alte Quartalswerte."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Kapazität festlegen",
-          "text": "Trag die Sprint-Länge und die verfügbaren Tage jedes Mitglieds ein."
+          "@type": "Question",
+          "name": "Sollten wir das vorgeschlagene Punkte-Budget immer zu 100 % ausschöpfen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Versteht das Budget als Obergrenze, nicht als Pflichtquote. Bei neuen Technologien oder hoher Unsicherheit sorgen 10–15 % Puffer für verlässliche Sprints."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Budget holen",
-          "text": "Nutze die Punkte pro Personentag der letzten Sprints oder ihren Durchschnitt."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Tickets wählen",
-          "text": "Wähle die passenden Tickets und kopiere den Plan oder verschiebe ihn in einen Jira-Sprint."
+          "@type": "Question",
+          "name": "Brauchen Teammitglieder dafür Benutzerkonten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Team-Räume funktionieren ohne E-Mail-Registrierung; alle treten über einen geteilten Link bei."
+          }
         }
       ]
     }
@@ -109,26 +113,38 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan</h1>
-        <p class="mt-5 text-lg leading-relaxed">Ein Sprint-Plan ist eine Vermutung über die Zukunft. Sie wird besser, wenn sie davon ausgeht, was das Team wirklich geschafft hat und wer diesmal da ist.</p>
+        <p class="mt-5 text-lg leading-relaxed">Überladene Sprints scheitern oft schon an Tag eins, weil mit der Bestmarke des Vormonats geplant wird — ohne Urlaub, Feiertage und Bereitschaft abzuziehen. Ein kapazitätsbasiertes Budget hält Sprint-Ziele realistisch.</p>
 
         <div class="guide mt-10">
-<h2>Von Schätzungen zum Plan</h2>
+<h2>Von Schätzungen zum belastbaren Sprint-Plan</h2>
 <ol>
-  <li><strong>Schätze</strong> die Kandidaten-Tickets mit Planning Poker oder dem Sortier-Board.</li>
-  <li><strong>Lege die Kapazität fest</strong>: die Sprint-Länge und die verfügbaren Tage jedes Mitglieds, in halben Tagen.</li>
-  <li><strong>Hol dir ein Budget</strong> aus den letzten Sprints: Punkte pro Personentag, wenn die Tage bekannt sind, sonst den Durchschnitt.</li>
-  <li><strong>Wähle die Tickets</strong>, die passen; ein Balken zeigt, wie voll der Sprint ist. Kopiere den Plan als Text oder verschiebe die Jira-Issues in einen Sprint.</li>
+  <li><strong>Kandidaten vorab schätzen:</strong> Bewertet anstehende Stories im <a class="link" href="/de/agile-backlog-refinement/">Backlog Refinement</a> per Planning Poker oder <a class="link" href="/de/magic-estimation/">Magic Estimation</a>.</li>
+  <li><strong>Reale Verfügbarkeit eintragen:</strong> Sprint-Länge (z. B. 10 Arbeitstage) und verfügbare Tage pro Person in Halbtagsschritten angeben — abzüglich Urlaub, Feiertagen und Support-Diensten.</li>
+  <li><strong>Datengetriebenes Punkte-Budget erhalten:</strong> Sind Personentage vorhanden, multipliziert der Team-Raum die <em>Punkte pro Personentag</em> der letzten drei Sprints mit der aktuellen Kapazität (sonst gilt der Drei-Sprint-Schnitt).</li>
+  <li><strong>Stories entlang der Budget-Anzeige auswählen:</strong> Wählt passende Tickets innerhalb der historischen Spanne und kopiert den Plan oder schiebt die Auswahl direkt in einen <a class="link" href="/de/planning-poker-for-jira/">Jira-Sprint</a>.</li>
 </ol>
-<p>Probier die Formel ohne Konto im <a class="link" href="/velocity-calculator/">Velocity-Rechner</a> aus.</p>
-<figure class="not-prose my-8"><img src="/images/app-new-game-800.webp" srcset="/images/app-new-game-480.webp 480w, /images/app-new-game-800.webp 800w, /images/app-new-game-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Start einer Planungssitzung mit dem gewählten Deck" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Nach dem Sprint</h2>
-<p>Führt die Retro im selben Team-Raum: still schreiben, gruppieren, mit Punkten abstimmen und Maßnahmen vereinbaren, mit den Zahlen des Sprints auf dem Board. Offene Maßnahmen kommen in der nächsten Retro wieder.</p>
-<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-11-21">2026-11-21</time></p>
+<p>Formel sofort ohne Raum testen? Hier geht es zum <a class="link" href="/de/velocity-calculator/">Sprint-Velocity- und Kapazitätsrechner</a>.</p>
+<figure class="not-prose my-8"><img src="/images/app-new-game-800.webp" srcset="/images/app-new-game-480.webp 480w, /images/app-new-game-800.webp 800w, /images/app-new-game-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Start einer Sprint-Planung mit gewähltem Kartendeck" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Warum Kapazitätsabgleich starre Punktziele schlägt</h2>
+<p>Schafft ein Viererteam in drei vollen Sprints à 40 Personentagen 24, 26 und 22 Punkte (~0,60 Punkte pro Personentag) und hat im nächsten Sprint wegen Feiertagen und Urlaub nur 27 Personentage, führt eine 24-Punkte-Zusage fast sicher zu Restarbeiten. Das Kapazitätsbudget schlägt sofort realistische <strong>16 Punkte</strong> vor.</p>
+
+<h2>Nach dem Sprint: Retrospektive im selben Raum</h2>
+<p>Haltet die <a class="link" href="/de/blog/sprint-retros-in-the-team-room/">Sprint-Retrospektive direkt im selben Team-Raum</a>: still Karten schreiben, gruppieren, per Dot-Voting gewichten und Maßnahmen festhalten — mit allen Sprint-Zahlen auf dem Board. Offene Maßnahmen erscheinen automatisch in der nächsten Retro.</p>
+<h2 id="faq">Fragen</h2>
+<h3>Warum nutzt das Budget nur die letzten drei Sprints statt zehn?</h3>
+<p>Teams und Codebasis verändern sich. Die jüngsten drei Sprints bilden die aktuelle Lieferfähigkeit deutlich genauer ab als alte Quartalswerte.</p>
+<h3>Sollten wir das vorgeschlagene Punkte-Budget immer zu 100 % ausschöpfen?</h3>
+<p>Versteht das Budget als Obergrenze, nicht als Pflichtquote. Bei neuen Technologien oder hoher Unsicherheit sorgen 10–15 % Puffer für verlässliche Sprints.</p>
+<h3>Brauchen Teammitglieder dafür Benutzerkonten?</h3>
+<p>Nein. Team-Räume funktionieren ohne E-Mail-Registrierung; alle treten über einen geteilten Link bei.</p>
+<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Verwandte Seiten</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/de/agile-backlog-refinement/" class="link">Backlog Refinement</a></li>
           <li><a href="/de/velocity-calculator/" class="link">Velocity-Rechner</a></li>
           <li><a href="/de/magic-estimation/" class="link">Magic Estimation</a></li>
           <li><a href="/de/planning-poker-for-jira/" class="link">Planning Poker für Jira</a></li>

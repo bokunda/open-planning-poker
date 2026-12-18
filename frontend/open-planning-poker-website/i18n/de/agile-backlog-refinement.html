@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backlog Refinement in Scrum (Leitfaden) | Open Planning Poker</title>
+    <meta name="description" content="Agiles Backlog Refinement in 45 Minuten: Unterschied zum Sprint Planning, Definition of Ready, vertikales Story-Splitting und schnelles Schätzen.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://openplanningpoker.com/de/agile-backlog-refinement/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://openplanningpoker.com/de/agile-backlog-refinement/">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Agiles Backlog Refinement: Agenda, Schätzung und Story-Splitting">
+    <meta property="og:description" content="Agiles Backlog Refinement in 45 Minuten: Unterschied zum Sprint Planning, Definition of Ready, vertikales Story-Splitting und schnelles Schätzen.">
+    <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Agiles Backlog Refinement: Agenda, Schätzung und Story-Splitting">
+    <meta property="og:site_name" content="Open Planning Poker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agiles Backlog Refinement: Agenda, Schätzung und Story-Splitting">
+    <meta name="twitter:description" content="Agiles Backlog Refinement in 45 Minuten: Unterschied zum Sprint Planning, Definition of Ready, vertikales Story-Splitting und schnelles Schätzen.">
+    <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Agiles Backlog Refinement: Agenda, Schätzung und Story-Splitting">
+    <!-- SITE_HEAD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://openplanningpoker.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Backlog Refinement",
+          "item": "https://openplanningpoker.com/de/agile-backlog-refinement/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://openplanningpoker.com/de/agile-backlog-refinement/#article",
+      "headline": "Agiles Backlog Refinement: Agenda, Schätzung und Story-Splitting",
+      "description": "Agiles Backlog Refinement in 45 Minuten: Unterschied zum Sprint Planning, Definition of Ready, vertikales Story-Splitting und schnelles Schätzen.",
+      "url": "https://openplanningpoker.com/de/agile-backlog-refinement/",
+      "dateModified": "2026-12-18",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/de/agile-backlog-refinement/"
+      },
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie viel Zeit sollte ein Scrum-Team fürs Backlog Refinement einplanen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rund 5 % bis 10 % der Sprint-Kapazität — meist ein 45- bis 60-Minuten-Termin pro Woche — genügen, um ein bis zwei Sprints an vorbereiteten Stories vorzuhalten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sollte das gesamte Entwicklerteam am Refinement teilnehmen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Schätzungen stammen von den Menschen, die entwickeln und testen. Wenn QA oder Frontend früh einen Randfall entdecken, spart das mitten im Sprint oft Tage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was tun, wenn mehrere Personen die Karte '?' legen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keine Zahl raten. Ticket als 'braucht mehr Informationen' markieren, offene Frage klären lassen und beim nächsten Refinement erneut abstimmen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funktioniert Backlog Refinement auch asynchron?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Alle stimmen vorab geheim ab und notieren Fragen; der anschließende Live-Call dauert dann oft nur noch 20 Minuten für Ausreißer und Story-Splitting."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
+    <!-- SITE_HEADER -->
+
+    <main id="main">
+      <article class="max-w-3xl px-4 pt-28 pb-16 mx-auto lg:pt-36">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex gap-2">
+            <li><a href="/de/" class="link">Startseite</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Backlog Refinement</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Agiles Backlog Refinement: Agenda, Schätzung und Story-Splitting</h1>
+        <p class="mt-5 text-lg leading-relaxed">Sprint Planning zieht sich über Stunden, wenn das Team die Tickets erst im Planungs-Call zum ersten Mal sieht. Ein fokussiertes 45-Minuten-Refinement klärt, teilt und schätzt Aufgaben Tage vor Sprintbeginn.</p>
+
+        <div class="guide mt-10">
+<h2>Backlog Refinement vs. Sprint Planning</h2>
+<p>Werden beide Termine vermischt, entstehen zähe Marathon-Meetings. Trennt man inhaltliche Klärung und Sprint-Zusage sauber, werden beide Runden deutlich kürzer:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Aspekt</th><th scope="col">Backlog Refinement</th><th scope="col">Sprint Planning</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Zeitpunkt</th><td>Mitten im laufenden Sprint (45–60 Min. pro Woche).</td><td>Am ersten Tag des neuen Sprints.</td></tr>
+    <tr><th scope="row">Kernfrage</th><td>„Verstehen wir diese Tickets und wie groß sind sie?“</td><td>„Welche geschätzten Tickets passen mit unserer Kapazität zum Sprint-Ziel?“</td></tr>
+    <tr><th scope="row">Ergebnis</th><td>Klare Akzeptanzkriterien, geschnittene Stories und Story Points.</td><td>Sprint-Ziel, geprüftes Punkte-Budget und verbindlicher Plan.</td></tr>
+    <tr><th scope="row">Unklare Tickets</th><td>Werden mit <em>braucht Infos</em> an den Product Owner zurückgegeben.</td><td>Kommen gar nicht erst auf den Tisch.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Eine bewährte 45-Minuten-Agenda</h2>
+<ol>
+  <li><strong>Vor dem Termin (5 Min. asynchron):</strong> Der Product Owner wählt 8–12 Kandidaten für die nächsten Sprints und importiert sie aus <a class="link" href="/de/planning-poker-for-jira/">Jira</a>, <a class="link" href="/de/planning-poker-for-github/">GitHub</a>, <a class="link" href="/de/planning-poker-for-linear/">Linear</a> oder <a class="link" href="/de/planning-poker-for-azure-devops/">Azure DevOps</a>. Bei verteilten Teams startet einen Tag vorher das <a class="link" href="/de/async-planning-poker/">asynchrone Abstimmen</a>.</li>
+  <li><strong>Minute 0–10 — Schneller Konsens-Durchlauf:</strong> Vorab abgegebene Stimmen aufdecken (oder 45 Sekunden geheim abstimmen) und eindeutige Tickets sofort abschließen.</li>
+  <li><strong>Minute 10–35 — Ausreißer und Randfälle:</strong> 2–3 Minuten mit Timer für geteilte Abstimmungen (z. B. 3 gegen 13). Fehlende Kriterien direkt festhalten.</li>
+  <li><strong>Minute 35–45 — Große Stories teilen &amp; Blocker parken:</strong> Alles ab 13 oder 20+ Punkten vertikal aufteilen oder als <em>braucht mehr Informationen</em> markieren.</li>
+</ol>
+<figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Team beim Backlog Refinement mit gemeinsamem Countdown-Timer und verdeckten Karten" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Eine schlanke Definition of Ready (ohne Bürokratie)</h2>
+<p>Vier kurze Prüfpunkte reichen völlig aus, bevor ein Ticket seine endgültige Schätzung bekommt:</p>
+<ul>
+  <li><strong>Warum und für wen:</strong> Ein klarer Satz zum Nutzer- oder Systemproblem.</li>
+  <li><strong>Prüfbare Akzeptanzkriterien:</strong> Zwei bis vier Stichpunkte, woran das Team erkennt, dass die Story fertig ist.</li>
+  <li><strong>Externe Abhängigkeiten benannt:</strong> Schnittstellen, Designs, Feature-Flags oder Nachbarteams sind bekannt.</li>
+  <li><strong>Klein genug für einen Sprint:</strong> Maximal 8 Punkte auf der <a class="link" href="/de/fibonacci-agile-estimation/">Fibonacci-Skala</a>.</li>
+</ul>
+
+<h2>Wie man 13er- und 20er-Stories richtig teilt</h2>
+<p>Vermeide horizontale Schnitte in „Backend-Ticket“ und „Frontend-Ticket“ — keines liefert allein testbaren Nutzen, und Integrationsfehler tauchen erst am letzten Sprint-Tag auf. Schneide stattdessen <strong>vertikal</strong>:</p>
+<ul>
+  <li><strong>Nach Prozessschritt:</strong> Zuerst den schreibgeschützten Rückblick-Link liefern (5 Punkte), danach Vorschaukarten für Slack und Teams (3 Punkte).</li>
+  <li><strong>Nach Geschäftsregel:</strong> Erst einzelnes Jira-Zurückspeichern (3 Punkte), dann Sammelspeichern und Sprint-Verschiebung (5 Punkte).</li>
+  <li><strong>Standardfall vor Sonderfällen:</strong> Basis-CSV-Import in Story eins (3 Punkte), Sonderzeichen und Fehlerzeilen in Story zwei (2 Punkte).</li>
+</ul>
+
+<h2>50+ Backlog-Einträge auf einmal vorsortieren</h2>
+<p>Bei einem großen, ungeschätzten Backlog dauert Einzel-Voting zu lange. Starte mit 15 Minuten <a class="link" href="/de/magic-estimation/">Magic Estimation</a>: Alle ziehen Tickets still auf Kartenspalten, strittige Karten werden automatisch markiert und nur diese gehen ins reguläre Voting. Die fertigen Punkte fließen direkt in dein <a class="link" href="/de/sprint-planning-tool/">Sprint-Planungsbudget</a>.</p>
+<h2 id="faq">Fragen</h2>
+<h3>Wie viel Zeit sollte ein Scrum-Team fürs Backlog Refinement einplanen?</h3>
+<p>Rund 5 % bis 10 % der Sprint-Kapazität — meist ein 45- bis 60-Minuten-Termin pro Woche — genügen, um ein bis zwei Sprints an vorbereiteten Stories vorzuhalten.</p>
+<h3>Sollte das gesamte Entwicklerteam am Refinement teilnehmen?</h3>
+<p>Ja. Schätzungen stammen von den Menschen, die entwickeln und testen. Wenn QA oder Frontend früh einen Randfall entdecken, spart das mitten im Sprint oft Tage.</p>
+<h3>Was tun, wenn mehrere Personen die Karte &#x27;?&#x27; legen?</h3>
+<p>Keine Zahl raten. Ticket als &#x27;braucht mehr Informationen&#x27; markieren, offene Frage klären lassen und beim nächsten Refinement erneut abstimmen.</p>
+<h3>Funktioniert Backlog Refinement auch asynchron?</h3>
+<p>Ja. Alle stimmen vorab geheim ab und notieren Fragen; der anschließende Live-Call dauert dann oft nur noch 20 Minuten für Ausreißer und Story-Splitting.</p>
+<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-18">2026-12-18</time></p>
+        </div>
+
+        <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
+          <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Verwandte Seiten</h2>
+          <ul class="mt-3 space-y-2">
+          <li><a href="/de/magic-estimation/" class="link">Magic Estimation</a></li>
+          <li><a href="/de/sprint-planning-tool/" class="link">Sprint-Planung</a></li>
+          <li><a href="/de/fibonacci-agile-estimation/" class="link">Fibonacci-Schätzung</a></li>
+          <li><a href="/de/planning-poker-for-jira/" class="link">Planning Poker für Jira</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="px-4 pb-16 lg:pb-24">
+        <div class="cta-band max-w-(--breakpoint-lg) mx-auto">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Probier es mit deinem Team aus.</h2>
+          <p class="mt-3 text-lg text-purple-100">Kostenlos, ohne Anmeldung. Teile einen Link und ihr spielt.</p>
+          <a href="https://app.openplanningpoker.com" class="inline-flex items-center justify-center mt-8 px-6 py-3.5 font-bold rounded-full bg-white text-purple-700 shadow-lg hover:bg-purple-50 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60 transition">Spiel starten</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE_FOOTER -->
+</body>
+</html>

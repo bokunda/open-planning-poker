@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning Poker für Jira | Open Planning Poker</title>
-    <meta name="description" content="Kostenloses Planning Poker für Jira: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach Jira speichern. Open Source, ohne Anmeldung für Spieler.">
+    <title>Kostenloses Planning Poker für Jira | Open Planning Poker</title>
+    <meta name="description" content="Kostenloses Planning Poker für Jira Cloud: Sprints, Boards oder JQL importieren, geheim abstimmen und Story Points mit einem Klick zurückspeichern.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/de/planning-poker-for-jira/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/de/planning-poker-for-jira/">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:title" content="Planning Poker für Jira">
-    <meta property="og:description" content="Kostenloses Planning Poker für Jira: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach Jira speichern. Open Source, ohne Anmeldung für Spieler.">
+    <meta property="og:title" content="Planning Poker für Jira Cloud">
+    <meta property="og:description" content="Kostenloses Planning Poker für Jira Cloud: Sprints, Boards oder JQL importieren, geheim abstimmen und Story Points mit einem Klick zurückspeichern.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning Poker für Jira Cloud">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Planning Poker für Jira">
-    <meta name="twitter:description" content="Kostenloses Planning Poker für Jira: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach Jira speichern. Open Source, ohne Anmeldung für Spieler.">
+    <meta name="twitter:title" content="Planning Poker für Jira Cloud">
+    <meta name="twitter:description" content="Kostenloses Planning Poker für Jira Cloud: Sprints, Boards oder JQL importieren, geheim abstimmen und Story Points mit einem Klick zurückspeichern.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning Poker für Jira Cloud">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,10 +46,11 @@
     },
     {
       "@type": "WebPage",
-      "name": "Planning Poker für Jira",
-      "description": "Kostenloses Planning Poker für Jira: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach Jira speichern. Open Source, ohne Anmeldung für Spieler.",
+      "@id": "https://openplanningpoker.com/de/planning-poker-for-jira/#page",
+      "name": "Planning Poker für Jira Cloud",
+      "description": "Kostenloses Planning Poker für Jira Cloud: Sprints, Boards oder JQL importieren, geheim abstimmen und Story Points mit einem Klick zurückspeichern.",
       "url": "https://openplanningpoker.com/de/planning-poker-for-jira/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "de",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -58,51 +61,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Ist die Jira-Integration kostenlos?",
+          "name": "Ist die Jira-Cloud-Integration komplett kostenlos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Jede Integration von Open Planning Poker ist kostenlos, auch der Import und das Zurückspeichern der Schätzungen."
+            "text": "Ja. Sprint- und JQL-Import, Zurückschreiben der Story Points, Kommentare und das Verschieben in Jira-Sprints sind dauerhaft kostenlos ohne Teilnehmerlimit."
           }
         },
         {
           "@type": "Question",
-          "name": "Brauchen Spieler ein Jira-Konto?",
+          "name": "Brauchen Mitspieler ein Jira-Konto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Nur der Host verbindet Jira; die Spieler treten dem Raum über einen Link bei."
+            "text": "Nein. Nur der Host verbindet Jira. Alle anderen treten über einen Link ohne Registrierung bei."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "So läuft Planning Poker mit Jira",
-      "inLanguage": "de",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Jira verbinden",
-          "text": "Der Host verbindet Jira einmal im Import-Dialog. Spieler brauchen nie ein Konto."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Issues importieren",
-          "text": "Wähle Issues aus einem Sprint, einem Board oder einer JQL-Abfrage. Jedes Issue wird ein Ticket mit Link und Beschreibung."
+          "@type": "Question",
+          "name": "Warum meldet Jira, dass das Story-Points-Feld fehlt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jira erlaubt Schreibzugriffe nur auf Felder der Edit-Maske des Issue-Typs. Füge 'Story Points' oder 'Story point estimate' in den Projekteinstellungen unter Screens hinzu."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Abstimmen und aufdecken",
-          "text": "Alle wählen geheim eine Karte. Der Host deckt auf, und der Raum zeigt die Streuung, den Durchschnitt und die Notizen der niedrigsten und höchsten Stimme."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Schätzung speichern",
-          "text": "Nach dem Aufdecken speicherst du die vereinbarte Karte mit einem Klick in Story Points, oder alle Schätzungen der Sitzung auf einmal."
+          "@type": "Question",
+          "name": "Funktioniert das auch mit Jira Data Center / Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die integrierte OAuth-2.0-Anbindung nutzt Jira Cloud. Für selbst gehostetes Jira Data Center stehen CSV/JSON-Import sowie unsere kostenlose öffentliche API mit Webhooks bereit."
+          }
         }
       ]
     }
@@ -122,36 +109,72 @@
             <li aria-current="page">Planning Poker für Jira</li>
           </ol>
         </nav>
-        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning Poker für Jira</h1>
-        <p class="mt-5 text-lg leading-relaxed">Schätzt euer Jira-Backlog gemeinsam. Importiere die Issues, stimmt mit verdeckten Karten ab, deckt gleichzeitig auf und schreibt die vereinbarte Schätzung mit einem Klick zurück nach Jira.</p>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning Poker für Jira Cloud</h1>
+        <p class="mt-5 text-lg leading-relaxed">Schätzt euer Jira-Cloud-Backlog ohne Lizenzkosten pro Person und ohne Anmeldezwang. Nur der Host verbindet Jira; alle anderen treten per Link bei, stimmen geheim ab und sehen das Aufdecken gleichzeitig.</p>
 
         <div class="guide mt-10">
-<h2>So läuft Planning Poker mit Jira</h2>
+<h2>So läuft der Jira-Cloud-Workflow</h2>
 <ol>
-  <li><strong>Jira verbinden</strong>: Der Host verbindet Jira einmal im Import-Dialog. Spieler brauchen nie ein Konto.</li>
-  <li><strong>Issues importieren</strong>: Wähle Issues aus einem Sprint, einem Board oder einer JQL-Abfrage. Jedes Issue wird ein Ticket mit Link und Beschreibung.</li>
-  <li><strong>Abstimmen und aufdecken</strong>: Alle wählen geheim eine Karte. Der Host deckt auf, und der Raum zeigt die Streuung, den Durchschnitt und die Notizen der niedrigsten und höchsten Stimme.</li>
-  <li><strong>Schätzung speichern</strong>: Nach dem Aufdecken speicherst du die vereinbarte Karte mit einem Klick in Story Points, oder alle Schätzungen der Sitzung auf einmal.</li>
+  <li><strong>Jira einmal verbinden (OAuth 2.0):</strong> Öffne <strong>Import → From Jira</strong> und autorisiere deine Atlassian-Cloud-Site. Bei mehreren Sites wählst du die passende aus.</li>
+  <li><strong>Aus Sprint, Board oder JQL importieren:</strong> Lade bis zu 100 Issues gleichzeitig inklusive Key, Zusammenfassung, Beschreibung, vorhandenen Punkten und Direktlink. Bereits importierte Keys werden übersprungen.</li>
+  <li><strong>Geheim abstimmen und Ausreißer klären:</strong> Stimmen bleiben bis zum Aufdecken auf dem Server verborgen. Niedrigste und höchste Stimme können eine kurze Begründung anfügen.</li>
+  <li><strong>Story Points nach Jira zurückschreiben:</strong> Speichere einzelne Tickets über <strong>Save to KEY</strong> oder die gesamte Sitzung auf einmal — optional mit strukturiertem Kommentar im Jira-Issue.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning-Poker-Raum nach dem Aufdecken, mit den Stimmen und der vereinbarten Schätzung" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Auch den Sprint planen</h2>
-<p>Im Team-Raum trägst du die Tage jedes Mitglieds ein, bekommst ein Punkte-Budget aus vergangenen Sprints und wählst die passenden Issues. Bei Jira kommen die geplanten Issues in einem Schritt in einen aktiven oder zukünftigen Sprint eines Boards.</p>
-<h2>Was gespeichert wird</h2>
-<p>Das Verbindungs-Token wird verschlüsselt auf dem Server gespeichert und erreicht nie den Browser. Beim Trennen wird es gelöscht. Details stehen in der <a class="link" href="/privacy/">Datenschutzerklärung</a>.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning-Poker-Raum nach dem Aufdecken mit Jira-Keys, Stimmen und vereinbarter Schätzung" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Company-managed vs. Team-managed Story-Points-Felder</h2>
+<p>Jira Cloud verwendet je nach Projekttyp zwei unterschiedliche Feldnamen. Open Planning Poker erkennt beide automatisch über die Jira REST API v3 und prüft vorab per <code>editmeta</code>, ob das Feld bearbeitbar ist:</p>
+<ul>
+  <li><strong>Company-managed Projekte:</strong> schreibt in <code>Story Points</code>.</li>
+  <li><strong>Team-managed Projekte:</strong> schreibt in <code>Story point estimate</code>.</li>
+</ul>
+<p>Meldet Jira ein fehlendes Feld, füge <em>Story Points</em> bzw. <em>Story point estimate</em> in den Jira-Projekteinstellungen der <strong>Bearbeitungsmaske (Edit Screen)</strong> hinzu. Für T-Shirt-Größen hilft vorab der <a class="link" href="/de/story-point-scales/">Story-Point-Skalen-Umrechner</a>.</p>
+
+<h2>Import per Board, Sprint oder eigener JQL-Abfrage</h2>
+<p>Scrum-Boards listen aktive und zukünftige Sprints nach Board-Rang auf. Kanban-Boards importieren offene Einträge per <code>statusCategory != Done ORDER BY Rank ASC</code>. Für gezielte Filter wechselst du auf <strong>JQL</strong>:</p>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code># Unestimated stories and bugs in a project, ordered by board rank
+project = PAY AND issuetype in (Story, Bug) AND &quot;Story Points&quot; is EMPTY ORDER BY Rank ASC
+
+# Team-managed Jira project using &quot;Story point estimate&quot;
+project = WEB AND statusCategory != Done AND &quot;Story point estimate&quot; is EMPTY ORDER BY created DESC</code></pre>
+
+<h2>Aufbau des optionalen Jira-Kommentars</h2>
+<p>Ist die Kommentaroption aktiviert, speichert Open Planning Poker die Stimmverteilung, eine optionale <a class="link" href="/de/blog/ai-help-that-never-picks-a-card/">KI-Zusammenfassung</a> und Ausreißer-Notizen direkt am Jira-Issue — ohne Spielernamen preiszugeben:</p>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code>Estimated with Open Planning Poker: 5
+Votes: 5 ×4, 8
+Summary: Includes webhook retry handling and signature timestamp check.
+Note (3): Auth middleware helper already exists
+Note (8): Needs idempotency test coverage for duplicate deliveries</code></pre>
+
+<h2>Kapazitätsplanung, Sprint-Übergabe und Durchlaufzeiten</h2>
+<p>In einem <a class="link" href="/de/sprint-planning-tool/">Team-Raum</a> deckt die Jira-Anbindung den gesamten Sprint-Zyklus ab:</p>
+<ul>
+  <li><strong>Geplante Issues in einen Jira-Sprint verschieben:</strong> Verfügbare Personentage eintragen, Punkte-Budget prüfen und ausgewählte Tickets in einem Schritt einem aktiven oder künftigen Jira-Sprint zuweisen.</li>
+  <li><strong>Story Points mit echter Jira-Durchlaufzeit abgleichen:</strong> Die Schätz-Statistik liest den ersten Statuswechsel und <code>resolutiondate</code> aus dem Jira-Changelog — ideal für <a class="link" href="/de/blog/sprint-retros-in-the-team-room/">Sprint-Retrospektiven</a>.</li>
+  <li><strong>Große Backlogs vorab sortieren:</strong> Mit <a class="link" href="/de/magic-estimation/">Magic Estimation</a> Dutzende Jira-Issues still sortieren, nur strittige abstimmen und alles gemeinsam zurückspeichern.</li>
+</ul>
+
+<h2>Sicherheit und gespeicherte Daten</h2>
+<p>OAuth-2.0-Tokens werden auf dem Server mit ASP.NET Core Data Protection verschlüsselt und gelangen nie in den Browser. Beim Trennen werden sie sofort gelöscht. Mehr in der <a class="link" href="/de/privacy/">Datenschutzerklärung</a> und unter <a class="link" href="/de/integrations/">Integrationen</a>.</p>
 <h2 id="faq">Fragen</h2>
-<h3>Ist die Jira-Integration kostenlos?</h3>
-<p>Ja. Jede Integration von Open Planning Poker ist kostenlos, auch der Import und das Zurückspeichern der Schätzungen.</p>
-<h3>Brauchen Spieler ein Jira-Konto?</h3>
-<p>Nein. Nur der Host verbindet Jira; die Spieler treten dem Raum über einen Link bei.</p>
-<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-11-21">2026-11-21</time></p>
+<h3>Ist die Jira-Cloud-Integration komplett kostenlos?</h3>
+<p>Ja. Sprint- und JQL-Import, Zurückschreiben der Story Points, Kommentare und das Verschieben in Jira-Sprints sind dauerhaft kostenlos ohne Teilnehmerlimit.</p>
+<h3>Brauchen Mitspieler ein Jira-Konto?</h3>
+<p>Nein. Nur der Host verbindet Jira. Alle anderen treten über einen Link ohne Registrierung bei.</p>
+<h3>Warum meldet Jira, dass das Story-Points-Feld fehlt?</h3>
+<p>Jira erlaubt Schreibzugriffe nur auf Felder der Edit-Maske des Issue-Typs. Füge &#x27;Story Points&#x27; oder &#x27;Story point estimate&#x27; in den Projekteinstellungen unter Screens hinzu.</p>
+<h3>Funktioniert das auch mit Jira Data Center / Server?</h3>
+<p>Die integrierte OAuth-2.0-Anbindung nutzt Jira Cloud. Für selbst gehostetes Jira Data Center stehen CSV/JSON-Import sowie unsere kostenlose öffentliche API mit Webhooks bereit.</p>
+<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Verwandte Seiten</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/de/agile-backlog-refinement/" class="link">Backlog Refinement</a></li>
           <li><a href="/de/sprint-planning-tool/" class="link">Sprint-Planung</a></li>
-          <li><a href="/de/magic-estimation/" class="link">Magic Estimation</a></li>
           <li><a href="/de/planning-poker-for-github/" class="link">Planning Poker für GitHub</a></li>
+          <li><a href="/de/planning-poker-for-azure-devops/" class="link">Planning Poker für Azure DevOps</a></li>
           </ul>
         </aside>
       </article>

@@ -4,22 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Poređenje alata za planning poker | Open Planning Poker</title>
-    <meta name="description" content="Pošteno poređenje alata za planning poker: ograničenja besplatnog plana, cene, otvoren kod, self-hosting, alati za tikete, asinhrono glasanje, sortiranje backloga i retrospektive, uz izvore i datum provere.">
+    <meta name="description" content="Uporedi Open Planning Poker, PlanITpoker, Pointing Poker, Parabol i Kollabe: besplatni limiti, cene, otvoren kod, self-hosting i integracije.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/sr/planning-poker-tools-compared/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/sr/planning-poker-tools-compared/">
     <meta property="og:locale" content="sr_RS">
     <meta property="og:title" content="Poređenje alata za planning poker">
-    <meta property="og:description" content="Pošteno poređenje alata za planning poker: ograničenja besplatnog plana, cene, otvoren kod, self-hosting, alati za tikete, asinhrono glasanje, sortiranje backloga i retrospektive, uz izvore i datum provere.">
+    <meta property="og:description" content="Uporedi Open Planning Poker, PlanITpoker, Pointing Poker, Parabol i Kollabe: besplatni limiti, cene, otvoren kod, self-hosting i integracije.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Poređenje alata za planning poker">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Poređenje alata za planning poker">
-    <meta name="twitter:description" content="Pošteno poređenje alata za planning poker: ograničenja besplatnog plana, cene, otvoren kod, self-hosting, alati za tikete, asinhrono glasanje, sortiranje backloga i retrospektive, uz izvore i datum provere.">
+    <meta name="twitter:description" content="Uporedi Open Planning Poker, PlanITpoker, Pointing Poker, Parabol i Kollabe: besplatni limiti, cene, otvoren kod, self-hosting i integracije.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Poređenje alata za planning poker">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,8 +46,9 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/sr/planning-poker-tools-compared/#article",
       "headline": "Poređenje alata za planning poker",
-      "description": "Pošteno poređenje alata za planning poker: ograničenja besplatnog plana, cene, otvoren kod, self-hosting, alati za tikete, asinhrono glasanje, sortiranje backloga i retrospektive, uz izvore i datum provere.",
+      "description": "Uporedi Open Planning Poker, PlanITpoker, Pointing Poker, Parabol i Kollabe: besplatni limiti, cene, otvoren kod, self-hosting i integracije.",
       "url": "https://openplanningpoker.com/sr/planning-poker-tools-compared/",
       "dateModified": "2026-11-21",
       "inLanguage": "sr-Latn",
@@ -53,12 +56,37 @@
         "@id": "https://openplanningpoker.com/#org"
       },
       "datePublished": "2026-11-21",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/sr/planning-poker-tools-compared/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
         "name": "Open Planning Poker",
         "url": "https://openplanningpoker.com"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Koji alat za planning poker je potpuno besplatan bez limita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Planning Poker nema plaćeni paket, reklame ni ograničenja na broj igrača, soba, sprintova, istorije ili integracija. Pointing Poker je takođe besplatan uz reklame."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Koji alati su otvorenog koda i mogu da se hostuju samostalno?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Planning Poker je GPL-3.0 otvorenog koda i besplatno se pokreće uz Docker. Parabol objavljuje kod pod licencom Business Source License 1.1 i nudi on-premises na Enterprise planu."
+          }
+        }
+      ]
     }
   ]
 }
@@ -104,9 +132,21 @@
   <li><strong>Parabol</strong>: <a class="link" href="https://www.parabol.co/pricing/" rel="nofollow noopener">www.parabol.co/pricing/</a>, <a class="link" href="https://www.parabol.co/agile/sprint-poker/" rel="nofollow noopener">www.parabol.co/agile/sprint-poker/</a>, <a class="link" href="https://github.com/ParabolInc/parabol" rel="nofollow noopener">github.com/ParabolInc/parabol</a></li>
   <li><strong>Kollabe</strong>: <a class="link" href="https://kollabe.com/pricing" rel="nofollow noopener">kollabe.com/pricing</a>, <a class="link" href="https://kollabe.com/planning-poker" rel="nofollow noopener">kollabe.com/planning-poker</a></li>
 </ul>
+<h2>Koji alat odgovara kom timu?</h2>
+<ul>
+  <li><strong>Timovi koji žele alat bez ograničenja i bez registracije:</strong> Open Planning Poker drži sve funkcije besplatnim bez limita na igrače, sobe, sastanke ili istoriju, a gosti ulaze jednim linkom.</li>
+  <li><strong>Timovi kojima je bitna privatnost i sopstveni server:</strong> Open Planning Poker je pod licencom GPL-3.0 i besplatno se hostuje uz Docker (<a class="link" href="/sr/self-hosted-planning-poker/">vodič za self-hosting</a>). Parabol nudi on-premises na Enterprise planu.</li>
+  <li><strong>Timovi koji koriste Jiru, GitHub, Linear ili Azure DevOps:</strong> I Open Planning Poker i Parabol imaju besplatne integracije sa alatima za tikete; Kollabe ih drži na plaćenim planovima, dok PlanITpoker podržava uvoz Jira XML i CSV fajlova.</li>
+  <li><strong>Timovi koji žele i procene i retrospektive na jednom mestu:</strong> Open Planning Poker, Parabol, Pointing Poker i Kollabe nude retrospektive; proveri mesečne limite i trajanje istorije ako radiš dvonedeljne sprintove.</li>
+</ul>
 <h2>Kako je čitati</h2>
 <p>Besplatan plan sa ograničenjem učesnika ili sastanaka je dovoljan malom timu koji procenjuje povremeno. Za tim koji procenjuje svaki sprint proveri i ograničenje istorije: od njega zavisi da li možeš da pogledaš prošle procene i brzinu.</p>
 <p>Nazivi drugih proizvoda su žigovi njihovih vlasnika i koriste se samo da bi se ti proizvodi opisali.</p>
+<h2 id="faq">Pitanja</h2>
+<h3>Koji alat za planning poker je potpuno besplatan bez limita?</h3>
+<p>Open Planning Poker nema plaćeni paket, reklame ni ograničenja na broj igrača, soba, sprintova, istorije ili integracija. Pointing Poker je takođe besplatan uz reklame.</p>
+<h3>Koji alati su otvorenog koda i mogu da se hostuju samostalno?</h3>
+<p>Open Planning Poker je GPL-3.0 otvorenog koda i besplatno se pokreće uz Docker. Parabol objavljuje kod pod licencom Business Source License 1.1 i nudi on-premises na Enterprise planu.</p>
 <p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-11-21">2026-11-21</time></p>
         </div>
 
@@ -115,7 +155,8 @@
           <ul class="mt-3 space-y-2">
           <li><a href="/sr/remote-planning-poker/" class="link">Timovi na daljinu</a></li>
           <li><a href="/sr/sprint-planning-tool/" class="link">Planiranje sprinta</a></li>
-          <li><a href="/sr/velocity-calculator/" class="link">Kalkulator brzine</a></li>
+          <li><a href="/sr/planning-poker-for-jira/" class="link">Planning poker za Jiru</a></li>
+          <li><a href="/sr/public-api/" class="link">Javni API</a></li>
           </ul>
         </aside>
       </article>

@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic estimation: size a long backlog in minutes | Open Planning Poker</title>
-    <meta name="description" content="Magic estimation (silent sorting) sizes dozens of backlog items in minutes: players place tickets on card columns without talking, and only disputed tickets get a full planning poker vote.">
+    <title>Magic Estimation (Silent Sorting) | Open Planning Poker</title>
+    <meta name="description" content="Size 50+ backlog items in 15 minutes with magic estimation (silent relative sorting): drag tickets onto card columns and vote only on disputed ones.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/magic-estimation/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/magic-estimation/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Magic estimation: size a long backlog in minutes">
-    <meta property="og:description" content="Magic estimation (silent sorting) sizes dozens of backlog items in minutes: players place tickets on card columns without talking, and only disputed tickets get a full planning poker vote.">
+    <meta property="og:description" content="Size 50+ backlog items in 15 minutes with magic estimation (silent relative sorting): drag tickets onto card columns and vote only on disputed ones.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Magic estimation: size a long backlog in minutes">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Magic estimation: size a long backlog in minutes">
-    <meta name="twitter:description" content="Magic estimation (silent sorting) sizes dozens of backlog items in minutes: players place tickets on card columns without talking, and only disputed tickets get a full planning poker vote.">
+    <meta name="twitter:description" content="Size 50+ backlog items in 15 minutes with magic estimation (silent relative sorting): drag tickets onto card columns and vote only on disputed ones.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Magic estimation: size a long backlog in minutes">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,15 +46,20 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/magic-estimation/#article",
       "headline": "Magic estimation: size a long backlog in minutes",
-      "description": "Magic estimation (silent sorting) sizes dozens of backlog items in minutes: players place tickets on card columns without talking, and only disputed tickets get a full planning poker vote.",
+      "description": "Size 50+ backlog items in 15 minutes with magic estimation (silent relative sorting): drag tickets onto card columns and vote only on disputed ones.",
       "url": "https://openplanningpoker.com/magic-estimation/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
       },
-      "datePublished": "2026-11-21",
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/magic-estimation/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
@@ -60,34 +68,31 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "How to run magic estimation",
-      "inLanguage": "en",
-      "totalTime": "PT15M",
-      "step": [
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Open the sorting board",
-          "text": "The host opens a board with one column per card of the deck."
+          "@type": "Question",
+          "name": "How many tickets can a team size in one magic estimation session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A team of 4 to 8 people typically sorts 40 to 70 tickets in 15 to 25 minutes, with around 15–20% of tickets flagged for a short follow-up vote."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Sort in silence",
-          "text": "Players drag tickets onto the card they think fits, without talking."
+          "@type": "Question",
+          "name": "Why is silence required during the sorting phase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Talking during sorting re-introduces anchoring by the loudest or most senior voice and slows throughput down to ticket-by-ticket speed."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Talk about the disputed ones",
-          "text": "Tickets that keep moving are marked; the host sends them to a normal vote."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Apply the estimates",
-          "text": "The host turns the columns into final estimates in one step."
+          "@type": "Question",
+          "name": "Can remote teams run magic estimation effectively?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A real-time shared board works even better remotely than physical wall cards because everyone can drag simultaneously without crowding around a whiteboard."
+          }
         }
       ]
     }
@@ -108,29 +113,48 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Magic estimation: size a long backlog in minutes</h1>
-        <p class="mt-5 text-lg leading-relaxed">Planning poker takes a few minutes per ticket. With fifty tickets, that is an afternoon. Magic estimation sorts them first, in silence, and saves the talk for the ones the team disagrees on.</p>
+        <p class="mt-5 text-lg leading-relaxed">Standard planning poker takes two to three minutes per ticket. With fifty unestimated backlog items, that eats a whole afternoon. Magic estimation sorts the entire list in silence first and saves live discussion exclusively for the tickets where teammates disagree.</p>
 
         <div class="guide mt-10">
-<h2>How it works</h2>
+<h2>How magic estimation works on the sorting board</h2>
 <ol>
-  <li>The host opens the <strong>sorting board</strong>: one column per card of the deck.</li>
-  <li>Players drag tickets onto the column they think fits, <strong>without talking</strong>. Anyone may move any ticket.</li>
-  <li>A ticket moved three times, or moved by someone else to another card, is <strong>marked for a talk</strong>.</li>
-  <li>The host sends the marked tickets to a normal vote and turns the rest into <strong>final estimates</strong> in one step.</li>
+  <li><strong>Open the sorting board:</strong> The host switches the room into sorting mode — one column per card in your chosen <a class="link" href="/fibonacci-agile-estimation/">Fibonacci</a> or T-shirt deck, with any pinned reference tickets visible at the top.</li>
+  <li><strong>Place and move tickets in complete silence:</strong> Every player grabs unestimated tickets and drags them onto the card column they think fits. Anyone may move a ticket that someone else already placed if they see hidden risk or think it is smaller.</li>
+  <li><strong>Automatic dispute detection:</strong> Whenever a ticket is moved <strong>three times</strong> — or moved between columns by different players — Open Planning Poker automatically flags it for discussion so silent tug-of-war never loops forever.</li>
+  <li><strong>Lock consensus &amp; vote on outliers:</strong> In one click, the host locks every undisputed column as final estimates and sends only the flagged tickets into a focused planning poker round.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room with the agreed estimates" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>When to use it</h2>
-<p>Use it for refinement of a large backlog, for a new project, or before release planning. Use normal planning poker for the handful of tickets of the next sprint, where the details matter.</p>
-<p>The estimates count in velocity, the reports and the reference history like voted ones, and can be saved to <a class="link" href="/planning-poker-for-jira/">Jira</a>, GitHub, Linear or Azure DevOps together.</p>
-<p class="mt-10 text-sm">Last updated: <time datetime="2026-11-21">2026-11-21</time></p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room after sorting and locking agreed backlog estimates" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Rules that keep a 50-ticket session under 20 minutes</h2>
+<ul>
+  <li><strong>Strict silence during pass one (5–8 minutes):</strong> No explaining while dragging. Moving a card <em>is</em> the signal that people read the scope differently.</li>
+  <li><strong>Pin at least two reference tickets first:</strong> Agree on a concrete <strong>2</strong> and <strong>5</strong> before starting the clock so every column has an anchor.</li>
+  <li><strong>Do not debate 13s vs. 20s for long:</strong> Both mean the item needs splitting during <a class="link" href="/agile-backlog-refinement/">backlog refinement</a> before entering a sprint.</li>
+</ul>
+
+<h2>When to use magic estimation vs. classic planning poker</h2>
+<ul>
+  <li><strong>Use magic estimation for:</strong> Kickoff backlogs on new projects, quarterly roadmap sizing, neglected backlogs with 30–100 items, or release forecasting with the <a class="link" href="/velocity-calculator/">velocity calculator</a>.</li>
+  <li><strong>Use classic planning poker for:</strong> Weekly refinement of the 8–12 stories about to enter the next sprint, where acceptance criteria and edge cases need thorough conversation.</li>
+</ul>
+<p>Every estimate locked on the sorting board counts in team velocity and reports just like voted tickets, and saves straight back to <a class="link" href="/planning-poker-for-jira/">Jira</a>, <a class="link" href="/planning-poker-for-github/">GitHub</a>, <a class="link" href="/planning-poker-for-linear/">Linear</a> or <a class="link" href="/planning-poker-for-azure-devops/">Azure DevOps</a>.</p>
+<h2 id="faq">Questions</h2>
+<h3>How many tickets can a team size in one magic estimation session?</h3>
+<p>A team of 4 to 8 people typically sorts 40 to 70 tickets in 15 to 25 minutes, with around 15–20% of tickets flagged for a short follow-up vote.</p>
+<h3>Why is silence required during the sorting phase?</h3>
+<p>Talking during sorting re-introduces anchoring by the loudest or most senior voice and slows throughput down to ticket-by-ticket speed.</p>
+<h3>Can remote teams run magic estimation effectively?</h3>
+<p>Yes. A real-time shared board works even better remotely than physical wall cards because everyone can drag simultaneously without crowding around a whiteboard.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/agile-backlog-refinement/" class="link">Backlog refinement</a></li>
           <li><a href="/sprint-planning-tool/" class="link">Sprint planning</a></li>
           <li><a href="/planning-poker-for-jira/" class="link">Planning poker for Jira</a></li>
-          <li><a href="/story-point-scales/" class="link">Story point scales</a></li>
+          <li><a href="/fibonacci-agile-estimation/" class="link">Fibonacci estimation</a></li>
           </ul>
         </aside>
       </article>

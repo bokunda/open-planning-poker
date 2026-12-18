@@ -44,8 +44,9 @@ POSTS = {}
 POSTS["public-api-build-your-own-apps"] = {
     "en": {
         "title": "Build your own apps on the Open Planning Poker API",
+        "metaTitle": "Build on the Planning Poker API | Open Planning Poker",
         "nav": "Build on the public API",
-        "description": "The public API and webhooks of Open Planning Poker are free: build a dashboard, connect a tool we do not support, or practise integrations against a real API with real data.",
+        "description": "Use our free planning poker API and signed webhooks to build velocity dashboards, connect custom trackers or practise real integrations.",
         "lead": "Every team room now has a small read-only API and signed webhooks. They are free, documented, and real, which makes them a good place to build your own tools or to practise integration work.",
         "body": f"""
 <h2>What you can build</h2>
@@ -77,8 +78,9 @@ POSTS["public-api-build-your-own-apps"] = {
     },
     "sr": {
         "title": "Pravi svoje aplikacije na Open Planning Poker API-ju",
+        "metaTitle": "Pravi aplikacije na našem API-ju | Open Planning Poker",
         "nav": "Pravi na javnom API-ju",
-        "description": "Javni API i webhookovi Open Planning Pokera su besplatni: napravi dashboard, poveži alat koji još ne podržavamo ili vežbaj integracije na pravom API-ju sa pravim podacima.",
+        "description": "Koristi besplatan planning poker API i potpisane webhookove za dashboarde brzine, povezivanje alata ili vežbanje pravih integracija.",
         "lead": "Svaka timska soba sada ima mali API samo za čitanje i potpisane webhookove. Besplatni su, dokumentovani i pravi, pa su dobro mesto da napraviš svoje alate ili vežbaš integracije.",
         "body": f"""
 <h2>Šta možeš da napraviš</h2>
@@ -110,8 +112,9 @@ POSTS["public-api-build-your-own-apps"] = {
     },
     "de": {
         "title": "Eigene Apps auf der Open-Planning-Poker-API bauen",
+        "metaTitle": "Eigene Apps auf der Poker-API bauen | Open Planning Poker",
         "nav": "Auf der öffentlichen API bauen",
-        "description": "Die öffentliche API und die Webhooks von Open Planning Poker sind kostenlos: Bau ein Dashboard, binde ein Tool an, das wir noch nicht unterstützen, oder übe Integrationen an einer echten API mit echten Daten.",
+        "description": "Nutze unsere kostenlose API und signierte Webhooks für Velocity-Dashboards, eigene Tracker-Brücken oder realistische Integrationsübungen.",
         "lead": "Jeder Team-Raum hat jetzt eine kleine API zum Lesen und signierte Webhooks. Sie sind kostenlos, dokumentiert und echt und damit ein guter Ort, eigene Tools zu bauen oder Integrationen zu üben.",
         "body": f"""
 <h2>Was du bauen kannst</h2>
@@ -146,8 +149,9 @@ POSTS["public-api-build-your-own-apps"] = {
 POSTS["sprint-retros-in-the-team-room"] = {
     "en": {
         "title": "Sprint retros in the team room, starting from the numbers",
+        "metaTitle": "Sprint Retros in the Team Room | Open Planning Poker",
         "nav": "Sprint retros",
-        "description": "Run the sprint retro where you planned the sprint: write in silence, group, vote with dots and carry action items over, with the sprint's estimation numbers on the board.",
+        "description": "Run sprint retrospectives right where you planned: silent cards, grouping, dot voting, carryover actions and sprint estimation metrics.",
         "lead": "Most teams plan in one tool and hold the retro in another. Open Planning Poker now runs both in the same team room, so the retro starts from what actually happened in the sprint.",
         "body": f"""
 <h2>Four steps</h2>
@@ -169,8 +173,9 @@ POSTS["sprint-retros-in-the-team-room"] = {
     },
     "sr": {
         "title": "Retrospektive sprinta u timskoj sobi, polazeći od brojki",
+        "metaTitle": "Retrospektive sprinta u timskoj sobi | Open Planning Poker",
         "nav": "Retrospektive sprinta",
-        "description": "Vodi retrospektivu tamo gde si planirao sprint: piši u tišini, grupiši, glasaj tačkicama i prenesi akcije dalje, uz brojke procena sprinta na tabli.",
+        "description": "Vodi sprint retrospektive tamo gde si planirao: pisanje u tišini, grupisanje, glasanje tačkicama, prenos akcija i brojke sprinta.",
         "lead": "Većina timova planira u jednom alatu, a retrospektivu drži u drugom. Open Planning Poker sada vodi oboje u istoj timskoj sobi, pa retrospektiva polazi od onoga što se stvarno desilo u sprintu.",
         "body": f"""
 <h2>Četiri koraka</h2>
@@ -192,8 +197,9 @@ POSTS["sprint-retros-in-the-team-room"] = {
     },
     "de": {
         "title": "Sprint-Retros im Team-Raum, ausgehend von den Zahlen",
+        "metaTitle": "Sprint-Retros im Team-Raum | Open Planning Poker",
         "nav": "Sprint-Retros",
-        "description": "Führ die Sprint-Retro dort, wo du den Sprint geplant hast: still schreiben, gruppieren, mit Punkten abstimmen und Maßnahmen mitnehmen, mit den Schätzzahlen des Sprints auf dem Board.",
+        "description": "Führe Sprint-Retros direkt im Team-Raum: still schreiben, gruppieren, abstimmen, offene Maßnahmen mitnehmen und Sprint-Zahlen nutzen.",
         "lead": "Die meisten Teams planen in einem Tool und halten die Retro in einem anderen. Open Planning Poker führt jetzt beides im selben Team-Raum, damit die Retro bei dem beginnt, was im Sprint wirklich passiert ist.",
         "body": f"""
 <h2>Vier Schritte</h2>
@@ -218,8 +224,9 @@ POSTS["sprint-retros-in-the-team-room"] = {
 POSTS["share-a-session-recap"] = {
     "en": {
         "title": "Share how a planning session went, in one link",
+        "metaTitle": "Shareable Planning Poker Recaps | Open Planning Poker",
         "nav": "Shareable recaps",
-        "description": "A read-only recap link for stakeholders: tickets, final estimates, total points, consensus and discussion time, with a preview card in Slack, Teams and email.",
+        "description": "Share a read-only planning poker recap link: final estimates, total points, consensus and discussion time with rich Slack and Teams previews.",
         "lead": "After planning, someone always asks what was decided. A recap link answers it without inviting them into the room or copying numbers into a message.",
         "body": f"""
 <h2>What the recap shows</h2>
@@ -237,8 +244,9 @@ POSTS["share-a-session-recap"] = {
     },
     "sr": {
         "title": "Podeli kako je prošla sesija planiranja, jednim linkom",
+        "metaTitle": "Deljivi rezime sesije planiranja | Open Planning Poker",
         "nav": "Rezime za deljenje",
-        "description": "Link do rezimea samo za čitanje, za zainteresovane: tiketi, konačne procene, ukupno poena, konsenzus i vreme diskusije, uz karticu za pregled u Slacku, Teams-u i mailu.",
+        "description": "Podeli read-only link do rezimea sesije: konačne procene, ukupno poena, konsenzus i vreme diskusije uz pregled u Slacku i Teams-u.",
         "lead": "Posle planiranja neko uvek pita šta je dogovoreno. Link do rezimea odgovara na to, bez pozivanja u sobu i bez prepisivanja brojki u poruku.",
         "body": f"""
 <h2>Šta rezime prikazuje</h2>
@@ -256,8 +264,9 @@ POSTS["share-a-session-recap"] = {
     },
     "de": {
         "title": "Teilen, wie eine Planungssitzung lief, mit einem Link",
+        "metaTitle": "Planungssitzungen als Rückblick teilen | Open Planning Poker",
         "nav": "Rückblick teilen",
-        "description": "Ein schreibgeschützter Rückblick-Link für Stakeholder: Tickets, endgültige Schätzungen, Punkte gesamt, Konsens und Diskussionszeit, mit Vorschaukarte in Slack, Teams und E-Mail.",
+        "description": "Teile einen schreibgeschützten Rückblick-Link: Schätzungen, Punkte, Konsens und Diskussionszeit mit Vorschaukarte in Slack und Teams.",
         "lead": "Nach der Planung fragt immer jemand, was entschieden wurde. Ein Rückblick-Link beantwortet das, ohne ihn in den Raum einzuladen oder Zahlen in eine Nachricht zu kopieren.",
         "body": f"""
 <h2>Was der Rückblick zeigt</h2>
@@ -278,8 +287,9 @@ POSTS["share-a-session-recap"] = {
 POSTS["ai-help-that-never-picks-a-card"] = {
     "en": {
         "title": "AI help in planning poker that never picks a card",
+        "metaTitle": "AI Help That Never Picks a Card | Open Planning Poker",
         "nav": "AI help, not AI estimates",
-        "description": "An optional assistant checks a ticket for gaps before voting, suggests how to split a big one, and summarizes the discussion in one sentence. It never suggests an estimate.",
+        "description": "An optional AI assistant checks tickets for gaps, suggests splits for huge stories and summarizes discussions — without ever suggesting a card.",
         "lead": "An estimate is a team's shared understanding, so a model should not make it. What a model can do well is ask the questions the team forgot and write the note nobody wants to write.",
         "body": """
 <h2>Three small jobs</h2>
@@ -300,8 +310,9 @@ POSTS["ai-help-that-never-picks-a-card"] = {
     },
     "sr": {
         "title": "AI pomoć u planning pokeru koja nikad ne bira kartu",
+        "metaTitle": "AI pomoć koja ne bira kartu | Open Planning Poker",
         "nav": "AI pomoć, ne AI procene",
-        "description": "Opcioni asistent proverava tiket pre glasanja, predlaže kako da se podeli veliki tiket i sažima diskusiju u jednu rečenicu. Nikad ne predlaže procenu.",
+        "description": "Opcioni AI asistent proverava tikete, predlaže podelu velikih zadataka i sažima diskusiju u jednu rečenicu — bez predlaganja procene.",
         "lead": "Procena je zajedničko razumevanje tima, pa je model ne treba da pravi. Ono što model dobro radi je da postavi pitanja koja je tim zaboravio i da napiše belešku koju niko ne želi da piše.",
         "body": """
 <h2>Tri mala posla</h2>
@@ -322,8 +333,9 @@ POSTS["ai-help-that-never-picks-a-card"] = {
     },
     "de": {
         "title": "KI-Hilfe beim Planning Poker, die nie eine Karte wählt",
+        "metaTitle": "KI-Hilfe ohne KI-Schätzungen | Open Planning Poker",
         "nav": "KI-Hilfe, keine KI-Schätzung",
-        "description": "Ein optionaler Assistent prüft ein Ticket vor dem Abstimmen auf Lücken, schlägt vor, wie man ein großes aufteilt, und fasst die Diskussion in einem Satz zusammen. Eine Schätzung schlägt er nie vor.",
+        "description": "Ein optionaler KI-Assistent prüft Tickets auf Lücken, schlägt Splits vor und fasst Diskussionen zusammen — ohne je eine Karte vorzuschlagen.",
         "lead": "Eine Schätzung ist das gemeinsame Verständnis eines Teams, also sollte kein Modell sie machen. Was ein Modell gut kann: die Fragen stellen, die das Team vergessen hat, und die Notiz schreiben, die niemand schreiben will.",
         "body": """
 <h2>Drei kleine Aufgaben</h2>
@@ -347,8 +359,9 @@ POSTS["ai-help-that-never-picks-a-card"] = {
 POSTS["organizations-teams-side-by-side"] = {
     "en": {
         "title": "Organizations: every team room of a company in one place",
+        "metaTitle": "Organizations: Compare Agile Teams | Open Planning Poker",
         "nav": "Organizations",
-        "description": "Put the team rooms of a company under one organization: invite with a link, roles admin and member, and every team's first-vote agreement, re-votes and velocity side by side.",
+        "description": "Group your company's team rooms under one organization: invite links, admin roles, first-vote agreement, re-votes and velocity side by side.",
         "lead": "When several teams estimate with Open Planning Poker, someone wants to see them together. Organizations do that without taking the rooms away from their teams.",
         "body": """
 <h2>How it works</h2>
@@ -372,8 +385,9 @@ POSTS["organizations-teams-side-by-side"] = {
     },
     "sr": {
         "title": "Organizacije: sve timske sobe jedne kompanije na jednom mestu",
+        "metaTitle": "Organizacije: sve timske sobe zajedno | Open Planning Poker",
         "nav": "Organizacije",
-        "description": "Okupi timske sobe kompanije u jednu organizaciju: poziv preko linka, uloge administrator i član, i slaganje u prvom glasanju, ponovna glasanja i brzina svih timova jedno pored drugog.",
+        "description": "Okupi timske sobe kompanije u jednu organizaciju: pozivi linkom, uloge i pregled slaganja, ponovnih glasanja i brzine svih timova.",
         "lead": "Kad više timova procenjuje u Open Planning Pokeru, neko želi da ih vidi zajedno. Organizacije to rade bez oduzimanja soba timovima.",
         "body": """
 <h2>Kako radi</h2>
@@ -397,8 +411,9 @@ POSTS["organizations-teams-side-by-side"] = {
     },
     "de": {
         "title": "Organisationen: alle Team-Räume eines Unternehmens an einem Ort",
+        "metaTitle": "Organisationen: Teams im Überblick | Open Planning Poker",
         "nav": "Organisationen",
-        "description": "Fass die Team-Räume eines Unternehmens in einer Organisation zusammen: Einladung per Link, Rollen Admin und Mitglied, und die Einigkeit beim ersten Abstimmen, Neuabstimmungen und Velocity aller Teams nebeneinander.",
+        "description": "Bündle alle Team-Räume deines Unternehmens: Einladungslink, Rollen und Übersicht über Einigkeit, Neuabstimmungen und Velocity.",
         "lead": "Wenn mehrere Teams mit Open Planning Poker schätzen, will jemand sie zusammen sehen. Organisationen machen das, ohne den Teams ihre Räume wegzunehmen.",
         "body": """
 <h2>So funktioniert es</h2>
@@ -425,8 +440,9 @@ POSTS["organizations-teams-side-by-side"] = {
 POSTS["run-a-better-discussion"] = {
     "en": {
         "title": "Run a better discussion after the reveal",
+        "metaTitle": "Run Better Discussions After Reveal | Open Planning Poker",
         "nav": "A better discussion",
-        "description": "Notes from the lowest and highest voters, a discussion timer, a confidence check, reactions and a needs-information flag: small tools that keep the talk after a split vote short and useful.",
+        "description": "Outlier notes, a discussion timer, confidence checks, reactions and a needs-info flag: lightweight tools to keep split-vote talks focused.",
         "lead": "The reveal is where planning poker pays off or wastes time. When the votes are far apart, the next five minutes decide whether the team learns something or just argues.",
         "body": """
 <h2>Let the outliers speak first</h2>
@@ -445,8 +461,9 @@ POSTS["run-a-better-discussion"] = {
     },
     "sr": {
         "title": "Vodi bolju diskusiju posle otkrivanja karata",
+        "metaTitle": "Bolja diskusija posle otkrivanja karata | Open Planning Poker",
         "nav": "Bolja diskusija",
-        "description": "Beleške najnižeg i najvišeg glasa, tajmer diskusije, provera sigurnosti, reakcije i oznaka „treba više informacija”: mali alati koji razgovor posle podeljenog glasanja drže kratkim i korisnim.",
+        "description": "Beleške krajnjih glasova, tajmer diskusije, provera sigurnosti i reakcije: alati koji razgovor posle podeljenog glasanja drže kratkim.",
         "lead": "Otkrivanje karata je trenutak kada se planning poker isplati ili gubi vreme. Kad su glasovi daleko, narednih pet minuta odlučuje da li će tim nešto naučiti ili samo raspravljati.",
         "body": """
 <h2>Neka prvo govore krajnji glasovi</h2>
@@ -465,8 +482,9 @@ POSTS["run-a-better-discussion"] = {
     },
     "de": {
         "title": "Eine bessere Diskussion nach dem Aufdecken führen",
+        "metaTitle": "Bessere Diskussion nach dem Aufdecken | Open Planning Poker",
         "nav": "Eine bessere Diskussion",
-        "description": "Notizen der niedrigsten und höchsten Stimme, ein Diskussions-Timer, eine Sicherheitsabfrage, Reaktionen und eine Markierung „braucht mehr Informationen“: kleine Werkzeuge, die das Gespräch nach einer geteilten Abstimmung kurz und nützlich halten.",
+        "description": "Ausreißer-Notizen, Diskussions-Timer, Sicherheitsabfrage und Reaktionen: Werkzeuge, die Gespräche nach geteilten Stimmen kurz halten.",
         "lead": "Beim Aufdecken lohnt sich Planning Poker oder kostet Zeit. Liegen die Stimmen weit auseinander, entscheiden die nächsten fünf Minuten, ob das Team etwas lernt oder nur streitet.",
         "body": """
 <h2>Zuerst sprechen die Ausreißer</h2>
@@ -488,11 +506,14 @@ POSTS["run-a-better-discussion"] = {
 ORDER = list(POSTS)
 
 INDEX = {
-    "en": {"title": "Blog", "nav": "Blog", "description": "What is new in Open Planning Poker and how to get more out of planning poker, retros and sprint planning.",
+    "en": {"title": "Agile estimation & planning poker blog", "metaTitle": "Agile Estimation & Planning Poker Blog | Open Planning Poker", "nav": "Blog",
+           "description": "Guides and release stories on planning poker, story points, sprint retrospectives, public API webhooks and team facilitation.",
            "lead": "Short articles about features and about running estimation and retros well.", "read": "Read"},
-    "sr": {"title": "Blog", "nav": "Blog", "description": "Šta je novo u Open Planning Pokeru i kako da izvučeš više iz planning pokera, retrospektiva i planiranja sprinta.",
+    "sr": {"title": "Blog o agilnoj proceni i planning pokeru", "metaTitle": "Blog o agilnoj proceni i planning pokeru | Open Planning Poker", "nav": "Blog",
+           "description": "Tekstovi i novosti o planning pokeru, story poenima, sprint retrospektivama, javnom API-ju i efikasnim timskim diskusijama.",
            "lead": "Kratki članci o funkcijama i o tome kako dobro voditi procene i retrospektive.", "read": "Pročitaj"},
-    "de": {"title": "Blog", "nav": "Blog", "description": "Neues in Open Planning Poker und wie du mehr aus Planning Poker, Retros und Sprint-Planung herausholst.",
+    "de": {"title": "Blog zu agiler Schätzung & Planning Poker", "metaTitle": "Blog zu Planning Poker & Agiler Schätzung | Open Planning Poker", "nav": "Blog",
+           "description": "Artikel und Neuigkeiten zu Planning Poker, Story Points, Sprint-Retros, öffentlicher API und besseren Schätzdiskussionen.",
            "lead": "Kurze Artikel über Funktionen und darüber, wie man Schätzungen und Retros gut führt.", "read": "Lesen"},
 }
 
@@ -503,7 +524,7 @@ def index_page(lang):
         f'<article class="not-prose mt-6"><h2 class="font-display text-xl font-extrabold text-gray-900 dark:text-white"><a class="link" href="{prefix(lang)}blog/{slug}/">{html.escape(POSTS[slug][lang]["title"])}</a></h2>'
         f'<p class="mt-2">{html.escape(POSTS[slug][lang]["description"])}</p></article>'
         for slug in ORDER)
-    return {"title": t["title"], "nav": t["nav"], "description": t["description"], "lead": t["lead"], "body": items}
+    return {"title": t["title"], "metaTitle": t["metaTitle"], "nav": t["nav"], "description": t["description"], "lead": t["lead"], "body": items}
 
 
 def write(slug, lang, page, related, kind):
@@ -515,9 +536,12 @@ def write(slug, lang, page, related, kind):
 
 for lang in ("en", "sr", "de"):
     posts = [(f"blog/{s}", POSTS[s][lang]["nav"]) for s in ORDER]
-    write("blog", lang, index_page(lang), posts[:3], "WebPage")
+    write("blog", lang, index_page(lang), [("what-is-planning-poker", {"en": "What is planning poker?", "sr": "Šta je planning poker?", "de": "Was ist Planning Poker?"}[lang]),
+                                           ("story-points-vs-hours", {"en": "Story points vs hours", "sr": "Story poeni vs sati", "de": "Story Points vs. Stunden"}[lang]),
+                                           ("planning-poker-tools-compared", {"en": "Tools compared", "sr": "Poređenje alata", "de": "Tools im Vergleich"}[lang])], "CollectionPage")
+    n = len(posts)
     for i, slug in enumerate(ORDER):
         page = dict(POSTS[slug][lang])
-        related = [p for p in posts if p[0] != f"blog/{slug}"][:2] + [("blog", INDEX[lang]["nav"])]
-        write(f"blog/{slug}", lang, page, related, "Article")
+        related = [posts[(i + 1) % n], posts[(i + 2) % n], posts[(i - 1) % n], ("blog", INDEX[lang]["nav"])]
+        write(f"blog/{slug}", lang, page, related, "BlogPosting")
 print("wrote", len(ORDER), "articles and the index")

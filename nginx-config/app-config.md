@@ -27,7 +27,7 @@ server {
     add_header Content-Security-Policy "frame-ancestors 'self' https://teams.microsoft.com https://*.teams.microsoft.com https://*.cloud.microsoft https://*.office.com https://*.skype.com" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header X-Robots-Tag "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" always;
+    # Robots directives are set per-route in Angular SSR so ephemeral rooms, recaps and 404s stay noindex.
 
     # Gzip
     gzip on;

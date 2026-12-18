@@ -1,6 +1,6 @@
 import { Apollo } from 'apollo-angular';
 import { Component, inject, OnInit, afterNextRender, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Mutation, Query, RegisterUserInput, User } from '../../graphql/graphql-gateway.service';
@@ -42,6 +42,7 @@ export class HomeComponent implements OnInit {
 
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly document = inject(DOCUMENT);
   private readonly route = inject(ActivatedRoute);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly i18n = inject(TranslocoService);
@@ -95,42 +96,66 @@ export class HomeComponent implements OnInit {
     this.breadcrumbItems = items;
   }
 
+  private setCanonical(url: string): void {
+    let link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
+  }
+
   private updatePageMeta(): void {
-    if (this.isRetroView) {
-      this.title.setTitle(this.i18n.translate('meta.retroTitle'));
-      return;
-    }
-    if (this.isOrgView) {
-      this.title.setTitle(this.i18n.translate('meta.orgTitle'));
-      return;
-    }
-    if (this.isTeamView) {
-      this.title.setTitle(this.i18n.translate(this.route.snapshot.paramMap.get('teamId') ? 'meta.teamRoomTitle' : 'meta.teamRoomsTitle'));
-      return;
-    }
-    const gameId = this.route.snapshot.paramMap.get('id');
-    const ticketId = this.route.snapshot.paramMap.get('ticketId');
     const baseUrl = 'https://app.openplanningpoker.com';
-    let pageUrl = baseUrl;
+    const indexRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+    const noindexRobots = 'noindex, nofollow';
+
+    const gameId = this.route.snapshot.paramMap.get('id') ?? this.route.snapshot.paramMap.get('gameId');
+    const ticketId = this.route.snapshot.paramMap.get('ticketId');
+    const teamId = this.route.snapshot.paramMap.get('teamId');
+    const orgId = this.route.snapshot.paramMap.get('orgId');
+    const routePath = this.route.snapshot.routeConfig?.path ?? '';
+
+    let pageUrl = `${baseUrl}/`;
     let pageTitle = this.i18n.translate('meta.homeTitle');
     let pageDesc = this.i18n.translate('meta.homeDescription');
+    let robots = indexRobots;
 
-    if (gameId && ticketId) {
+    if (this.isRetroView) {
+      pageUrl = gameId ? `${baseUrl}/retro/${gameId}` : `${baseUrl}/team`;
+      pageTitle = this.i18n.translate('meta.retroTitle');
+      robots = noindexRobots;
+    } else if (this.isOrgView) {
+      pageUrl = orgId ? `${baseUrl}/org/${orgId}` : `${baseUrl}/org`;
+      pageTitle = this.i18n.translate('meta.orgTitle');
+      robots = orgId ? noindexRobots : indexRobots;
+    } else if (this.isTeamView) {
+      pageUrl = teamId ? `${baseUrl}/team/${teamId}` : `${baseUrl}/team`;
+      pageTitle = this.i18n.translate(teamId ? 'meta.teamRoomTitle' : 'meta.teamRoomsTitle');
+      robots = teamId ? noindexRobots : indexRobots;
+    } else if (gameId && ticketId) {
       pageUrl = `${baseUrl}/game/${gameId}/ticket/${ticketId}`;
       pageTitle = this.i18n.translate('meta.votingTitle');
       pageDesc = this.i18n.translate('meta.votingDescription');
+      robots = noindexRobots;
     } else if (gameId) {
       pageUrl = `${baseUrl}/game/${gameId}`;
       pageTitle = this.i18n.translate('meta.roomTitle');
       pageDesc = this.i18n.translate('meta.roomDescription');
+      robots = noindexRobots;
+    } else if (routePath === 'game') {
+      pageUrl = `${baseUrl}/game`;
     }
 
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: 'description', content: pageDesc });
-    this.meta.updateTag({ rel: 'canonical', href: pageUrl });
+    this.meta.updateTag({ name: 'robots', content: robots });
+    this.setCanonical(pageUrl);
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:description', content: pageDesc });
     this.meta.updateTag({ property: 'og:url', content: pageUrl });
+    this.meta.updateTag({ name: 'twitter:url', content: pageUrl });
     this.meta.updateTag({ name: 'twitter:title', content: pageTitle });
     this.meta.updateTag({ name: 'twitter:description', content: pageDesc });
   }

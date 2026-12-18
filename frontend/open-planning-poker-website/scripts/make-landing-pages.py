@@ -12,6 +12,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from landing_render import APP, picture, render  # noqa: E402
 from landing_tools import SCALES_SCRIPT, VELOCITY_SCRIPT, scales_tool, velocity_tool  # noqa: E402
 from landing_api import api_page  # noqa: E402
+from landing_story_points import PAGE as STORY_POINTS_PAGE  # noqa: E402
+from landing_trackers import TRACKER_PAGES  # noqa: E402
+from landing_evergreen import EVERGREEN_PAGES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATE = "2026-11-21"
@@ -25,8 +28,9 @@ PAGES["velocity-calculator"] = {
     "kind": "WebPage",
     "en": {
         "title": "Sprint velocity and capacity calculator",
+        "metaTitle": "Sprint Velocity & Capacity Calculator | Open Planning Poker",
         "nav": "Velocity calculator",
-        "description": "Free sprint velocity calculator: enter the points of your last sprints and who is available, and get how many story points fit in the next sprint. Runs in your browser.",
+        "description": "Free sprint velocity calculator: enter recent sprint points and team availability to estimate story points for the next sprint. Runs in your browser.",
         "lead": "How many points fit in the next sprint? Enter what your team finished in the last sprints and how many days each person has. Nothing leaves your browser.",
         "app": "Sprint velocity and capacity calculator",
         "body": """
@@ -49,8 +53,9 @@ PAGES["velocity-calculator"] = {
     },
     "sr": {
         "title": "Kalkulator brzine i kapaciteta sprinta",
+        "metaTitle": "Kalkulator brzine sprinta | Open Planning Poker",
         "nav": "Kalkulator brzine",
-        "description": "Besplatan kalkulator brzine sprinta: unesi poene poslednjih sprintova i ko je dostupan, i saznaj koliko story pointsa staje u sledeći sprint. Radi u tvom browseru.",
+        "description": "Besplatan kalkulator brzine sprinta: unesi poene prošlih sprintova i dostupne dane tima da izračunaš kapacitet za sledeći sprint.",
         "lead": "Koliko poena staje u sledeći sprint? Unesi šta je tim završio u poslednjim sprintovima i koliko dana ima svaka osoba. Ništa ne napušta tvoj browser.",
         "app": "Kalkulator brzine i kapaciteta sprinta",
         "body": """
@@ -73,8 +78,9 @@ PAGES["velocity-calculator"] = {
     },
     "de": {
         "title": "Rechner für Sprint-Velocity und Kapazität",
+        "metaTitle": "Sprint-Velocity- & Kapazitätsrechner | Open Planning Poker",
         "nav": "Velocity-Rechner",
-        "description": "Kostenloser Velocity-Rechner: Gib die Punkte deiner letzten Sprints und die Verfügbarkeit ein und sieh, wie viele Story Points in den nächsten Sprint passen. Läuft in deinem Browser.",
+        "description": "Kostenloser Velocity-Rechner: Gib vergangene Sprint-Punkte und Verfügbarkeit ein und berechne das Punkte-Budget für den nächsten Sprint.",
         "lead": "Wie viele Punkte passen in den nächsten Sprint? Gib ein, was dein Team in den letzten Sprints geschafft hat und wie viele Tage jede Person hat. Nichts verlässt deinen Browser.",
         "app": "Rechner für Sprint-Velocity und Kapazität",
         "body": """
@@ -101,8 +107,9 @@ PAGES["story-point-scales"] = {
     "kind": "WebPage",
     "en": {
         "title": "Story point scales and a T-shirt size converter",
+        "metaTitle": "Story Point Scales & T-Shirt Converter | Open Planning Poker",
         "nav": "Story point scales",
-        "description": "Compare Fibonacci, modified Fibonacci, powers of 2 and T-shirt sizes side by side with example tickets, and turn T-shirt sizes into points. Free, in your browser.",
+        "description": "Compare Fibonacci, modified Fibonacci, powers of 2 and T-shirt sizes with example tickets, and convert T-shirt sizes to story points in your browser.",
         "lead": "Pick the scale that fits your team. The table puts the common decks side by side with an example ticket for each size; the converter turns T-shirt sizes into points.",
         "app": "Story point scale and T-shirt size converter",
         "body": """
@@ -169,87 +176,7 @@ PAGES["story-point-scales"] = {
 
 # --- Trackers (OPP-179)
 
-TRACKER = {
-    "jira": {"name": "Jira", "source": {"en": "a sprint, a board or a JQL query", "sr": "sprinta, table ili JQL upita", "de": "einem Sprint, einem Board oder einer JQL-Abfrage"},
-             "field": "Story Points", "sprint": True},
-    "github": {"name": "GitHub", "source": {"en": "a repository, filtered by labels", "sr": "repozitorijuma, filtrirane po labelama", "de": "einem Repository, nach Labels gefiltert"},
-               "field": {"en": "an \"estimate: N\" label", "sr": "labelu \"estimate: N\"", "de": "ein Label \"estimate: N\""}, "sprint": False},
-    "linear": {"name": "Linear", "source": {"en": "a team's active cycle or its open issues", "sr": "aktivnog ciklusa tima ili njegovih otvorenih issue-a", "de": "dem aktiven Zyklus eines Teams oder seinen offenen Issues"},
-               "field": {"en": "the issue's estimate (whole numbers)", "sr": "procenu issue-a (celi brojevi)", "de": "die Schätzung des Issues (ganze Zahlen)"}, "sprint": False},
-    "azure-devops": {"name": "Azure DevOps", "source": {"en": "a project, by iteration path or a WIQL query", "sr": "projekta, po putanji iteracije ili WIQL upitu", "de": "einem Projekt, per Iterationspfad oder WIQL-Abfrage"},
-                     "field": {"en": "Story Points, Effort or Size, whichever the work item has", "sr": "Story Points, Effort ili Size, šta god work item ima", "de": "Story Points, Effort oder Size, je nachdem, was das Work Item hat"}, "sprint": False},
-}
-
-TRACKER_TEXT = {
-    "en": {
-        "title": "Planning poker for {name}", "nav": "Planning poker for {name}",
-        "description": "Free planning poker for {name}: import issues, vote in secret with your team and save the agreed estimate back to {name}. Open source, no sign-up for players.",
-        "lead": "Estimate your {name} backlog together. Import the issues, vote with hidden cards, reveal at once and write the agreed estimate back to {name} in one click.",
-        "steps": [("Connect {name}", "The host connects {name} once from the import dialog. Players never need an account."),
-                  ("Import the issues", "Choose issues from {source}. Each issue becomes a ticket with its link and description."),
-                  ("Vote and reveal", "Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters."),
-                  ("Save the estimate", "After the reveal, save the agreed card to {field} with one click, or save all estimates of the session at once.")],
-        "howName": "How to run planning poker with {name}",
-        "body_extra": "<h2>Plan the sprint too</h2>\n<p>In a team room you set each member's days, get a point budget from past sprints and pick the issues that fit. For Jira, the planned issues move into an active or future sprint of a board in one step.</p>",
-        "body_other": "<h2>Sort a long backlog first</h2>\n<p>With many issues, start with the sorting board: players drag issues onto card columns in silence, and only the ones they disagree on get a full vote. All estimates are then saved to {name} together.</p>",
-        "privacy": "<h2>What is stored</h2>\n<p>The connection token is stored encrypted on the server and never reaches the browser. Disconnecting deletes it. Read the <a class=\"link\" href=\"/privacy/\">privacy policy</a> for details.</p>",
-        "alt": "Planning poker room after the reveal, with the votes and the agreed estimate",
-        "faq": [("Is the {name} integration free?", "Yes. Every integration of Open Planning Poker is free, including import and saving estimates back."),
-                ("Do players need a {name} account?", "No. Only the host connects {name}; players join the room with a link.")],
-    },
-    "sr": {
-        "title": "Planning poker za {name}", "nav": "Planning poker za {name}",
-        "description": "Besplatan planning poker za {name}: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u {name}. Otvoren kod, bez registracije za igrače.",
-        "lead": "Procenite {name} backlog zajedno. Uvezi issue-e, glasajte skrivenim kartama, otkrijte ih odjednom i upišite dogovorenu procenu nazad u {name} jednim klikom.",
-        "steps": [("Poveži {name}", "Host jednom povezuje {name} iz dijaloga za uvoz. Igračima nikad ne treba nalog."),
-                  ("Uvezi issue-e", "Izaberi issue-e iz {source}. Svaki issue postaje tiket sa linkom i opisom."),
-                  ("Glasajte i otkrijte", "Svi biraju kartu tajno. Host otkriva karte, a soba prikazuje raspon, prosek i beleške najnižeg i najvišeg glasa."),
-                  ("Sačuvaj procenu", "Posle otkrivanja sačuvaj dogovorenu kartu u {field} jednim klikom, ili sačuvaj sve procene sesije odjednom.")],
-        "howName": "Kako voditi planning poker sa {name}",
-        "body_extra": "<h2>Isplaniraj i sprint</h2>\n<p>U timskoj sobi podešavaš dane svakog člana, dobijaš budžet poena iz prošlih sprintova i biraš issue-e koji staju. Za Jiru, planirani issue-i se jednim potezom premeštaju u aktivan ili budući sprint table.</p>",
-        "body_other": "<h2>Prvo rasporedi dugačak backlog</h2>\n<p>Kad ima mnogo issue-a, počni od table za sortiranje: igrači u tišini prevlače issue-e na kolone karata, a pravo glasanje dobijaju samo oni oko kojih se ne slažu. Sve procene se zatim zajedno čuvaju u {name}.</p>",
-        "privacy": "<h2>Šta se čuva</h2>\n<p>Token veze se čuva šifrovan na serveru i nikad ne stiže do browsera. Prekid veze ga briše. Detalje pročitaj u <a class=\"link\" href=\"/privacy/\">politici privatnosti</a>.</p>",
-        "alt": "Soba za planning poker posle otkrivanja, sa glasovima i dogovorenom procenom",
-        "faq": [("Da li je integracija sa {name} besplatna?", "Da. Svaka integracija Open Planning Pokera je besplatna, uključujući uvoz i čuvanje procena nazad."),
-                ("Da li igračima treba {name} nalog?", "Ne. Samo host povezuje {name}; igrači ulaze u sobu preko linka.")],
-    },
-    "de": {
-        "title": "Planning Poker für {name}", "nav": "Planning Poker für {name}",
-        "description": "Kostenloses Planning Poker für {name}: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach {name} speichern. Open Source, ohne Anmeldung für Spieler.",
-        "lead": "Schätzt euer {name}-Backlog gemeinsam. Importiere die Issues, stimmt mit verdeckten Karten ab, deckt gleichzeitig auf und schreibt die vereinbarte Schätzung mit einem Klick zurück nach {name}.",
-        "steps": [("{name} verbinden", "Der Host verbindet {name} einmal im Import-Dialog. Spieler brauchen nie ein Konto."),
-                  ("Issues importieren", "Wähle Issues aus {source}. Jedes Issue wird ein Ticket mit Link und Beschreibung."),
-                  ("Abstimmen und aufdecken", "Alle wählen geheim eine Karte. Der Host deckt auf, und der Raum zeigt die Streuung, den Durchschnitt und die Notizen der niedrigsten und höchsten Stimme."),
-                  ("Schätzung speichern", "Nach dem Aufdecken speicherst du die vereinbarte Karte mit einem Klick in {field}, oder alle Schätzungen der Sitzung auf einmal.")],
-        "howName": "So läuft Planning Poker mit {name}",
-        "body_extra": "<h2>Auch den Sprint planen</h2>\n<p>Im Team-Raum trägst du die Tage jedes Mitglieds ein, bekommst ein Punkte-Budget aus vergangenen Sprints und wählst die passenden Issues. Bei Jira kommen die geplanten Issues in einem Schritt in einen aktiven oder zukünftigen Sprint eines Boards.</p>",
-        "body_other": "<h2>Zuerst ein langes Backlog sortieren</h2>\n<p>Bei vielen Issues beginnst du mit dem Sortier-Board: Die Spieler ziehen Issues still auf Kartenspalten, und nur die, bei denen sie sich uneinig sind, bekommen eine richtige Abstimmung. Danach werden alle Schätzungen zusammen in {name} gespeichert.</p>",
-        "privacy": "<h2>Was gespeichert wird</h2>\n<p>Das Verbindungs-Token wird verschlüsselt auf dem Server gespeichert und erreicht nie den Browser. Beim Trennen wird es gelöscht. Details stehen in der <a class=\"link\" href=\"/privacy/\">Datenschutzerklärung</a>.</p>",
-        "alt": "Planning-Poker-Raum nach dem Aufdecken, mit den Stimmen und der vereinbarten Schätzung",
-        "faq": [("Ist die {name}-Integration kostenlos?", "Ja. Jede Integration von Open Planning Poker ist kostenlos, auch der Import und das Zurückspeichern der Schätzungen."),
-                ("Brauchen Spieler ein {name}-Konto?", "Nein. Nur der Host verbindet {name}; die Spieler treten dem Raum über einen Link bei.")],
-    },
-}
-
-
-def tracker_page(key, lang):
-    tr = TRACKER[key]
-    t = TRACKER_TEXT[lang]
-    name = tr["name"]
-    source = tr["source"][lang]
-    field = tr["field"] if isinstance(tr["field"], str) else tr["field"][lang]
-    f = lambda s: s.format(name=name, source=source, field=field)  # noqa: E731
-    steps = [(f(a), f(b)) for a, b in t["steps"]]
-    ol = "\n".join(f"  <li><strong>{a}</strong>: {b}</li>" for a, b in steps)
-    body = f"<h2>{f(t['howName'])}</h2>\n<ol>\n{ol}\n</ol>\n{picture('room', t['alt'])}\n" + (t["body_extra"] if tr["sprint"] else f(t["body_other"])) + "\n" + t["privacy"]
-    return {
-        "title": f(t["title"]), "nav": f(t["nav"]), "description": f(t["description"]), "lead": f(t["lead"]), "body": body,
-        "howto": {"name": f(t["howName"]), "steps": steps}, "faq": [(f(q), f(a)) for q, a in t["faq"]],
-    }
-
-
-for key in TRACKER:
-    PAGES[f"planning-poker-for-{key}"] = {"kind": "WebPage", **{lang: tracker_page(key, lang) for lang in ("en", "sr", "de")}}
+PAGES.update(TRACKER_PAGES)
 
 # --- Use cases (OPP-179)
 
@@ -257,8 +184,9 @@ PAGES["remote-planning-poker"] = {
     "kind": "Article",
     "en": {
         "title": "Planning poker for remote teams",
+        "metaTitle": "Remote Planning Poker for Agile Teams | Open Planning Poker",
         "nav": "Remote teams",
-        "description": "Run planning poker with a remote or hybrid team: one link to join, hidden votes, a shared reveal and timer, async voting across time zones, and Slack and Teams integration.",
+        "description": "Run planning poker with remote and hybrid teams: one link, hidden votes, shared timer, async voting across time zones, Slack and Teams.",
         "lead": "Remote estimation fails when people talk over each other or wait for the loudest voice. A shared room with hidden cards keeps everyone's first opinion honest, wherever they sit.",
         "body": f"""
 <h2>What a remote session needs</h2>
@@ -269,17 +197,29 @@ PAGES["remote-planning-poker"] = {
   <li><strong>Notes from the lowest and highest voters.</strong> Quiet people get heard without having to interrupt.</li>
 </ul>
 {picture('voting', 'Players voting in secret with a shared timer')}
+<h2>Remote facilitation checklist</h2>
+<ol>
+  <li><strong>Import tickets before the call.</strong> Load the next sprint's candidates from Jira, GitHub, Linear, Azure DevOps or CSV so nobody watches the host type titles live.</li>
+  <li><strong>Calibrate with one reference ticket.</strong> Spend 60 seconds reviewing a completed 3-point or 5-point story so distributed teammates share the same scale.</li>
+  <li><strong>Timebox every split vote.</strong> Start a 2-minute discussion timer after the reveal; if the ticket is still unclear, mark it as needing more information and move on.</li>
+  <li><strong>End with a shareable recap.</strong> Copy the read-only recap link into Slack or Teams so absent teammates see the agreed estimates without rewatching a recording.</li>
+</ol>
 <h2>Across time zones</h2>
-<p>With <strong>async voting</strong>, everyone votes on the tickets before the meeting; the votes stay hidden until the reveal. The call then only covers the tickets the team disagrees on.</p>
+<p>With <a class="link" href="/async-planning-poker/">async planning poker</a>, everyone votes on the tickets before the meeting; the votes stay hidden until the reveal. The call then only covers the tickets the team disagrees on.</p>
 
 <h2>Inside the tools you already use</h2>
 <p>Start a room from Slack with <code>/poker</code>, or add it as a tab to a Microsoft Teams meeting. See the <a class="link" href="/integrations/">integrations</a>.</p>
 """,
+        "faq": [
+            ("How long should a remote planning poker session last?", "Keep live remote sessions under 45 minutes. If you have more than 12 tickets, use async voting or magic estimation before the call."),
+            ("How do we stop remote teammates from staying silent?", "Turn on outlier notes so the lowest and highest voters explain their card in one line right after the reveal, without needing to talk over louder colleagues."),
+        ],
     },
     "sr": {
         "title": "Planning poker za timove na daljinu",
+        "metaTitle": "Remote planning poker za agilne timove | Open Planning Poker",
         "nav": "Timovi na daljinu",
-        "description": "Vodi planning poker sa timom na daljinu ili hibridnim timom: jedan link za ulazak, tajni glasovi, zajedničko otkrivanje i tajmer, asinhrono glasanje kroz vremenske zone, Slack i Teams.",
+        "description": "Planning poker za timove na daljinu i hibridne timove: jedan link, tajni glasovi, tajmer, asinhrono glasanje kroz vremenske zone, Slack i Teams.",
         "lead": "Procena na daljinu ne uspeva kad ljudi pričaju jedni preko drugih ili čekaju najglasnijeg. Zajednička soba sa skrivenim kartama čuva iskreno prvo mišljenje svakog, gde god da sedi.",
         "body": f"""
 <h2>Šta treba sesiji na daljinu</h2>
@@ -290,17 +230,29 @@ PAGES["remote-planning-poker"] = {
   <li><strong>Beleške najnižeg i najvišeg glasa.</strong> Tihi ljudi budu saslušani a da ne moraju da prekidaju.</li>
 </ul>
 {picture('voting', 'Igrači glasaju tajno uz zajednički tajmer')}
+<h2>Brza ček-lista za remote sesiju</h2>
+<ol>
+  <li><strong>Uvezi tikete pre poziva.</strong> Učitaj kandidate iz Jire, GitHuba, Lineara, Azure DevOpsa ili CSV-a da niko ne čeka ručno kucanje tokom sastanka.</li>
+  <li><strong>Uskladi skalu jednim referentnim tiketom.</strong> Podsetite se jednog završenog tiketa od 3 ili 5 poena da svi na pozivu dele isto merilo.</li>
+  <li><strong>Ograniči raspravu tajmerom.</strong> Pokreni tajmer od 2 minuta posle otkrivanja; ako je tiket i dalje nejasan, označi da treba više informacija i pređi na sledeći.</li>
+  <li><strong>Završi deljenjem rezimea.</strong> Nalepi link do rezimea u Slack ili Teams da kolege koje nisu bile na pozivu odmah vide dogovorene procene.</li>
+</ol>
 <h2>Kroz vremenske zone</h2>
-<p>Uz <strong>asinhrono glasanje</strong> svi glasaju o tiketima pre sastanka; glasovi ostaju skriveni do otkrivanja. Poziv onda pokriva samo tikete oko kojih se tim ne slaže.</p>
+<p>Uz <a class="link" href="/sr/async-planning-poker/">asinhroni planning poker</a> svi glasaju o tiketima pre sastanka; glasovi ostaju skriveni do otkrivanja. Poziv onda pokriva samo tikete oko kojih se tim ne slaže.</p>
 
 <h2>U alatima koje već koristiš</h2>
-<p>Pokreni sobu iz Slacka komandom <code>/poker</code> ili je dodaj kao tab u Microsoft Teams sastanak. Pogledaj <a class="link" href="/integrations/">integracije</a>.</p>
+<p>Pokreni sobu iz Slacka komandom <code>/poker</code> ili je dodaj kao tab u Microsoft Teams sastanak. Pogledaj <a class="link" href="/sr/integrations/">integracije</a>.</p>
 """,
+        "faq": [
+            ("Koliko treba da traje remote planning poker sesija?", "Drži live sesije ispod 45 minuta. Ako imaš više od 12 tiketa, iskoristi asinhrono glasanje ili magičnu procenu pre poziva."),
+            ("Kako uključiti tiše članove tima na pozivu?", "Uključi beleške krajnjih glasova kako bi najniži i najviši glas u jednom redu objasnili svoju kartu bez potrebe da prekidaju glasnije kolege."),
+        ],
     },
     "de": {
         "title": "Planning Poker für Remote-Teams",
+        "metaTitle": "Remote Planning Poker für agile Teams | Open Planning Poker",
         "nav": "Remote-Teams",
-        "description": "Planning Poker mit einem Remote- oder Hybrid-Team: ein Link zum Beitreten, geheime Stimmen, gemeinsames Aufdecken und Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.",
+        "description": "Planning Poker für Remote- und Hybrid-Teams: ein Link, geheime Stimmen, Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.",
         "lead": "Remote-Schätzungen scheitern, wenn alle durcheinanderreden oder auf die lauteste Stimme warten. Ein gemeinsamer Raum mit verdeckten Karten hält die erste Meinung aller ehrlich, egal wo sie sitzen.",
         "body": f"""
 <h2>Was eine Remote-Sitzung braucht</h2>
@@ -311,255 +263,374 @@ PAGES["remote-planning-poker"] = {
   <li><strong>Notizen der niedrigsten und höchsten Stimme.</strong> Stille Leute werden gehört, ohne unterbrechen zu müssen.</li>
 </ul>
 {picture('voting', 'Spieler stimmen geheim mit einem gemeinsamen Timer ab')}
+<h2>Checkliste für Remote-Sitzungen</h2>
+<ol>
+  <li><strong>Tickets vor dem Call importieren.</strong> Lade die Kandidaten aus Jira, GitHub, Linear, Azure DevOps oder CSV, damit niemand beim Tippen zuschaut.</li>
+  <li><strong>Mit einem Referenz-Ticket kalibrieren.</strong> Erinnert euch kurz an ein erledigtes 3er- oder 5er-Ticket, damit alle dieselbe Skala im Kopf haben.</li>
+  <li><strong>Jede Diskussion zeitlich begrenzen.</strong> Starte nach dem Aufdecken einen 2-Minuten-Timer; bleibt das Ticket unklar, markiere es als „braucht mehr Informationen“ und mach weiter.</li>
+  <li><strong>Mit einem Rückblick-Link abschließen.</strong> Teile den schreibgeschützten Link in Slack oder Teams, damit abwesende Kollegen die Schätzungen sofort sehen.</li>
+</ol>
 <h2>Über Zeitzonen hinweg</h2>
-<p>Mit <strong>asynchronem Abstimmen</strong> stimmen alle vor dem Meeting über die Tickets ab; die Stimmen bleiben bis zum Aufdecken verborgen. Im Call geht es dann nur um die Tickets, bei denen das Team uneinig ist.</p>
+<p>Mit <a class="link" href="/de/async-planning-poker/">asynchronem Planning Poker</a> stimmen alle vor dem Meeting über die Tickets ab; die Stimmen bleiben bis zum Aufdecken verborgen. Im Call geht es dann nur um die Tickets, bei denen das Team uneinig ist.</p>
 
 <h2>In den Tools, die ihr schon nutzt</h2>
-<p>Starte einen Raum in Slack mit <code>/poker</code> oder füge ihn als Tab in ein Microsoft-Teams-Meeting ein. Siehe <a class="link" href="/integrations/">Integrationen</a>.</p>
+<p>Starte einen Raum in Slack mit <code>/poker</code> oder füge ihn als Tab in ein Microsoft-Teams-Meeting ein. Siehe <a class="link" href="/de/integrations/">Integrationen</a>.</p>
 """,
+        "faq": [
+            ("Wie lange sollte eine Remote-Planning-Poker-Sitzung dauern?", "Halte Live-Sitzungen unter 45 Minuten. Bei mehr als 12 Tickets helfen asynchrones Abstimmen oder Magic Estimation vor dem Call."),
+            ("Wie werden ruhigere Teammitglieder im Call gehört?", "Schalte Ausreißer-Notizen ein: Die niedrigste und höchste Stimme schreiben nach dem Aufdecken eine kurze Begründung, ohne lautere Kollegen unterbrechen zu müssen."),
+        ],
     },
 }
 
 PAGES["scrum-estimation-for-beginners"] = {
     "kind": "Article",
+    "date": "2026-12-18",
     "en": {
         "title": "Story point estimation for Scrum beginners",
+        "metaTitle": "Scrum Estimation for Beginners | Open Planning Poker",
         "nav": "Scrum for beginners",
-        "description": "New to Scrum estimation? What story points are, how a first planning poker session works step by step, and the mistakes new teams make. With a free tool to try it.",
+        "description": "New to Scrum estimation? Learn what story points are, how a first planning poker session works step by step, and common beginner mistakes to avoid.",
         "lead": "Story points measure how big a piece of work is compared with other work, not how many hours it takes. Planning poker is the simplest way for a new team to agree on them.",
-        "body": """
-<h2>Your first session in five steps</h2>
-<ol>
-  <li><strong>Pick a reference ticket</strong> the whole team knows and call it a 3.</li>
-  <li><strong>Read the next ticket</strong> out loud; answer questions about what it means, not how long it takes.</li>
-  <li><strong>Everyone votes in secret</strong>, comparing it with the reference: smaller, about the same, or bigger?</li>
-  <li><strong>Reveal together.</strong> If the votes are far apart, the lowest and highest voters say why.</li>
-  <li><strong>Vote again once</strong> and take the card most people agree on. Move on.</li>
-</ol>
-<h2>Mistakes new teams make</h2>
+        "body": f"""
+<h2>What a story point actually combines</h2>
+<p>Beginners often assume story points are just disguised days. In reality, a story point packs three things into one relative size:</p>
 <ul>
-  <li>Turning points back into hours. Points only work as relative size.</li>
-  <li>Discussing every ticket for ten minutes. Use a timer; a close vote is good enough.</li>
-  <li>Comparing velocity between teams. Every team's scale is its own.</li>
+  <li><strong>Effort:</strong> How much work there is to build, test and review.</li>
+  <li><strong>Complexity:</strong> How tricky the logic, edge cases or architecture are.</li>
+  <li><strong>Uncertainty:</strong> What could surprise us once we open the code or call an external service.</li>
 </ul>
-<p>Next, read <a class="link" href="/what-is-planning-poker/">what planning poker is</a> and <a class="link" href="/how-to-run-planning-poker/">how to run a session</a>, or pick a scale with the <a class="link" href="/story-point-scales/">story point scales</a> tool.</p>
+<p>A repetitive task with ten form fields might have low complexity but medium effort (say, a <strong>3</strong>). A five-line change inside legacy billing logic might have tiny typing effort yet high risk — also a <strong>3</strong> or <strong>5</strong>. See <a class="link" href="/story-points-vs-hours/">story points vs hours</a> for a full comparison.</p>
+
+<h2>Your first planning poker session in five steps</h2>
+<ol>
+  <li><strong>Pick two reference tickets</strong> from work your team recently finished: a small, clean task as a <strong>2</strong>, and a multi-layer task as a <strong>5</strong>.</li>
+  <li><strong>Read the next ticket</strong> out loud; answer questions about what "done" means, not how many hours it will take.</li>
+  <li><strong>Everyone votes in secret</strong> using a <a class="link" href="/fibonacci-agile-estimation/">Fibonacci deck</a> (1, 2, 3, 5, 8, 13): is it smaller, similar, or bigger than your reference tickets?</li>
+  <li><strong>Reveal together.</strong> If cards split wide (for example 2 and 8), ask only the lowest and highest voters to explain in one minute each.</li>
+  <li><strong>Vote again once</strong>, pick the agreed card and move on. Never spend ten minutes chasing perfection on one ticket.</li>
+</ol>
+{picture('voting', 'A Scrum team voting in secret during their first planning poker session')}
+
+<h2>What the special cards mean (? and 0)</h2>
+<ul>
+  <li><strong>? (question mark):</strong> "We do not know enough to size this yet." Park the ticket for <a class="link" href="/agile-backlog-refinement/">backlog refinement</a> instead of guessing.</li>
+  <li><strong>0:</strong> Trivial change or already done.</li>
+  <li><strong>13 or higher:</strong> Too big for one sprint — split the story into smaller pieces first.</li>
+</ul>
+
+<h2>Three mistakes new Scrum teams make</h2>
+<ul>
+  <li><strong>Translating points back into hours ("1 point = 4 hours").</strong> That brings back anchoring and personal speed differences.</li>
+  <li><strong>Panicking in Sprint 1.</strong> Your first sprint calibrates the scale; <a class="link" href="/velocity-calculator/">sprint velocity</a> becomes useful after three completed sprints.</li>
+  <li><strong>Comparing velocity across teams.</strong> Team A's 30 points and Team B's 50 points use different reference tickets and cannot be compared.</li>
+</ul>
+<p>Next, read <a class="link" href="/what-is-planning-poker/">what planning poker is</a> and <a class="link" href="/how-to-run-planning-poker/">how to run a session</a>, or pick a deck with the <a class="link" href="/story-point-scales/">story point scales</a> tool.</p>
 """,
-        "howto": {"name": "How to run a first planning poker session", "steps": [
-            ("Pick a reference ticket", "Choose a ticket the whole team knows and call it a 3."),
-            ("Read the next ticket", "Read it out loud and answer questions about what it means."),
-            ("Vote in secret", "Everyone compares the ticket with the reference and picks a card."),
-            ("Reveal together", "If the votes are far apart, the lowest and highest voters explain why."),
-            ("Vote again once", "Take the card most people agree on and move on.")]},
+        "faq": [
+            ("Who votes during Scrum estimation?", "Everyone who does the work to deliver the increment — developers, QA, mobile, data or designers on the team. The Product Owner clarifies scope, and managers observe without voting."),
+            ("What if our first sprint estimates turn out wrong?", "That is normal. Do not go back and rewrite estimates mid-sprint; finish what you can, count completed points only, and use that real velocity to plan Sprint 2 better."),
+            ("Which card deck should a beginner team start with?", "Start with standard Fibonacci (0, ½, 1, 2, 3, 5, 8, 13, ?). If numbers trigger hour-counting habits, run two sprints with T-shirt sizes (XS–XL) first."),
+        ],
     },
     "sr": {
-        "title": "Procena story pointsa za Scrum početnike",
+        "title": "Procena u story poenima za Scrum početnike",
+        "metaTitle": "Scrum procena za početnike | Open Planning Poker",
         "nav": "Scrum za početnike",
-        "description": "Nov si u Scrum procenama? Šta su story points, kako izgleda prva planning poker sesija korak po korak i koje greške prave novi timovi. Uz besplatan alat da probaš.",
-        "lead": "Story points mere koliko je neki posao veliki u odnosu na drugi posao, a ne koliko sati traje. Planning poker je najjednostavniji način da se nov tim dogovori oko njih.",
-        "body": """
-<h2>Prva sesija u pet koraka</h2>
-<ol>
-  <li><strong>Izaberi referentni tiket</strong> koji ceo tim zna i nazovi ga 3.</li>
-  <li><strong>Pročitaj sledeći tiket</strong> naglas; odgovaraj na pitanja o tome šta znači, a ne koliko traje.</li>
-  <li><strong>Svi glasaju tajno</strong>, upoređujući ga sa referencom: manji, otprilike isti ili veći?</li>
-  <li><strong>Otkrijte zajedno.</strong> Ako su glasovi daleko, najniži i najviši glas kažu zašto.</li>
-  <li><strong>Glasajte još jednom</strong> i uzmite kartu oko koje se većina slaže. Idite dalje.</li>
-</ol>
-<h2>Greške koje prave novi timovi</h2>
+        "description": "Nov si u Scrum procenama? Saznaj šta su story poeni, kako izgleda prva planning poker sesija u 5 koraka i koje greške prave novi timovi.",
+        "lead": "Story poeni mere koliko je neki posao velik u poređenju sa drugim poslom, a ne koliko sati traje. Planning poker je najjednostavniji način da se nov tim dogovori oko njih.",
+        "body": f"""
+<h2>Šta sve ulazi u jedan story poen</h2>
+<p>Početnici često misle da su story poeni samo prerušeni radni dani. U praksi jedan broj spaja tri stvari:</p>
 <ul>
-  <li>Pretvaranje poena nazad u sate. Poeni rade samo kao relativna veličina.</li>
-  <li>Diskusija od deset minuta o svakom tiketu. Koristi tajmer; blizak glas je dovoljno dobar.</li>
-  <li>Poređenje brzine između timova. Svaki tim ima svoju skalu.</li>
+  <li><strong>Obim rada (effort):</strong> Koliko posla ima oko razvoja, testiranja i pregleda koda.</li>
+  <li><strong>Složenost:</strong> Koliko su zahtevni logika, arhitektura i granični slučajevi.</li>
+  <li><strong>Neizvesnost:</strong> Šta može da nas iznenadi kad otvorimo stari kod ili eksterni servis.</li>
 </ul>
-<p>Dalje pročitaj <a class="link" href="/what-is-planning-poker/">šta je planning poker</a> i <a class="link" href="/how-to-run-planning-poker/">kako se vodi sesija</a>, ili izaberi skalu alatom <a class="link" href="/story-point-scales/">skale story pointsa</a>.</p>
+<p>Zadatak sa deset sličnih polja na formi ima malu složenost, ali srednji obim (npr. <strong>3</strong>). Izmena od pet linija u starom sistemu naplate nosi mali obim kucanja, ali visok rizik — pa je isto <strong>3</strong> ili <strong>5</strong>. Detaljnije u vodiču <a class="link" href="/sr/story-points-vs-hours/">story poeni ili sati</a>.</p>
+
+<h2>Prva planning poker sesija u pet koraka</h2>
+<ol>
+  <li><strong>Izaberite dva referentna tiketa</strong> iz nedavno završenog posla: mali i čist zadatak nazovite <strong>2</strong>, a srednji zadatak <strong>5</strong>.</li>
+  <li><strong>Pročitajte sledeći tiket</strong> naglas i razjasnite šta znači „urađeno“, bez licitiranja sati.</li>
+  <li><strong>Svi glasaju tajno</strong> pomoću <a class="link" href="/sr/fibonacci-agile-estimation/">Fibonači špila</a> (1, 2, 3, 5, 8, 13): da li je manji, sličan ili veći od referenci?</li>
+  <li><strong>Otkrijte karte zajedno.</strong> Kod velikog raspona (npr. 2 i 8), samo najniži i najviši glas imaju po minut da objasne šta vide.</li>
+  <li><strong>Glasajte još jednom</strong>, zabeležite kartu oko koje se većina slaže i pređite na sledeći tiket.</li>
+</ol>
+{picture('voting', 'Scrum tim tajno glasa na svojoj prvoj planning poker sesiji')}
+
+<h2>Čemu služe posebne karte (? i 0)</h2>
+<ul>
+  <li><strong>? (upitnik):</strong> „Nemamo dovoljno informacija za procenu.“ Odložite tiket za naredni <a class="link" href="/sr/agile-backlog-refinement/">backlog refinement</a> umesto da nagađate.</li>
+  <li><strong>0:</strong> Zadatak je trivijalan ili već urađen.</li>
+  <li><strong>13 ili više:</strong> Preveliko za jedan sprint — prvo podelite priču na manje delove.</li>
+</ul>
+
+<h2>Tri česte greške novih Scrum timova</h2>
+<ul>
+  <li><strong>Pretvaranje poena nazad u sate („1 poen = 4 sata“).</strong> Time vraćaš sidrenje i razlike u brzini pojedinaca.</li>
+  <li><strong>Briga zbog promašaja u prvom sprintu.</strong> Prvi sprint služi za uigravanje skale; <a class="link" href="/sr/velocity-calculator/">brzina sprinta</a> postaje pouzdana posle tri završena sprinta.</li>
+  <li><strong>Poređenje brzine između timova.</strong> Svaki tim ima sopstvene referentne tikete, pa 30 poena jednog tima nije uporedivo sa 50 poena drugog.</li>
+</ul>
+<p>Dalje pročitaj <a class="link" href="/sr/what-is-planning-poker/">šta je planning poker</a> i <a class="link" href="/sr/how-to-run-planning-poker/">kako voditi sesiju</a>, ili uporedi špilove kroz <a class="link" href="/sr/story-point-scales/">skale story poena</a>.</p>
 """,
-        "howto": {"name": "Kako voditi prvu planning poker sesiju", "steps": [
-            ("Izaberi referentni tiket", "Izaberi tiket koji ceo tim zna i nazovi ga 3."),
-            ("Pročitaj sledeći tiket", "Pročitaj ga naglas i odgovori na pitanja o tome šta znači."),
-            ("Glasajte tajno", "Svi upoređuju tiket sa referencom i biraju kartu."),
-            ("Otkrijte zajedno", "Ako su glasovi daleko, najniži i najviši glas objašnjavaju zašto."),
-            ("Glasajte još jednom", "Uzmite kartu oko koje se većina slaže i idite dalje.")]},
+        "faq": [
+            ("Ko glasa tokom Scrum procene?", "Svi koji grade i testiraju proizvod — developeri, QA, dizajneri. Product Owner pojašnjava zahteve, dok menadžeri mogu da prate kao posmatrači bez glasanja."),
+            ("Šta ako u prvom sprintu pogrešno procenimo tikete?", "To je potpuno normalno. Ne menjajte procene usred sprinta; saberite samo završene poene na kraju i iskoristite tu stvarnu brzinu za planiranje drugog sprinta."),
+            ("Koji špil karata je najbolji za početnike?", "Krenite sa standardnim Fibonačijem (0, ½, 1, 2, 3, 5, 8, 13, ?). Ako brojevi podstiču preračunavanje u sate, odradite prva dva sprinta sa veličinama majica (XS–XL)."),
+        ],
     },
     "de": {
         "title": "Story-Point-Schätzung für Scrum-Einsteiger",
+        "metaTitle": "Scrum-Schätzung für Einsteiger | Open Planning Poker",
         "nav": "Scrum für Einsteiger",
-        "description": "Neu beim Schätzen in Scrum? Was Story Points sind, wie die erste Planning-Poker-Sitzung Schritt für Schritt abläuft und welche Fehler neue Teams machen. Mit kostenlosem Tool zum Ausprobieren.",
+        "description": "Neu beim Schätzen in Scrum? Was Story Points messen, wie die erste Planning-Poker-Runde in 5 Schritten läuft und typische Einsteigerfehler.",
         "lead": "Story Points messen, wie groß eine Arbeit im Vergleich zu anderer Arbeit ist, nicht wie viele Stunden sie dauert. Planning Poker ist der einfachste Weg, damit sich ein neues Team darauf einigt.",
-        "body": """
+        "body": f"""
+<h2>Was in einem Story Point steckt</h2>
+<p>Einsteiger halten Story Points oft für versteckte Arbeitstage. Tatsächlich bündelt ein Story Point drei Faktoren in einer relativen Größe:</p>
+<ul>
+  <li><strong>Aufwand:</strong> Wie viel Arbeit in Umsetzung, Tests und Code-Review steckt.</li>
+  <li><strong>Komplexität:</strong> Wie knifflig Logik, Architektur oder Sonderfälle sind.</li>
+  <li><strong>Unsicherheit:</strong> Welche Überraschungen in Altcode oder fremden Schnittstellen lauern können.</li>
+</ul>
+<p>Zehn einfache Formularfelder haben wenig Komplexität, aber mittleren Aufwand (etwa eine <strong>3</strong>). Fünf Zeilen im alten Abrechnungskern haben wenig Tipparbeit, aber hohes Risiko — ebenfalls eine <strong>3</strong> oder <strong>5</strong>. Mehr dazu unter <a class="link" href="/de/story-points-vs-hours/">Story Points vs. Stunden</a>.</p>
+
 <h2>Die erste Sitzung in fünf Schritten</h2>
 <ol>
-  <li><strong>Wähle ein Referenz-Ticket</strong>, das das ganze Team kennt, und nenne es eine 3.</li>
-  <li><strong>Lies das nächste Ticket</strong> laut vor; beantworte Fragen dazu, was es bedeutet, nicht wie lange es dauert.</li>
-  <li><strong>Alle stimmen geheim ab</strong> und vergleichen es mit der Referenz: kleiner, etwa gleich oder größer?</li>
-  <li><strong>Gemeinsam aufdecken.</strong> Liegen die Stimmen weit auseinander, sagen die niedrigste und die höchste Stimme warum.</li>
-  <li><strong>Einmal neu abstimmen</strong> und die Karte nehmen, auf die sich die meisten einigen. Weiter.</li>
+  <li><strong>Zwei Referenz-Tickets wählen:</strong> Nehmt aus erledigter Arbeit eine kleine klare Aufgabe als <strong>2</strong> und eine mittlere Querschnittsaufgabe als <strong>5</strong>.</li>
+  <li><strong>Nächstes Ticket vorlesen:</strong> Klärt, was „fertig“ bedeutet — ohne über Stunden zu verhandeln.</li>
+  <li><strong>Geheim abstimmen:</strong> Mit einem <a class="link" href="/de/fibonacci-agile-estimation/">Fibonacci-Deck</a> (1, 2, 3, 5, 8, 13) vergleicht jeder das Ticket mit den Referenzen.</li>
+  <li><strong>Gemeinsam aufdecken:</strong> Liegen Karten weit auseinander (z. B. 2 und 8), sprechen nur die niedrigste und höchste Stimme je eine Minute.</li>
+  <li><strong>Einmal neu abstimmen</strong>, Karte festlegen und weitergehen.</li>
 </ol>
-<h2>Fehler, die neue Teams machen</h2>
+{picture('voting', 'Ein Scrum-Team stimmt in seiner ersten Planning-Poker-Sitzung geheim ab')}
+
+<h2>Was die Sonderkarten (? und 0) bedeuten</h2>
 <ul>
-  <li>Punkte wieder in Stunden umrechnen. Punkte funktionieren nur als relative Größe.</li>
-  <li>Jedes Ticket zehn Minuten diskutieren. Nutzt einen Timer; eine knappe Abstimmung reicht.</li>
-  <li>Velocity zwischen Teams vergleichen. Jedes Team hat seine eigene Skala.</li>
+  <li><strong>? (Fragezeichen):</strong> „Uns fehlen Infos zum Schätzen.“ Ticket fürs nächste <a class="link" href="/de/agile-backlog-refinement/">Backlog Refinement</a> zurückstellen statt raten.</li>
+  <li><strong>0:</strong> Trivial oder bereits erledigt.</li>
+  <li><strong>13 oder höher:</strong> Zu groß für einen Sprint — Story vorher kleiner schneiden.</li>
 </ul>
-<p>Lies als Nächstes, <a class="link" href="/what-is-planning-poker/">was Planning Poker ist</a> und <a class="link" href="/how-to-run-planning-poker/">wie eine Sitzung abläuft</a>, oder wähle eine Skala mit dem Tool <a class="link" href="/story-point-scales/">Story-Point-Skalen</a>.</p>
+
+<h2>Drei typische Fehler neuer Scrum-Teams</h2>
+<ul>
+  <li><strong>Punkte wieder in Stunden umrechnen („1 Point = 4 Stunden“).</strong> Das holt Ankereffekte sofort zurück.</li>
+  <li><strong>Nervosität im ersten Sprint.</strong> Sprint 1 kalibriert die Skala; die <a class="link" href="/de/velocity-calculator/">Sprint-Velocity</a> pendelt sich nach drei Sprints ein.</li>
+  <li><strong>Velocity zwischen Teams vergleichen.</strong> Jedes Team hat eigene Referenz-Tickets; Punktzahlen verschiedener Teams sind nicht vergleichbar.</li>
+</ul>
+<p>Lies weiter unter <a class="link" href="/de/what-is-planning-poker/">Was ist Planning Poker?</a> und <a class="link" href="/de/how-to-run-planning-poker/">Sitzung leiten</a> oder teste das <a class="link" href="/de/story-point-scales/">Story-Point-Skalen-Tool</a>.</p>
 """,
-        "howto": {"name": "So läuft die erste Planning-Poker-Sitzung", "steps": [
-            ("Referenz-Ticket wählen", "Wähle ein Ticket, das das ganze Team kennt, und nenne es eine 3."),
-            ("Nächstes Ticket lesen", "Lies es laut vor und beantworte Fragen dazu, was es bedeutet."),
-            ("Geheim abstimmen", "Alle vergleichen das Ticket mit der Referenz und wählen eine Karte."),
-            ("Gemeinsam aufdecken", "Liegen die Stimmen weit auseinander, erklären die niedrigste und die höchste Stimme warum."),
-            ("Einmal neu abstimmen", "Nehmt die Karte, auf die sich die meisten einigen, und macht weiter.")]},
+        "faq": [
+            ("Wer stimmt beim Schätzen in Scrum mit ab?", "Alle, die an Umsetzung und Prüfung arbeiten — Entwicklung, QA, Design. Der Product Owner klärt Fragen; Führungskräfte können als Beobachter ohne Stimmrecht teilnehmen."),
+            ("Was, wenn unsere Schätzungen im ersten Sprint danebenliegen?", "Völlig normal. Ändert Schätzungen nicht mitten im Sprint; zählt am Ende nur fertiggestellte Punkte und nutzt diese reale Velocity für Sprint 2."),
+            ("Mit welchem Kartendeck sollten Einsteiger starten?", "Standard-Fibonacci (0, ½, 1, 2, 3, 5, 8, 13, ?) ist der bewährte Start. Falls Zahlen sofort in Stunden umgerechnet werden, helfen anfangs T-Shirt-Größen (XS–XL)."),
+        ],
     },
 }
 
 PAGES["magic-estimation"] = {
     "kind": "Article",
+    "date": "2026-12-18",
     "en": {
         "title": "Magic estimation: size a long backlog in minutes",
+        "metaTitle": "Magic Estimation (Silent Sorting) | Open Planning Poker",
         "nav": "Magic estimation",
-        "description": "Magic estimation (silent sorting) sizes dozens of backlog items in minutes: players place tickets on card columns without talking, and only disputed tickets get a full planning poker vote.",
-        "lead": "Planning poker takes a few minutes per ticket. With fifty tickets, that is an afternoon. Magic estimation sorts them first, in silence, and saves the talk for the ones the team disagrees on.",
+        "description": "Size 50+ backlog items in 15 minutes with magic estimation (silent relative sorting): drag tickets onto card columns and vote only on disputed ones.",
+        "lead": "Standard planning poker takes two to three minutes per ticket. With fifty unestimated backlog items, that eats a whole afternoon. Magic estimation sorts the entire list in silence first and saves live discussion exclusively for the tickets where teammates disagree.",
         "body": f"""
-<h2>How it works</h2>
+<h2>How magic estimation works on the sorting board</h2>
 <ol>
-  <li>The host opens the <strong>sorting board</strong>: one column per card of the deck.</li>
-  <li>Players drag tickets onto the column they think fits, <strong>without talking</strong>. Anyone may move any ticket.</li>
-  <li>A ticket moved three times, or moved by someone else to another card, is <strong>marked for a talk</strong>.</li>
-  <li>The host sends the marked tickets to a normal vote and turns the rest into <strong>final estimates</strong> in one step.</li>
+  <li><strong>Open the sorting board:</strong> The host switches the room into sorting mode — one column per card in your chosen <a class="link" href="/fibonacci-agile-estimation/">Fibonacci</a> or T-shirt deck, with any pinned reference tickets visible at the top.</li>
+  <li><strong>Place and move tickets in complete silence:</strong> Every player grabs unestimated tickets and drags them onto the card column they think fits. Anyone may move a ticket that someone else already placed if they see hidden risk or think it is smaller.</li>
+  <li><strong>Automatic dispute detection:</strong> Whenever a ticket is moved <strong>three times</strong> — or moved between columns by different players — Open Planning Poker automatically flags it for discussion so silent tug-of-war never loops forever.</li>
+  <li><strong>Lock consensus &amp; vote on outliers:</strong> In one click, the host locks every undisputed column as final estimates and sends only the flagged tickets into a focused planning poker round.</li>
 </ol>
-{picture('room', 'Planning poker room with the agreed estimates')}
-<h2>When to use it</h2>
-<p>Use it for refinement of a large backlog, for a new project, or before release planning. Use normal planning poker for the handful of tickets of the next sprint, where the details matter.</p>
-<p>The estimates count in velocity, the reports and the reference history like voted ones, and can be saved to <a class="link" href="/planning-poker-for-jira/">Jira</a>, GitHub, Linear or Azure DevOps together.</p>
+{picture('room', 'Planning poker room after sorting and locking agreed backlog estimates')}
+
+<h2>Rules that keep a 50-ticket session under 20 minutes</h2>
+<ul>
+  <li><strong>Strict silence during pass one (5–8 minutes):</strong> No explaining while dragging. Moving a card <em>is</em> the signal that people read the scope differently.</li>
+  <li><strong>Pin at least two reference tickets first:</strong> Agree on a concrete <strong>2</strong> and <strong>5</strong> before starting the clock so every column has an anchor.</li>
+  <li><strong>Do not debate 13s vs. 20s for long:</strong> Both mean the item needs splitting during <a class="link" href="/agile-backlog-refinement/">backlog refinement</a> before entering a sprint.</li>
+</ul>
+
+<h2>When to use magic estimation vs. classic planning poker</h2>
+<ul>
+  <li><strong>Use magic estimation for:</strong> Kickoff backlogs on new projects, quarterly roadmap sizing, neglected backlogs with 30–100 items, or release forecasting with the <a class="link" href="/velocity-calculator/">velocity calculator</a>.</li>
+  <li><strong>Use classic planning poker for:</strong> Weekly refinement of the 8–12 stories about to enter the next sprint, where acceptance criteria and edge cases need thorough conversation.</li>
+</ul>
+<p>Every estimate locked on the sorting board counts in team velocity and reports just like voted tickets, and saves straight back to <a class="link" href="/planning-poker-for-jira/">Jira</a>, <a class="link" href="/planning-poker-for-github/">GitHub</a>, <a class="link" href="/planning-poker-for-linear/">Linear</a> or <a class="link" href="/planning-poker-for-azure-devops/">Azure DevOps</a>.</p>
 """,
-        "howto": {"name": "How to run magic estimation", "time": "PT15M", "steps": [
-            ("Open the sorting board", "The host opens a board with one column per card of the deck."),
-            ("Sort in silence", "Players drag tickets onto the card they think fits, without talking."),
-            ("Talk about the disputed ones", "Tickets that keep moving are marked; the host sends them to a normal vote."),
-            ("Apply the estimates", "The host turns the columns into final estimates in one step.")]},
+        "faq": [
+            ("How many tickets can a team size in one magic estimation session?", "A team of 4 to 8 people typically sorts 40 to 70 tickets in 15 to 25 minutes, with around 15–20% of tickets flagged for a short follow-up vote."),
+            ("Why is silence required during the sorting phase?", "Talking during sorting re-introduces anchoring by the loudest or most senior voice and slows throughput down to ticket-by-ticket speed."),
+            ("Can remote teams run magic estimation effectively?", "Yes. A real-time shared board works even better remotely than physical wall cards because everyone can drag simultaneously without crowding around a whiteboard."),
+        ],
     },
     "sr": {
-        "title": "Magična procena: rasporedi dugačak backlog za nekoliko minuta",
+        "title": "Magična procena: rasporedi dugačak backlog za par minuta",
+        "metaTitle": "Magična procena backloga | Open Planning Poker",
         "nav": "Magična procena",
-        "description": "Magična procena (tiho sortiranje) procenjuje desetine stavki iz backloga za nekoliko minuta: igrači bez razgovora stavljaju tikete na kolone karata, a pravo glasanje dobijaju samo sporni tiketi.",
-        "lead": "Planning poker traje nekoliko minuta po tiketu. Sa pedeset tiketa to je celo popodne. Magična procena ih prvo raspoređuje u tišini, a razgovor čuva za one oko kojih se tim ne slaže.",
+        "description": "Proceni 50+ tiketa za 15 minuta uz magičnu procenu (tiho relativno sortiranje): prevuci tikete po kolonama karata i glasaj samo o spornim.",
+        "lead": "Klasičan planning poker traje dva-tri minuta po tiketu. Sa pedeset neprocenjenih stavki to pojede celo popodne. Magična procena prvo u tišini rasporedi ceo spisak, a razgovor sačuva isključivo za tikete oko kojih se tim ne slaže.",
         "body": f"""
-<h2>Kako radi</h2>
+<h2>Kako radi magična procena na tabli za sortiranje</h2>
 <ol>
-  <li>Host otvara <strong>tablu za sortiranje</strong>: po jedna kolona za svaku kartu špila.</li>
-  <li>Igrači prevlače tikete na kolonu za koju misle da odgovara, <strong>bez razgovora</strong>. Svako može da pomeri bilo koji tiket.</li>
-  <li>Tiket pomeren tri puta, ili koji je neko drugi premestio na drugu kartu, dobija <strong>oznaku za razgovor</strong>.</li>
-  <li>Host šalje označene tikete na obično glasanje, a ostale jednim potezom pretvara u <strong>konačne procene</strong>.</li>
+  <li><strong>Otvori tablu za sortiranje:</strong> Host prebacuje sobu u režim sortiranja — po jedna kolona za svaku kartu iz <a class="link" href="/sr/fibonacci-agile-estimation/">Fibonači</a> ili T-shirt špila, uz prikazane referentne tikete na vrhu.</li>
+  <li><strong>Prevlačite tikete u potpunoj tišini:</strong> Svi igrači istovremeno uzimaju neprocenjene tikete i stavljaju ih u kolonu za koju misle da odgovara. Svako sme da premesti tiket u drugu kolonu ako vidi skriveni rizik ili misli da je manji.</li>
+  <li><strong>Automatsko prepoznavanje spornih tiketa:</strong> Čim se neki tiket pomeri <strong>tri puta</strong> između kolona, Open Planning Poker ga automatski obeležava za razgovor kako se tiho premeštanje ne bi vrtelo ukrug.</li>
+  <li><strong>Sačuvaj čiste kolone i glasaj samo za sporne:</strong> Jednim klikom host pretvara neosporne kolone u konačne procene, a obeležene tikete šalje na kratko glasanje.</li>
 </ol>
-{picture('room', 'Soba za planning poker sa dogovorenim procenama')}
-<h2>Kada je koristiti</h2>
-<p>Koristi je za refinement velikog backloga, za nov projekat ili pre planiranja izdanja. Za nekoliko tiketa sledećeg sprinta, gde su detalji bitni, koristi običan planning poker.</p>
-<p>Procene se računaju u brzinu, izveštaje i istoriju referenci kao i one iz glasanja, i mogu zajedno da se sačuvaju u <a class="link" href="/planning-poker-for-jira/">Jiru</a>, GitHub, Linear ili Azure DevOps.</p>
+{picture('room', 'Soba za planning poker sa dogovorenim procenama posle sortiranja')}
+
+<h2>Pravila koja drže sesiju od 50 tiketa ispod 20 minuta</h2>
+<ul>
+  <li><strong>Potpuna tišina u prvom prolazu (5–8 minuta):</strong> Nema objašnjavanja dok traje prevlačenje. Samo pomeranje kartice je signal da dvoje ljudi različito čitaju obim posla.</li>
+  <li><strong>Zakačite bar dva referentna tiketa pre starta:</strong> Dogovorite čistu <strong>2</strong> i <strong>5</strong> pre početka da svaka kolona ima jasno sidro.</li>
+  <li><strong>Ne trošite vreme na 13 protiv 20:</strong> Obe karte znače da priču treba podeliti na narednom <a class="link" href="/sr/agile-backlog-refinement/">backlog refinementu</a>.</li>
+</ul>
+
+<h2>Kada koristiti magičnu procenu, a kada klasičan planning poker</h2>
+<ul>
+  <li><strong>Magična procena je idealna za:</strong> Početni backlog novog projekta, kvartalno planiranje, zapušten backlog od 30–100 stavki ili prognozu uz <a class="link" href="/sr/velocity-calculator/">kalkulator brzine</a>.</li>
+  <li><strong>Klasičan planning poker je bolji za:</strong> Nedeljnu pripremu 8–12 priča za naredni sprint, gde detalji i kriterijumi prihvatanja traže razgovor.</li>
+</ul>
+<p>Sve procene sa table za sortiranje ulaze u brzinu tima i izveštaje isto kao i izglasane, i čuvaju se nazad u <a class="link" href="/sr/planning-poker-for-jira/">Jiru</a>, <a class="link" href="/sr/planning-poker-for-github/">GitHub</a>, <a class="link" href="/sr/planning-poker-for-linear/">Linear</a> ili <a class="link" href="/sr/planning-poker-for-azure-devops/">Azure DevOps</a>.</p>
 """,
-        "howto": {"name": "Kako voditi magičnu procenu", "time": "PT15M", "steps": [
-            ("Otvori tablu za sortiranje", "Host otvara tablu sa po jednom kolonom za svaku kartu špila."),
-            ("Sortirajte u tišini", "Igrači bez razgovora prevlače tikete na kartu za koju misle da odgovara."),
-            ("Razgovarajte o spornim", "Tiketi koji se stalno pomeraju dobijaju oznaku; host ih šalje na obično glasanje."),
-            ("Primeni procene", "Host jednim potezom pretvara kolone u konačne procene.")]},
+        "faq": [
+            ("Koliko tiketa tim može da proceni u jednoj sesiji magične procene?", "Tim od 4 do 8 ljudi obično rasporedi 40 do 70 tiketa za 15 do 25 minuta, pri čemu oko 15–20% tiketa ode na kratku diskusiju i glasanje."),
+            ("Zašto je tišina obavezna tokom sortiranja?", "Razgovor tokom sortiranja odmah vraća sidrenje oko najglasnijeg člana i usporava tempo na brzinu pojedinačnog glasanja."),
+            ("Da li magična procena dobro radi za remote timove?", "Da, čak i bolje nego fizičke kartice na zidu, jer svi učesnici mogu istovremeno da prevlače tikete bez gužve ispred table."),
+        ],
     },
     "de": {
         "title": "Magic Estimation: ein langes Backlog in Minuten schätzen",
+        "metaTitle": "Magic Estimation fürs Backlog | Open Planning Poker",
         "nav": "Magic Estimation",
-        "description": "Magic Estimation (stilles Sortieren) schätzt Dutzende Backlog-Einträge in Minuten: Die Spieler legen Tickets ohne zu reden auf Kartenspalten, nur strittige Tickets bekommen eine richtige Abstimmung.",
-        "lead": "Planning Poker braucht ein paar Minuten pro Ticket. Bei fünfzig Tickets ist das ein Nachmittag. Magic Estimation sortiert sie zuerst still und spart das Gespräch für die, bei denen das Team uneinig ist.",
+        "description": "50+ Backlog-Tickets in 15 Minuten schätzen mit Magic Estimation (stilles Sortieren): auf Kartenspalten ziehen und nur über strittige abstimmen.",
+        "lead": "Klassisches Planning Poker dauert zwei bis drei Minuten pro Ticket. Bei fünfzig offenen Einträgen kostet das einen halben Tag. Magic Estimation sortiert die gesamte Liste zuerst still vor und hebt sich Gespräche nur für strittige Tickets auf.",
         "body": f"""
-<h2>So funktioniert es</h2>
+<h2>So läuft Magic Estimation auf dem Sortier-Board</h2>
 <ol>
-  <li>Der Host öffnet das <strong>Sortier-Board</strong>: eine Spalte pro Karte des Decks.</li>
-  <li>Die Spieler ziehen Tickets auf die Spalte, die sie für passend halten, <strong>ohne zu reden</strong>. Jeder darf jedes Ticket bewegen.</li>
-  <li>Ein Ticket, das dreimal bewegt oder von jemand anderem auf eine andere Karte gezogen wurde, wird <strong>für ein Gespräch markiert</strong>.</li>
-  <li>Der Host schickt die markierten Tickets in eine normale Abstimmung und macht den Rest in einem Schritt zu <strong>endgültigen Schätzungen</strong>.</li>
+  <li><strong>Sortier-Board öffnen:</strong> Der Host wechselt in den Sortiermodus — eine Spalte pro Karte eures <a class="link" href="/de/fibonacci-agile-estimation/">Fibonacci-</a> oder T-Shirt-Decks, mit angepinnten Referenz-Tickets am Spaltenkopf.</li>
+  <li><strong>Tickets komplett still einordnen:</strong> Alle ziehen gleichzeitig ungeschätzte Tickets auf die passende Spalte. Jede Person darf auch bereits abgelegte Tickets verschieben, wenn sie versteckte Risiken erkennt.</li>
+  <li><strong>Automatische Konflikterkennung:</strong> Wird ein Ticket <strong>dreimal</strong> verschoben, markiert Open Planning Poker es automatisch für eine Besprechung — stilles Hin-und-Her endet sofort.</li>
+  <li><strong>Konsens übernehmen &amp; Ausreißer abstimmen:</strong> Mit einem Klick übernimmt der Host alle unstrittigen Spalten als feste Schätzung und schickt nur die markierten Tickets ins reguläre Voting.</li>
 </ol>
-{picture('room', 'Planning-Poker-Raum mit den vereinbarten Schätzungen')}
-<h2>Wann es passt</h2>
-<p>Nutze es fürs Refinement eines großen Backlogs, für ein neues Projekt oder vor der Release-Planung. Für die paar Tickets des nächsten Sprints, bei denen Details zählen, nimm normales Planning Poker.</p>
-<p>Die Schätzungen zählen in Velocity, Berichten und Referenz-Historie wie abgestimmte und lassen sich zusammen in <a class="link" href="/planning-poker-for-jira/">Jira</a>, GitHub, Linear oder Azure DevOps speichern.</p>
+{picture('room', 'Planning-Poker-Raum mit übernommenen Schätzungen nach dem Sortieren')}
+
+<h2>Drei Regeln für 50 Tickets in unter 20 Minuten</h2>
+<ul>
+  <li><strong>Konsequente Stille in Runde eins (5–8 Minuten):</strong> Keine Erklärungen beim Ziehen. Das Verschieben selbst zeigt bereits, wo Sichtweisen abweichen.</li>
+  <li><strong>Vorab zwei Referenz-Tickets festlegen:</strong> Einigt euch auf eine klare <strong>2</strong> und <strong>5</strong>, damit jede Spalte einen Maßstab hat.</li>
+  <li><strong>Nicht über 13 gegen 20 streiten:</strong> Beide Karten heißen, dass das Ticket im <a class="link" href="/de/agile-backlog-refinement/">Backlog Refinement</a> noch geteilt werden muss.</li>
+</ul>
+
+<h2>Wann Magic Estimation und wann klassisches Planning Poker?</h2>
+<ul>
+  <li><strong>Magic Estimation nutzen für:</strong> Projektstarts, Quartals-Roadmaps, gewachsene Backlogs mit 30–100 Einträgen oder Prognosen mit dem <a class="link" href="/de/velocity-calculator/">Velocity-Rechner</a>.</li>
+  <li><strong>Klassisches Planning Poker nutzen für:</strong> Die 8–12 Kandidaten des nächsten Sprints, bei denen Details und Akzeptanzkriterien zählen.</li>
+</ul>
+<p>Alle übernommenen Werte fließen normal in Velocity und Berichte ein und lassen sich gesammelt nach <a class="link" href="/de/planning-poker-for-jira/">Jira</a>, <a class="link" href="/de/planning-poker-for-github/">GitHub</a>, <a class="link" href="/de/planning-poker-for-linear/">Linear</a> oder <a class="link" href="/de/planning-poker-for-azure-devops/">Azure DevOps</a> speichern.</p>
 """,
-        "howto": {"name": "So läuft Magic Estimation", "time": "PT15M", "steps": [
-            ("Sortier-Board öffnen", "Der Host öffnet ein Board mit einer Spalte pro Karte des Decks."),
-            ("Still sortieren", "Die Spieler ziehen Tickets ohne zu reden auf die passende Karte."),
-            ("Über strittige sprechen", "Tickets, die immer wieder bewegt werden, werden markiert; der Host schickt sie in eine normale Abstimmung."),
-            ("Schätzungen übernehmen", "Der Host macht die Spalten in einem Schritt zu endgültigen Schätzungen.")]},
+        "faq": [
+            ("Wie viele Tickets schafft ein Team in einer Runde Magic Estimation?", "Ein Team aus 4 bis 8 Personen sortiert meist 40 bis 70 Tickets in 15 bis 25 Minuten; rund 15–20 % werden anschließend kurz besprochen."),
+            ("Warum darf beim Sortieren nicht gesprochen werden?", "Gespräche während des Ziehens erzeugen sofort wieder Ankereffekte und bremsen das Tempo auf Einzelabstimmungen herunter."),
+            ("Eignet sich Magic Estimation für Remote-Teams?", "Ja, online funktioniert es oft sogar flüssiger als an einer physischen Wand, weil alle gleichzeitig Karten bewegen können."),
+        ],
     },
 }
 
 PAGES["sprint-planning-tool"] = {
     "kind": "Article",
+    "date": "2026-12-18",
     "en": {
         "title": "Free sprint planning tool: capacity, budget and the plan",
+        "metaTitle": "Free Sprint Planning Tool | Open Planning Poker",
         "nav": "Sprint planning",
-        "description": "Plan a sprint from your team's own numbers: each member's available days, a point budget from past sprints, the tickets that fit, and a move into a Jira sprint. Free and open source.",
-        "lead": "A sprint plan is a guess about the future. It gets better when it starts from how much the team really finished and who is around this time.",
+        "description": "Plan sprints from real team numbers: member availability, point budget from past velocity, ticket selection and one-click Jira sprint sync.",
+        "lead": "Most overcommitted sprints fail on day one because the team planned against last month's best velocity while ignoring vacations, holidays and on-call days. Capacity-adjusted budgeting keeps sprint commitments realistic.",
         "body": f"""
-<h2>From estimates to a plan</h2>
+<h2>From estimates to a realistic sprint plan</h2>
 <ol>
-  <li><strong>Estimate</strong> the candidate tickets with planning poker or the sorting board.</li>
-  <li><strong>Set the capacity</strong>: the sprint length and each member's available days, in half days.</li>
-  <li><strong>Get a budget</strong> from the last sprints: points per person-day when the days are known, otherwise the average.</li>
-  <li><strong>Pick the tickets</strong> that fit; a bar shows how full the sprint is. Copy the plan as text, or move the Jira issues into a sprint.</li>
+  <li><strong>Size candidate stories ahead of time:</strong> Estimate upcoming work during <a class="link" href="/agile-backlog-refinement/">backlog refinement</a> using planning poker or <a class="link" href="/magic-estimation/">magic estimation</a>.</li>
+  <li><strong>Enter real sprint availability:</strong> Set the sprint length (e.g. 10 working days) and each teammate's available days in half-day steps, subtracting PTO, public holidays and support rotations.</li>
+  <li><strong>Get a data-backed point budget:</strong> When past sprints include person-days, the team room multiplies your historical <em>points per person-day</em> across the last three sprints by this sprint's available person-days (falling back to the 3-sprint rolling average otherwise).</li>
+  <li><strong>Select stories against the live budget bar:</strong> Toggle candidate tickets into the plan while watching the capacity bar and min–max historical range. Copy the summary or push selected issues straight into an active or future <a class="link" href="/planning-poker-for-jira/">Jira sprint</a>.</li>
 </ol>
-<p>Try the formula without an account in the <a class="link" href="/velocity-calculator/">velocity calculator</a>.</p>
-{picture('new-game', 'Starting a planning session with a chosen deck')}
-<h2>After the sprint</h2>
-<p>Run the retro in the same team room: write in silence, group, vote with dots and agree on action items, with the sprint's numbers on the board. Open action items come back at the next retro.</p>
+<p>Want to test the math right now without creating a room? Try the standalone <a class="link" href="/velocity-calculator/">sprint velocity and capacity calculator</a>.</p>
+{picture('new-game', 'Starting a sprint planning session with a chosen estimation deck')}
+
+<h2>Why capacity-adjusted velocity beats a flat target</h2>
+<p>Suppose your four-person team finished 24, 26 and 22 points over three full 40-person-day sprints (~0.60 points per person-day). Next sprint has a two-day holiday and one developer taking a week off, leaving 27 person-days. Committing to 24 points again guarantees spillover; adjusting for capacity suggests a realistic <strong>16 points</strong> before anyone feels pressured.</p>
+
+<h2>Close the loop with sprint retrospectives</h2>
+<p>At the end of the sprint, run the <a class="link" href="/blog/sprint-retros-in-the-team-room/">sprint retrospective in the exact same team room</a>: write cards in silence, group themes, dot-vote and assign action items — with planned vs. completed points, low-confidence tickets and re-vote counts visible right on the board. Open action items carry over automatically into the next sprint.</p>
 """,
-        "howto": {"name": "How to plan a sprint from your team's numbers", "steps": [
-            ("Estimate", "Estimate the candidate tickets with planning poker or the sorting board."),
-            ("Set the capacity", "Enter the sprint length and each member's available days."),
-            ("Get a budget", "Use the points per person-day of the last sprints, or their average."),
-            ("Pick the tickets", "Choose the tickets that fit and copy the plan or move it into a Jira sprint.")]},
+        "faq": [
+            ("Why does the point budget look at the last three sprints instead of ten?", "Teams, codebases and domain familiarity change over a quarter. Using the most recent three sprints reflects how the current team performs today without stale history."),
+            ("Should we fill 100% of the suggested point budget?", "Treat the budget as a ceiling, not a quota. Leaving a small buffer (10–15%) when a sprint involves unfamiliar integrations or heavy bug triage keeps delivery predictable."),
+            ("Does the sprint planner require accounts for every team member?", "No. Team rooms work without email registration, and players join planning and retro sessions with a shared link."),
+        ],
     },
     "sr": {
         "title": "Besplatan alat za planiranje sprinta: kapacitet, budžet i plan",
+        "metaTitle": "Besplatan alat za planiranje sprinta | Open Planning Poker",
         "nav": "Planiranje sprinta",
-        "description": "Planiraj sprint na osnovu brojki svog tima: dostupni dani svakog člana, budžet poena iz prošlih sprintova, tiketi koji staju i premeštanje u Jira sprint. Besplatno i otvorenog koda.",
-        "lead": "Plan sprinta je pretpostavka o budućnosti. Bolji je kad polazi od toga koliko je tim stvarno završio i ko je tu ovog puta.",
+        "description": "Planiraj sprint po stvarnim brojkama tima: dostupni dani, budžet poena iz brzine, izbor tiketa i prebacivanje u Jira sprint. Besplatno.",
+        "lead": "Većina preopterećenih sprintova propadne već prvog dana jer tim planira prema najboljem prošlom sprintu, a zanemari odmore, praznike i dežurstva. Budžet prilagođen stvarnom kapacitetu čuva realan plan.",
         "body": f"""
-<h2>Od procena do plana</h2>
+<h2>Od procena do realnog plana sprinta</h2>
 <ol>
-  <li><strong>Proceni</strong> kandidat tikete planning pokerom ili tablom za sortiranje.</li>
-  <li><strong>Podesi kapacitet</strong>: dužinu sprinta i dostupne dane svakog člana, u polovinama dana.</li>
-  <li><strong>Dobij budžet</strong> iz poslednjih sprintova: poeni po čovek-danu kad su dani poznati, inače prosek.</li>
-  <li><strong>Izaberi tikete</strong> koji staju; traka pokazuje koliko je sprint pun. Kopiraj plan kao tekst ili premesti Jira issue-e u sprint.</li>
+  <li><strong>Procenite kandidate unapred:</strong> Ocenite tikete tokom <a class="link" href="/sr/agile-backlog-refinement/">backlog refinementa</a> kroz planning poker ili <a class="link" href="/sr/magic-estimation/">magičnu procenu</a>.</li>
+  <li><strong>Unesite stvarnu dostupnost tima:</strong> Podesite dužinu sprinta (npr. 10 radnih dana) i dostupne dane svakog člana u koracima od pola dana, nakon oduzimanja odmora, praznika i dežurstava.</li>
+  <li><strong>Dobijte budžet poena zasnovan na podacima:</strong> Kada prošli sprintovi imaju unete čovek-dane, timska soba množi ostvarene <em>poene po čovek-danu</em> iz poslednja tri sprinta sa dostupnim danima u novom sprintu (ili uzima prosek poslednja tri sprinta).</li>
+  <li><strong>Izaberite tikete uz vizuelnu traku budžeta:</strong> Uključujte tikete u plan prateći popunjenost i istorijski raspon. Kopirajte plan kao tekst ili prebacite izabrane stavke direktno u <a class="link" href="/sr/planning-poker-for-jira/">Jira sprint</a>.</li>
 </ol>
-<p>Probaj formulu bez naloga u <a class="link" href="/velocity-calculator/">kalkulatoru brzine</a>.</p>
-{picture('new-game', 'Početak sesije planiranja sa izabranim špilom')}
-<h2>Posle sprinta</h2>
-<p>Vodi retrospektivu u istoj timskoj sobi: pišite u tišini, grupišite, glasajte tačkicama i dogovorite akcije, uz brojke sprinta na tabli. Otvorene akcije se vraćaju na sledećoj retrospektivi.</p>
+<p>Želiš odmah da isprobaš formulu bez otvaranja sobe? Otvori <a class="link" href="/sr/velocity-calculator/">kalkulator brzine i kapaciteta sprinta</a>.</p>
+{picture('new-game', 'Početak sesije planiranja sprinta sa izabranim špilom')}
+
+<h2>Zašto je kapacitet bolji od fiksnog cilja poena</h2>
+<p>Ako četvoročlani tim u tri puna sprinta od po 40 čovek-dana završi 24, 26 i 22 poena (~0,60 poena po čovek-danu), a u sledećem sprintu zbog praznika i jednog odmora ima 27 čovek-dana, ponovno obećanje od 24 poena gotovo sigurno probija rok. Prilagođen budžet odmah predlaže realnih <strong>16 poena</strong>.</p>
+
+<h2>Zatvorite krug retrospektivom u istoj sobi</h2>
+<p>Na kraju sprinta vodite <a class="link" href="/sr/blog/sprint-retros-in-the-team-room/">retrospektivu u istoj timskoj sobi</a>: pišite kartice u tišini, grupišite, glasajte tačkicama i dodelite akcije — uz planirane i završene poene i nesigurne tikete na tabli. Otvorene akcije se automatski prenose u naredni sprint.</p>
 """,
-        "howto": {"name": "Kako isplanirati sprint na osnovu brojki tima", "steps": [
-            ("Proceni", "Proceni kandidat tikete planning pokerom ili tablom za sortiranje."),
-            ("Podesi kapacitet", "Unesi dužinu sprinta i dostupne dane svakog člana."),
-            ("Dobij budžet", "Koristi poene po čovek-danu iz poslednjih sprintova, ili njihov prosek."),
-            ("Izaberi tikete", "Izaberi tikete koji staju i kopiraj plan ili ga premesti u Jira sprint.")]},
+        "faq": [
+            ("Zašto budžet gleda poslednja tri sprinta, a ne deset?", "Sastav tima i poznavanje domena se menjaju kroz kvartal. Poslednja tri sprinta najbolje oslikavaju kako današnji tim realno isporučuje."),
+            ("Treba li uvek popuniti 100% predloženog budžeta poena?", "Budžet je gornja granica, a ne kvota. Kada sprint nosi nove integracije ili dosta nepoznanica, ostavite 10–15% rezerve."),
+            ("Da li su potrebni nalozi za članove tima?", "Ne. Timske sobe rade bez registracije mejlom, a članovi ulaze na planiranje i retrospektivu preko zajedničkog linka."),
+        ],
     },
     "de": {
         "title": "Kostenloses Tool für die Sprint-Planung: Kapazität, Budget und Plan",
+        "metaTitle": "Kostenloses Sprint-Planungstool | Open Planning Poker",
         "nav": "Sprint-Planung",
-        "description": "Plane einen Sprint mit den Zahlen deines Teams: verfügbare Tage jedes Mitglieds, ein Punkte-Budget aus vergangenen Sprints, die passenden Tickets und das Verschieben in einen Jira-Sprint. Kostenlos und Open Source.",
-        "lead": "Ein Sprint-Plan ist eine Vermutung über die Zukunft. Sie wird besser, wenn sie davon ausgeht, was das Team wirklich geschafft hat und wer diesmal da ist.",
+        "description": "Plane Sprints mit echten Teamzahlen: verfügbare Tage, Punkte-Budget aus der Velocity, Ticketauswahl und Übergabe in einen Jira-Sprint.",
+        "lead": "Überladene Sprints scheitern oft schon an Tag eins, weil mit der Bestmarke des Vormonats geplant wird — ohne Urlaub, Feiertage und Bereitschaft abzuziehen. Ein kapazitätsbasiertes Budget hält Sprint-Ziele realistisch.",
         "body": f"""
-<h2>Von Schätzungen zum Plan</h2>
+<h2>Von Schätzungen zum belastbaren Sprint-Plan</h2>
 <ol>
-  <li><strong>Schätze</strong> die Kandidaten-Tickets mit Planning Poker oder dem Sortier-Board.</li>
-  <li><strong>Lege die Kapazität fest</strong>: die Sprint-Länge und die verfügbaren Tage jedes Mitglieds, in halben Tagen.</li>
-  <li><strong>Hol dir ein Budget</strong> aus den letzten Sprints: Punkte pro Personentag, wenn die Tage bekannt sind, sonst den Durchschnitt.</li>
-  <li><strong>Wähle die Tickets</strong>, die passen; ein Balken zeigt, wie voll der Sprint ist. Kopiere den Plan als Text oder verschiebe die Jira-Issues in einen Sprint.</li>
+  <li><strong>Kandidaten vorab schätzen:</strong> Bewertet anstehende Stories im <a class="link" href="/de/agile-backlog-refinement/">Backlog Refinement</a> per Planning Poker oder <a class="link" href="/de/magic-estimation/">Magic Estimation</a>.</li>
+  <li><strong>Reale Verfügbarkeit eintragen:</strong> Sprint-Länge (z. B. 10 Arbeitstage) und verfügbare Tage pro Person in Halbtagsschritten angeben — abzüglich Urlaub, Feiertagen und Support-Diensten.</li>
+  <li><strong>Datengetriebenes Punkte-Budget erhalten:</strong> Sind Personentage vorhanden, multipliziert der Team-Raum die <em>Punkte pro Personentag</em> der letzten drei Sprints mit der aktuellen Kapazität (sonst gilt der Drei-Sprint-Schnitt).</li>
+  <li><strong>Stories entlang der Budget-Anzeige auswählen:</strong> Wählt passende Tickets innerhalb der historischen Spanne und kopiert den Plan oder schiebt die Auswahl direkt in einen <a class="link" href="/de/planning-poker-for-jira/">Jira-Sprint</a>.</li>
 </ol>
-<p>Probier die Formel ohne Konto im <a class="link" href="/velocity-calculator/">Velocity-Rechner</a> aus.</p>
-{picture('new-game', 'Start einer Planungssitzung mit dem gewählten Deck')}
-<h2>Nach dem Sprint</h2>
-<p>Führt die Retro im selben Team-Raum: still schreiben, gruppieren, mit Punkten abstimmen und Maßnahmen vereinbaren, mit den Zahlen des Sprints auf dem Board. Offene Maßnahmen kommen in der nächsten Retro wieder.</p>
+<p>Formel sofort ohne Raum testen? Hier geht es zum <a class="link" href="/de/velocity-calculator/">Sprint-Velocity- und Kapazitätsrechner</a>.</p>
+{picture('new-game', 'Start einer Sprint-Planung mit gewähltem Kartendeck')}
+
+<h2>Warum Kapazitätsabgleich starre Punktziele schlägt</h2>
+<p>Schafft ein Viererteam in drei vollen Sprints à 40 Personentagen 24, 26 und 22 Punkte (~0,60 Punkte pro Personentag) und hat im nächsten Sprint wegen Feiertagen und Urlaub nur 27 Personentage, führt eine 24-Punkte-Zusage fast sicher zu Restarbeiten. Das Kapazitätsbudget schlägt sofort realistische <strong>16 Punkte</strong> vor.</p>
+
+<h2>Nach dem Sprint: Retrospektive im selben Raum</h2>
+<p>Haltet die <a class="link" href="/de/blog/sprint-retros-in-the-team-room/">Sprint-Retrospektive direkt im selben Team-Raum</a>: still Karten schreiben, gruppieren, per Dot-Voting gewichten und Maßnahmen festhalten — mit allen Sprint-Zahlen auf dem Board. Offene Maßnahmen erscheinen automatisch in der nächsten Retro.</p>
 """,
-        "howto": {"name": "So planst du einen Sprint mit den Zahlen deines Teams", "steps": [
-            ("Schätzen", "Schätze die Kandidaten-Tickets mit Planning Poker oder dem Sortier-Board."),
-            ("Kapazität festlegen", "Trag die Sprint-Länge und die verfügbaren Tage jedes Mitglieds ein."),
-            ("Budget holen", "Nutze die Punkte pro Personentag der letzten Sprints oder ihren Durchschnitt."),
-            ("Tickets wählen", "Wähle die passenden Tickets und kopiere den Plan oder verschiebe ihn in einen Jira-Sprint.")]},
+        "faq": [
+            ("Warum nutzt das Budget nur die letzten drei Sprints statt zehn?", "Teams und Codebasis verändern sich. Die jüngsten drei Sprints bilden die aktuelle Lieferfähigkeit deutlich genauer ab als alte Quartalswerte."),
+            ("Sollten wir das vorgeschlagene Punkte-Budget immer zu 100 % ausschöpfen?", "Versteht das Budget als Obergrenze, nicht als Pflichtquote. Bei neuen Technologien oder hoher Unsicherheit sorgen 10–15 % Puffer für verlässliche Sprints."),
+            ("Brauchen Teammitglieder dafür Benutzerkonten?", "Nein. Team-Räume funktionieren ohne E-Mail-Registrierung; alle treten über einen geteilten Link bei."),
+        ],
     },
 }
 
@@ -644,42 +715,80 @@ PAGES["planning-poker-tools-compared"] = {
     "wide": True,
     "en": {
         "title": "Planning poker tools compared",
+        "metaTitle": "Planning Poker Tools Compared (2026) | Open Planning Poker",
         "nav": "Tools compared",
-        "description": "A fair comparison of planning poker tools: free plan limits, prices, open source, self-hosting, issue trackers, async voting, backlog sorting and retros, with sources and the date checked.",
+        "description": "Compare Open Planning Poker, PlanITpoker, Pointing Poker, Parabol and Kollabe: free limits, pricing, open source, self-hosting and tracker sync.",
         "lead": "Every team needs something a little different. This table lists facts from each product's own website, so you can pick the tool that fits; where a site does not say, the table says so.",
         "body": "<h2>The table</h2>\n" + compare_table("en") + """
+<h2>Which tool fits which team?</h2>
+<ul>
+  <li><strong>Teams that want zero limits and no sign-up:</strong> Open Planning Poker keeps every feature free with no player, room, meeting or history caps, and lets guests join with one link.</li>
+  <li><strong>Privacy-sensitive or regulated teams:</strong> Open Planning Poker is licensed under GPL-3.0 and self-hosts for free with Docker (<a class="link" href="/self-hosted-planning-poker/">self-hosting guide</a>). Parabol offers on-premises hosting on its Enterprise plan.</li>
+  <li><strong>Teams syncing with Jira, GitHub, Linear or Azure DevOps:</strong> Both Open Planning Poker and Parabol include issue-tracker integrations on their free tiers; Kollabe puts tracker integrations on paid plans, while PlanITpoker supports Jira XML and CSV imports.</li>
+  <li><strong>Teams running estimation and retros in one place:</strong> Open Planning Poker, Parabol, Pointing Poker and Kollabe all include retrospectives; check monthly meeting and history limits if your team runs sprints every two weeks.</li>
+</ul>
 <h2>How to read it</h2>
 <p>A free plan with a participant or meeting limit is fine for a small team that estimates now and then. For a team that estimates every sprint, check the history limit too: it decides whether you can look back at past estimates and velocity.</p>
 <p>Names of other products are trademarks of their owners and are used only to describe them.</p>
 """,
+        "faq": [
+            ("Which planning poker tool is completely free without limits?", "Open Planning Poker has no paid tier, no ads, and no limits on players, rooms, sprints, history or tracker integrations. Pointing Poker is also free with ads."),
+            ("Which planning poker tools are open source and self-hostable?", "Open Planning Poker is GPL-3.0 open source and can be self-hosted for free with Docker. Parabol publishes its code under Business Source License 1.1 and offers on-premises deployment on its Enterprise plan."),
+        ],
     },
     "sr": {
         "title": "Poređenje alata za planning poker",
+        "metaTitle": "Poređenje alata za planning poker | Open Planning Poker",
         "nav": "Poređenje alata",
-        "description": "Pošteno poređenje alata za planning poker: ograničenja besplatnog plana, cene, otvoren kod, self-hosting, alati za tikete, asinhrono glasanje, sortiranje backloga i retrospektive, uz izvore i datum provere.",
+        "description": "Uporedi Open Planning Poker, PlanITpoker, Pointing Poker, Parabol i Kollabe: besplatni limiti, cene, otvoren kod, self-hosting i integracije.",
         "lead": "Svakom timu treba nešto malo drugačije. Tabela navodi činjenice sa zvaničnog sajta svakog proizvoda, da izabereš alat koji ti odgovara; gde sajt ne kaže, tabela to i navodi.",
         "body": "<h2>Tabela</h2>\n" + compare_table("sr") + """
+<h2>Koji alat odgovara kom timu?</h2>
+<ul>
+  <li><strong>Timovi koji žele alat bez ograničenja i bez registracije:</strong> Open Planning Poker drži sve funkcije besplatnim bez limita na igrače, sobe, sastanke ili istoriju, a gosti ulaze jednim linkom.</li>
+  <li><strong>Timovi kojima je bitna privatnost i sopstveni server:</strong> Open Planning Poker je pod licencom GPL-3.0 i besplatno se hostuje uz Docker (<a class="link" href="/sr/self-hosted-planning-poker/">vodič za self-hosting</a>). Parabol nudi on-premises na Enterprise planu.</li>
+  <li><strong>Timovi koji koriste Jiru, GitHub, Linear ili Azure DevOps:</strong> I Open Planning Poker i Parabol imaju besplatne integracije sa alatima za tikete; Kollabe ih drži na plaćenim planovima, dok PlanITpoker podržava uvoz Jira XML i CSV fajlova.</li>
+  <li><strong>Timovi koji žele i procene i retrospektive na jednom mestu:</strong> Open Planning Poker, Parabol, Pointing Poker i Kollabe nude retrospektive; proveri mesečne limite i trajanje istorije ako radiš dvonedeljne sprintove.</li>
+</ul>
 <h2>Kako je čitati</h2>
 <p>Besplatan plan sa ograničenjem učesnika ili sastanaka je dovoljan malom timu koji procenjuje povremeno. Za tim koji procenjuje svaki sprint proveri i ograničenje istorije: od njega zavisi da li možeš da pogledaš prošle procene i brzinu.</p>
 <p>Nazivi drugih proizvoda su žigovi njihovih vlasnika i koriste se samo da bi se ti proizvodi opisali.</p>
 """,
+        "faq": [
+            ("Koji alat za planning poker je potpuno besplatan bez limita?", "Open Planning Poker nema plaćeni paket, reklame ni ograničenja na broj igrača, soba, sprintova, istorije ili integracija. Pointing Poker je takođe besplatan uz reklame."),
+            ("Koji alati su otvorenog koda i mogu da se hostuju samostalno?", "Open Planning Poker je GPL-3.0 otvorenog koda i besplatno se pokreće uz Docker. Parabol objavljuje kod pod licencom Business Source License 1.1 i nudi on-premises na Enterprise planu."),
+        ],
     },
     "de": {
         "title": "Planning-Poker-Tools im Vergleich",
+        "metaTitle": "Planning-Poker-Tools im Vergleich | Open Planning Poker",
         "nav": "Tools im Vergleich",
-        "description": "Ein fairer Vergleich von Planning-Poker-Tools: Grenzen des kostenlosen Plans, Preise, Open Source, Self-Hosting, Issue-Tracker, asynchrones Abstimmen, Backlog-Sortierung und Retros, mit Quellen und Prüfdatum.",
+        "description": "Vergleich von Open Planning Poker, PlanITpoker, Pointing Poker, Parabol und Kollabe: kostenlose Grenzen, Preise, Open Source und Self-Hosting.",
         "lead": "Jedes Team braucht etwas anderes. Die Tabelle nennt Fakten von der eigenen Website jedes Produkts, damit du das passende Tool wählen kannst; wo eine Website nichts sagt, steht das auch so da.",
         "body": "<h2>Die Tabelle</h2>\n" + compare_table("de") + """
+<h2>Welches Tool passt zu welchem Team?</h2>
+<ul>
+  <li><strong>Teams ohne Grenzen und ohne Anmeldung:</strong> Open Planning Poker lässt alle Funktionen kostenlos ohne Limits bei Spielern, Räumen, Meetings oder Verlauf; Gäste treten über einen Link bei.</li>
+  <li><strong>Datenschutz- oder Self-Hosting-Teams:</strong> Open Planning Poker steht unter GPL-3.0 und lässt sich kostenlos mit Docker selbst betreiben (<a class="link" href="/de/self-hosted-planning-poker/">Self-Hosting-Anleitung</a>). Parabol bietet On-Premises im Enterprise-Tarif.</li>
+  <li><strong>Teams mit Jira, GitHub, Linear oder Azure DevOps:</strong> Sowohl Open Planning Poker als auch Parabol bieten kostenlose Tracker-Integrationen; bei Kollabe gehören sie zu bezahlten Tarifen, während PlanITpoker Jira-XML- und CSV-Import unterstützt.</li>
+  <li><strong>Teams für Schätzungen und Retros an einem Ort:</strong> Open Planning Poker, Parabol, Pointing Poker und Kollabe enthalten Retrospektiven; prüfe Monats- und Verlaufslimits bei regelmäßigen Zwei-Wochen-Sprints.</li>
+</ul>
 <h2>So liest du sie</h2>
 <p>Ein kostenloser Plan mit Grenzen bei Teilnehmenden oder Meetings reicht für ein kleines Team, das ab und zu schätzt. Für ein Team, das jeden Sprint schätzt, zählt auch die Grenze beim Verlauf: Sie entscheidet, ob ihr frühere Schätzungen und die Velocity noch seht.</p>
 <p>Namen anderer Produkte sind Marken ihrer Inhaber und werden nur zu ihrer Beschreibung verwendet.</p>
 """,
+        "faq": [
+            ("Welches Planning-Poker-Tool ist komplett kostenlos ohne Limits?", "Open Planning Poker hat keinen bezahlten Tarif, keine Werbung und keine Limits bei Spielern, Räumen, Sprints, Verlauf oder Integrationen. Pointing Poker ist ebenfalls kostenlos, aber werbefinanziert."),
+            ("Welche Tools sind Open Source und selbst hostbar?", "Open Planning Poker ist unter GPL-3.0 Open Source und kostenlos mit Docker selbst hostbar. Parabol veröffentlicht seinen Code unter Business Source License 1.1 und bietet On-Premises im Enterprise-Plan."),
+        ],
     },
 }
 
 # --- Public API documentation (OPP-161)
 
 PAGES["public-api"] = {"kind": "Article", **{lang: api_page(lang) for lang in ("en", "sr", "de")}}
+PAGES["story-points-vs-hours"] = STORY_POINTS_PAGE
+PAGES.update(EVERGREEN_PAGES)
 
 # ------------------------------------------------------------------------------------------------ tools and related pages
 
@@ -690,18 +799,21 @@ PAGES["story-point-scales"]["script"] = SCALES_SCRIPT
 PAGES["velocity-calculator"]["cta_href"] = f"{APP}/team"
 
 RELATED = {
-    "velocity-calculator": ["sprint-planning-tool", "story-point-scales", "planning-poker-for-jira"],
-    "story-point-scales": ["velocity-calculator", "scrum-estimation-for-beginners", "magic-estimation"],
-    "planning-poker-for-jira": ["sprint-planning-tool", "magic-estimation", "planning-poker-for-github"],
-    "planning-poker-for-github": ["planning-poker-for-linear", "magic-estimation", "remote-planning-poker"],
-    "planning-poker-for-linear": ["planning-poker-for-github", "magic-estimation", "remote-planning-poker"],
-    "planning-poker-for-azure-devops": ["planning-poker-for-jira", "magic-estimation", "sprint-planning-tool"],
-    "remote-planning-poker": ["scrum-estimation-for-beginners", "planning-poker-tools-compared", "planning-poker-for-jira"],
-    "scrum-estimation-for-beginners": ["story-point-scales", "remote-planning-poker", "velocity-calculator"],
-    "magic-estimation": ["sprint-planning-tool", "planning-poker-for-jira", "story-point-scales"],
-    "sprint-planning-tool": ["velocity-calculator", "magic-estimation", "planning-poker-for-jira"],
-    "planning-poker-tools-compared": ["remote-planning-poker", "sprint-planning-tool", "velocity-calculator"],
-    "public-api": ["planning-poker-for-jira", "sprint-planning-tool", "magic-estimation"],
+    "velocity-calculator": ["story-points-vs-hours", "sprint-planning-tool", "story-point-scales", "planning-poker-for-jira"],
+    "story-point-scales": ["fibonacci-agile-estimation", "story-points-vs-hours", "velocity-calculator", "scrum-estimation-for-beginners"],
+    "story-points-vs-hours": ["fibonacci-agile-estimation", "story-point-scales", "velocity-calculator", "scrum-estimation-for-beginners"],
+    "fibonacci-agile-estimation": ["story-point-scales", "story-points-vs-hours", "agile-backlog-refinement", "scrum-estimation-for-beginners"],
+    "agile-backlog-refinement": ["magic-estimation", "sprint-planning-tool", "fibonacci-agile-estimation", "planning-poker-for-jira"],
+    "planning-poker-for-jira": ["agile-backlog-refinement", "sprint-planning-tool", "planning-poker-for-github", "planning-poker-for-azure-devops"],
+    "planning-poker-for-github": ["planning-poker-for-linear", "planning-poker-for-azure-devops", "public-api", "agile-backlog-refinement"],
+    "planning-poker-for-linear": ["planning-poker-for-github", "planning-poker-for-jira", "public-api", "remote-planning-poker"],
+    "planning-poker-for-azure-devops": ["planning-poker-for-jira", "planning-poker-for-github", "sprint-planning-tool", "planning-poker-tools-compared"],
+    "remote-planning-poker": ["agile-backlog-refinement", "planning-poker-tools-compared", "planning-poker-for-jira", "story-points-vs-hours"],
+    "scrum-estimation-for-beginners": ["story-points-vs-hours", "fibonacci-agile-estimation", "story-point-scales", "remote-planning-poker"],
+    "magic-estimation": ["agile-backlog-refinement", "sprint-planning-tool", "planning-poker-for-jira", "fibonacci-agile-estimation"],
+    "sprint-planning-tool": ["agile-backlog-refinement", "velocity-calculator", "magic-estimation", "planning-poker-for-jira"],
+    "planning-poker-tools-compared": ["remote-planning-poker", "sprint-planning-tool", "planning-poker-for-jira", "public-api"],
+    "public-api": ["planning-poker-for-jira", "planning-poker-for-linear", "sprint-planning-tool", "planning-poker-tools-compared"],
 }
 
 
@@ -718,9 +830,10 @@ def page_for(slug, lang):
 
 
 for slug in PAGES:
+    page_date = PAGES[slug].get("date", DATE)
     for lang in ("en", "sr", "de"):
         related = [(other, PAGES[other][lang]["nav"]) for other in RELATED[slug]]
-        out = render(slug, lang, page_for(slug, lang), related, DATE, PAGES[slug]["kind"])
+        out = render(slug, lang, page_for(slug, lang), related, page_date, PAGES[slug]["kind"])
         target = ROOT / "pages" / f"{slug}.html" if lang == "en" else ROOT / "i18n" / lang / f"{slug}.html"
         target.write_text(out, encoding="utf-8", newline="\n")
     print("wrote", slug)

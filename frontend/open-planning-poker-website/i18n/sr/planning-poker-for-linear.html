@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning poker za Linear | Open Planning Poker</title>
-    <meta name="description" content="Besplatan planning poker za Linear: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Linear. Otvoren kod, bez registracije za igrače.">
+    <title>Besplatan Planning Poker za Linear | Open Planning Poker</title>
+    <meta name="description" content="Besplatan planning poker za Linear: uvezi aktivan ciklus ili otvorene issue-e tima, glasaj tajno i sačuvaj poene direktno u Linear.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/sr/planning-poker-for-linear/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/sr/planning-poker-for-linear/">
     <meta property="og:locale" content="sr_RS">
     <meta property="og:title" content="Planning poker za Linear">
-    <meta property="og:description" content="Besplatan planning poker za Linear: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Linear. Otvoren kod, bez registracije za igrače.">
+    <meta property="og:description" content="Besplatan planning poker za Linear: uvezi aktivan ciklus ili otvorene issue-e tima, glasaj tajno i sačuvaj poene direktno u Linear.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker za Linear">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning poker za Linear">
-    <meta name="twitter:description" content="Besplatan planning poker za Linear: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Linear. Otvoren kod, bez registracije za igrače.">
+    <meta name="twitter:description" content="Besplatan planning poker za Linear: uvezi aktivan ciklus ili otvorene issue-e tima, glasaj tajno i sačuvaj poene direktno u Linear.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker za Linear">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,10 +46,11 @@
     },
     {
       "@type": "WebPage",
+      "@id": "https://openplanningpoker.com/sr/planning-poker-for-linear/#page",
       "name": "Planning poker za Linear",
-      "description": "Besplatan planning poker za Linear: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Linear. Otvoren kod, bez registracije za igrače.",
+      "description": "Besplatan planning poker za Linear: uvezi aktivan ciklus ili otvorene issue-e tima, glasaj tajno i sačuvaj poene direktno u Linear.",
       "url": "https://openplanningpoker.com/sr/planning-poker-for-linear/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "sr-Latn",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -58,51 +61,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Da li je integracija sa Linear besplatna?",
+          "name": "Da li je Linear integracija besplatna?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Da. Svaka integracija Open Planning Pokera je besplatna, uključujući uvoz i čuvanje procena nazad."
+            "text": "Da. Uvoz ciklusa ili otvorenih tiketa i čuvanje procena nazad u Linear su potpuno besplatni bez limita na veličinu tima ili broj sesija."
           }
         },
         {
           "@type": "Question",
-          "name": "Da li igračima treba Linear nalog?",
+          "name": "Da li svi glasači moraju da imaju Linear nalog?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ne. Samo host povezuje Linear; igrači ulaze u sobu preko linka."
+            "text": "Ne. Samo host povezuje Linear, dok ostali učesnici ulaze u sobu za glasanje preko linka."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "Kako voditi planning poker sa Linear",
-      "inLanguage": "sr-Latn",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Poveži Linear",
-          "text": "Host jednom povezuje Linear iz dijaloga za uvoz. Igračima nikad ne treba nalog."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Uvezi issue-e",
-          "text": "Izaberi issue-e iz aktivnog ciklusa tima ili njegovih otvorenih issue-a. Svaki issue postaje tiket sa linkom i opisom."
+          "@type": "Question",
+          "name": "Kako da uvezem tikete ako naš tim u Linearu ne koristi Cycles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ukucaj 'open' u polje filtera pri uvozu (a ako aktivan ciklus ne postoji, Open Planning Poker i sam automatski prelazi na otvorene tikete)."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Glasajte i otkrijte",
-          "text": "Svi biraju kartu tajno. Host otkriva karte, a soba prikazuje raspon, prosek i beleške najnižeg i najvišeg glasa."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Sačuvaj procenu",
-          "text": "Posle otkrivanja sačuvaj dogovorenu kartu u procenu issue-a (celi brojevi) jednim klikom, ili sačuvaj sve procene sesije odjednom."
+          "@type": "Question",
+          "name": "Zašto ne mogu da sačuvam 0.5 ili slova S/M/L direktno u Linear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Linear GraphQL API prima isključivo cele brojeve (Int!) u polje estimate. Koristi cele brojeve 1, 2, 3, 5, 8 za direktan upis."
+          }
         }
       ]
     }
@@ -123,34 +110,48 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker za Linear</h1>
-        <p class="mt-5 text-lg leading-relaxed">Procenite Linear backlog zajedno. Uvezi issue-e, glasajte skrivenim kartama, otkrijte ih odjednom i upišite dogovorenu procenu nazad u Linear jednim klikom.</p>
+        <p class="mt-5 text-lg leading-relaxed">Vodite brze sesije procene bez sidrenja direktno nad Linear-om. Uvezi tikete iz aktivnog ciklusa ili otvorenog backloga, otkrijte karte istovremeno i upišite konačne poene direktno u Linear polje za procenu.</p>
 
         <div class="guide mt-10">
-<h2>Kako voditi planning poker sa Linear</h2>
+<h2>Kako radi integracija sa Linear-om</h2>
 <ol>
-  <li><strong>Poveži Linear</strong>: Host jednom povezuje Linear iz dijaloga za uvoz. Igračima nikad ne treba nalog.</li>
-  <li><strong>Uvezi issue-e</strong>: Izaberi issue-e iz aktivnog ciklusa tima ili njegovih otvorenih issue-a. Svaki issue postaje tiket sa linkom i opisom.</li>
-  <li><strong>Glasajte i otkrijte</strong>: Svi biraju kartu tajno. Host otkriva karte, a soba prikazuje raspon, prosek i beleške najnižeg i najvišeg glasa.</li>
-  <li><strong>Sačuvaj procenu</strong>: Posle otkrivanja sačuvaj dogovorenu kartu u procenu issue-a (celi brojevi) jednim klikom, ili sačuvaj sve procene sesije odjednom.</li>
+  <li><strong>Poveži Linear jednom:</strong> Otvori <strong>Import → From Linear</strong> i potvrdi pristup preko Linear OAuth-a (opseg <code>read,write</code>). Samo host povezuje nalog; ostali ulaze preko linka bez registracije.</li>
+  <li><strong>Izaberi Linear tim i opseg:</strong> Ostavi polje filtera prazno da automatski učitaš <strong>aktivan ciklus (active cycle)</strong>, ili ukucaj <code>open</code> za sve otvorene issue-e tima (bez <code>completed</code> i <code>canceled</code> statusa).</li>
+  <li><strong>Glasajte bez sidrenja:</strong> Svaki uvezeni tiket zadržava svoj identifikator (npr. <code>ENG-142</code>), opis, postojeću procenu i direktan link ka Linearu.</li>
+  <li><strong>Upis u izvorno Linear <code>estimate</code> polje:</strong> Posle otkrivanja karata sačuvaj pojedinačnu procenu ili celu sesiju odjednom preko Linear GraphQL API-ja.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Soba za planning poker posle otkrivanja, sa glasovima i dogovorenom procenom" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Prvo rasporedi dugačak backlog</h2>
-<p>Kad ima mnogo issue-a, počni od table za sortiranje: igrači u tišini prevlače issue-e na kolone karata, a pravo glasanje dobijaju samo oni oko kojih se ne slažu. Sve procene se zatim zajedno čuvaju u Linear.</p>
-<h2>Šta se čuva</h2>
-<p>Token veze se čuva šifrovan na serveru i nikad ne stiže do browsera. Prekid veze ga briše. Detalje pročitaj u <a class="link" href="/privacy/">politici privatnosti</a>.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Sesija planning pokera sa uvezenim Linear tiketima" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Izbor špila karata za Linear</h2>
+<p>Linear čuva procene isključivo kao <strong>cele nenegativne brojeve</strong>. Open Planning Poker to proverava pre čuvanja kako ne bi došlo do greške:</p>
+<ul>
+  <li><strong>Preporučeni špilovi za Linear:</strong> Fibonači (bez <code>½</code>: <code>0, 1, 2, 3, 5, 8, 13, 21</code>), Modifikovani Fibonači ili Stepeni dvojke (<code>1, 2, 4, 8, 16</code>) — potpuno usklađeno sa Linear skalama.</li>
+  <li><strong>Koristiš veličine majica?</strong> U Linear bazi veličine majica se takođe čuvaju kao celi brojevi; dogovori preslikavanje pomoću našeg <a class="link" href="/sr/story-point-scales/">konvertora skala story poena</a>.</li>
+</ul>
+
+<h2>Asinhrona procena pre sastanka</h2>
+<p>Timovi koji koriste Linear vole kratke sastanke. Ukombinuj uvoz iz Lineara sa <a class="link" href="/sr/async-planning-poker/">asinhronim planning pokerom</a>: uvezi sledeći ciklus ujutru, podeli link u Slacku da svi glasaju kad stignu, a na pozivu od 15 minuta prođite samo tikete gde su se karte razišle. Za veće kvartalne backlogove iskoristi <a class="link" href="/sr/magic-estimation/">magičnu procenu</a>.</p>
+
+<h2>Bezbednost i čuvanje tokena</h2>
+<p>Linear OAuth tokeni se čuvaju šifrovani na serveru i osvežavaju automatski. Prekid veze ih odmah briše. Pročitaj <a class="link" href="/sr/privacy/">politiku privatnosti</a> i pregledaj <a class="link" href="/sr/integrations/">ostale integracije</a>.</p>
 <h2 id="faq">Pitanja</h2>
-<h3>Da li je integracija sa Linear besplatna?</h3>
-<p>Da. Svaka integracija Open Planning Pokera je besplatna, uključujući uvoz i čuvanje procena nazad.</p>
-<h3>Da li igračima treba Linear nalog?</h3>
-<p>Ne. Samo host povezuje Linear; igrači ulaze u sobu preko linka.</p>
-<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-11-21">2026-11-21</time></p>
+<h3>Da li je Linear integracija besplatna?</h3>
+<p>Da. Uvoz ciklusa ili otvorenih tiketa i čuvanje procena nazad u Linear su potpuno besplatni bez limita na veličinu tima ili broj sesija.</p>
+<h3>Da li svi glasači moraju da imaju Linear nalog?</h3>
+<p>Ne. Samo host povezuje Linear, dok ostali učesnici ulaze u sobu za glasanje preko linka.</p>
+<h3>Kako da uvezem tikete ako naš tim u Linearu ne koristi Cycles?</h3>
+<p>Ukucaj &#x27;open&#x27; u polje filtera pri uvozu (a ako aktivan ciklus ne postoji, Open Planning Poker i sam automatski prelazi na otvorene tikete).</p>
+<h3>Zašto ne mogu da sačuvam 0.5 ili slova S/M/L direktno u Linear?</h3>
+<p>Linear GraphQL API prima isključivo cele brojeve (Int!) u polje estimate. Koristi cele brojeve 1, 2, 3, 5, 8 za direktan upis.</p>
+<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Povezane stranice</h2>
           <ul class="mt-3 space-y-2">
           <li><a href="/sr/planning-poker-for-github/" class="link">Planning poker za GitHub</a></li>
-          <li><a href="/sr/magic-estimation/" class="link">Magična procena</a></li>
+          <li><a href="/sr/planning-poker-for-jira/" class="link">Planning poker za Jiru</a></li>
+          <li><a href="/sr/public-api/" class="link">Javni API</a></li>
           <li><a href="/sr/remote-planning-poker/" class="link">Timovi na daljinu</a></li>
           </ul>
         </aside>

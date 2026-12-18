@@ -3,57 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Use Open Planning Poker: Rooms, Roles, Timer, Reveal and Reports | Open Planning Poker</title>
-    <meta name="description" content="A tour of Open Planning Poker: create a room, invite the team, vote in secret, reveal, agree on a final estimate, and export the results. Roles, the shared timer, chat, async voting and team rooms explained.">
+    <title>How to Use Open Planning Poker (Guide) | Open Planning Poker</title>
+    <meta name="description" content="Complete guide to Open Planning Poker: rooms, roles, hidden votes, timer, async mode, team velocity, integrations and PDF/CSV reports.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/open-planning-poker-guide/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/open-planning-poker-guide/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="How to Use Open Planning Poker">
-    <meta property="og:description" content="A tour of Open Planning Poker: create a room, invite the team, vote in secret, reveal, agree on a final estimate, and export the results.">
+    <meta property="og:description" content="Complete guide to Open Planning Poker: rooms, roles, hidden votes, timer, async mode, team velocity, integrations and PDF/CSV reports.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How to Use Open Planning Poker">
-    <meta name="twitter:description" content="A tour of Open Planning Poker: create a room, invite the team, vote in secret, reveal, agree on a final estimate, and export the results.">
+    <meta name="twitter:description" content="Complete guide to Open Planning Poker: rooms, roles, hidden votes, timer, async mode, team velocity, integrations and PDF/CSV reports.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://openplanningpoker.com/" },
-            { "@type": "ListItem", "position": 2, "name": "How to use Open Planning Poker", "item": "https://openplanningpoker.com/open-planning-poker-guide/" }
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://openplanningpoker.com/"
         },
         {
-          "@type": "Article",
-          "headline": "How to use Open Planning Poker",
-          "description": "A tour of Open Planning Poker: create a room, invite the team, vote in secret, reveal, agree on a final estimate, and export the results. Roles, the shared timer, chat, async voting and team rooms explained.",
-          "url": "https://openplanningpoker.com/open-planning-poker-guide/",
-          "datePublished": "2026-11-13",
-          "dateModified": "2026-11-13",
-          "inLanguage": "en",
-          "image": "https://openplanningpoker.com/images/og-card.png",
-          "author": { "@type": "Organization", "name": "Open Planning Poker", "url": "https://openplanningpoker.com" },
-          "publisher": { "@id": "https://openplanningpoker.com/#org" }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How to use Open Planning Poker",
+          "item": "https://openplanningpoker.com/open-planning-poker-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to use Open Planning Poker",
+      "description": "Complete guide to Open Planning Poker: rooms, roles, hidden votes, timer, async mode, team velocity, integrations and PDF/CSV reports.",
+      "url": "https://openplanningpoker.com/open-planning-poker-guide/",
+      "datePublished": "2026-11-13",
+      "dateModified": "2026-11-13",
+      "inLanguage": "en",
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      },
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "@id": "https://openplanningpoker.com/open-planning-poker-guide/#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/open-planning-poker-guide/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can more than one person run the room?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The host can make players co-hosts. Co-hosts add tickets, reveal the cards, run the timer and change the room options. The host can also hand the room over to someone else."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Can more than one person run the room?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The host can make players co-hosts. Co-hosts add tickets, reveal the cards, run the timer and change the room options. The host can also hand the room over to someone else." } },
-            { "@type": "Question", "name": "What happens to the votes when someone leaves?", "acceptedAnswer": { "@type": "Answer", "text": "Their votes stay on the tickets, so the results and the report do not change." } },
-            { "@type": "Question", "name": "Can I join only to watch?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch to observer in the menu next to your name. Observers have no cards and are not counted in the number of votes." } },
-            { "@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your cards stay at the bottom of the screen and the table shows everyone. You can also install the app on your phone from the menu." } }
-          ]
+          "@type": "Question",
+          "name": "What happens to the votes when someone leaves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Their votes stay on the tickets, so the results and the report do not change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I join only to watch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch to observer in the menu next to your name. Observers have no cards and are not counted in the number of votes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on a phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Your cards stay at the bottom of the screen and the table shows everyone. You can also install the app on your phone from the menu."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 </head>
 <body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
@@ -132,6 +182,7 @@
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-guides">
           <h2 id="more-guides" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">More guides</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/integrations/" class="link">Integrations: Slack, Teams and trackers</a></li>
           <li><a href="/how-to-run-planning-poker/" class="link">How to run a session</a></li>
           <li><a href="/async-planning-poker/" class="link">Async planning poker</a></li>
           <li><a href="/planning-poker-cards/" class="link">Cards and scales</a></li>

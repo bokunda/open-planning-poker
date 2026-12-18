@@ -3,101 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What Is Planning Poker? Rules, Example and Why It Works | Open Planning Poker</title>
-    <meta name="description" content="Planning poker is a consensus-based way for agile teams to estimate work: everyone picks a card in secret, the cards are revealed together, and the outliers explain. Rules, an example round and common mistakes.">
+    <title>What Is Planning Poker? Rules & Example | Open Planning Poker</title>
+    <meta name="description" content="Learn what planning poker is, how a round works with a real example, why hidden votes beat anchoring, and common Scrum estimation mistakes.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/what-is-planning-poker/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/what-is-planning-poker/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="What Is Planning Poker? Rules, Example and Why It Works">
-    <meta property="og:description" content="Planning poker is a consensus-based way for agile teams to estimate work: everyone picks a card in secret, the cards are revealed together, and the outliers explain. Rules, an example round and common mistakes.">
+    <meta property="og:description" content="Learn what planning poker is, how a round works with a real example, why hidden votes beat anchoring, and common Scrum estimation mistakes.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="What Is Planning Poker? Rules, Example and Why It Works">
-    <meta name="twitter:description" content="Planning poker is a consensus-based way for agile teams to estimate work: everyone picks a card in secret, the cards are revealed together, and the outliers explain. Rules, an example round and common mistakes.">
+    <meta name="twitter:description" content="Learn what planning poker is, how a round works with a real example, why hidden votes beat anchoring, and common Scrum estimation mistakes.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://openplanningpoker.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "What is planning poker",
-              "item": "https://openplanningpoker.com/what-is-planning-poker/"
-            }
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://openplanningpoker.com/"
         },
         {
-          "@type": "Article",
-          "headline": "What is planning poker?",
-          "description": "Planning poker is a consensus-based way for agile teams to estimate work: everyone picks a card in secret, the cards are revealed together, and the outliers explain. Rules, an example round and common mistakes.",
-          "url": "https://openplanningpoker.com/what-is-planning-poker/",
-          "datePublished": "2026-11-12",
-          "dateModified": "2026-11-12",
-          "inLanguage": "en",
-          "image": "https://openplanningpoker.com/images/og-card.png",
-          "author": {
-            "@type": "Organization",
-            "name": "Open Planning Poker",
-            "url": "https://openplanningpoker.com"
-          },
-          "publisher": {
-            "@id": "https://openplanningpoker.com/#org"
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What is planning poker",
+          "item": "https://openplanningpoker.com/what-is-planning-poker/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "What is planning poker?",
+      "description": "Learn what planning poker is, how a round works with a real example, why hidden votes beat anchoring, and common Scrum estimation mistakes.",
+      "url": "https://openplanningpoker.com/what-is-planning-poker/",
+      "datePublished": "2026-11-12",
+      "dateModified": "2026-11-12",
+      "inLanguage": "en",
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      },
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "@id": "https://openplanningpoker.com/what-is-planning-poker/#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/what-is-planning-poker/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who invented planning poker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "James Grenning described planning poker in 2002. Mike Cohn made it widely known in his 2005 book Agile Estimating and Planning."
           }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Who invented planning poker?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "James Grenning described planning poker in 2002. Mike Cohn made it widely known in his 2005 book Agile Estimating and Planning."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is planning poker only for Scrum?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Any team that estimates work items can use it: Scrum, Kanban teams that size their backlog, or a project team planning a release."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What do the numbers mean?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "They are relative sizes, usually story points. A 5 is roughly twice the effort of a 2 or 3. They are not hours."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How long should a round take?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "One to three minutes per item is typical. If a discussion runs much longer, the item is probably too big or unclear and should be split or researched first."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Is planning poker only for Scrum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Any team that estimates work items can use it: Scrum, Kanban teams that size their backlog, or a project team planning a release."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the numbers mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are relative sizes, usually story points. A 5 is roughly twice the effort of a 2 or 3. They are not hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a round take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One to three minutes per item is typical. If a discussion runs much longer, the item is probably too big or unclear and should be split or researched first."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 </head>
 <body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
@@ -159,6 +165,7 @@
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-guides">
           <h2 id="more-guides" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">More guides</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/story-points-vs-hours/" class="link">Story points vs hours</a></li>
           <li><a href="/how-to-run-planning-poker/" class="link">How to run a session</a></li>
           <li><a href="/planning-poker-cards/" class="link">Cards and scales</a></li>
           <li><a href="/self-hosted-planning-poker/" class="link">Self-hosting</a></li>

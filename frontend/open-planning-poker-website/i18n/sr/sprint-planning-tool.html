@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Besplatan alat za planiranje sprinta: kapacitet, budžet i plan | Open Planning Poker</title>
-    <meta name="description" content="Planiraj sprint na osnovu brojki svog tima: dostupni dani svakog člana, budžet poena iz prošlih sprintova, tiketi koji staju i premeštanje u Jira sprint. Besplatno i otvorenog koda.">
+    <title>Besplatan alat za planiranje sprinta | Open Planning Poker</title>
+    <meta name="description" content="Planiraj sprint po stvarnim brojkama tima: dostupni dani, budžet poena iz brzine, izbor tiketa i prebacivanje u Jira sprint. Besplatno.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/sr/sprint-planning-tool/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/sr/sprint-planning-tool/">
     <meta property="og:locale" content="sr_RS">
     <meta property="og:title" content="Besplatan alat za planiranje sprinta: kapacitet, budžet i plan">
-    <meta property="og:description" content="Planiraj sprint na osnovu brojki svog tima: dostupni dani svakog člana, budžet poena iz prošlih sprintova, tiketi koji staju i premeštanje u Jira sprint. Besplatno i otvorenog koda.">
+    <meta property="og:description" content="Planiraj sprint po stvarnim brojkama tima: dostupni dani, budžet poena iz brzine, izbor tiketa i prebacivanje u Jira sprint. Besplatno.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Besplatan alat za planiranje sprinta: kapacitet, budžet i plan">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Besplatan alat za planiranje sprinta: kapacitet, budžet i plan">
-    <meta name="twitter:description" content="Planiraj sprint na osnovu brojki svog tima: dostupni dani svakog člana, budžet poena iz prošlih sprintova, tiketi koji staju i premeštanje u Jira sprint. Besplatno i otvorenog koda.">
+    <meta name="twitter:description" content="Planiraj sprint po stvarnim brojkama tima: dostupni dani, budžet poena iz brzine, izbor tiketa i prebacivanje u Jira sprint. Besplatno.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Besplatan alat za planiranje sprinta: kapacitet, budžet i plan">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,15 +46,20 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/sr/sprint-planning-tool/#article",
       "headline": "Besplatan alat za planiranje sprinta: kapacitet, budžet i plan",
-      "description": "Planiraj sprint na osnovu brojki svog tima: dostupni dani svakog člana, budžet poena iz prošlih sprintova, tiketi koji staju i premeštanje u Jira sprint. Besplatno i otvorenog koda.",
+      "description": "Planiraj sprint po stvarnim brojkama tima: dostupni dani, budžet poena iz brzine, izbor tiketa i prebacivanje u Jira sprint. Besplatno.",
       "url": "https://openplanningpoker.com/sr/sprint-planning-tool/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "sr-Latn",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
       },
-      "datePublished": "2026-11-21",
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/sr/sprint-planning-tool/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
@@ -61,34 +68,31 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "Kako isplanirati sprint na osnovu brojki tima",
-      "inLanguage": "sr-Latn",
-      "totalTime": "PT10M",
-      "step": [
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Proceni",
-          "text": "Proceni kandidat tikete planning pokerom ili tablom za sortiranje."
+          "@type": "Question",
+          "name": "Zašto budžet gleda poslednja tri sprinta, a ne deset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sastav tima i poznavanje domena se menjaju kroz kvartal. Poslednja tri sprinta najbolje oslikavaju kako današnji tim realno isporučuje."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Podesi kapacitet",
-          "text": "Unesi dužinu sprinta i dostupne dane svakog člana."
+          "@type": "Question",
+          "name": "Treba li uvek popuniti 100% predloženog budžeta poena?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Budžet je gornja granica, a ne kvota. Kada sprint nosi nove integracije ili dosta nepoznanica, ostavite 10–15% rezerve."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Dobij budžet",
-          "text": "Koristi poene po čovek-danu iz poslednjih sprintova, ili njihov prosek."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Izaberi tikete",
-          "text": "Izaberi tikete koji staju i kopiraj plan ili ga premesti u Jira sprint."
+          "@type": "Question",
+          "name": "Da li su potrebni nalozi za članove tima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Timske sobe rade bez registracije mejlom, a članovi ulaze na planiranje i retrospektivu preko zajedničkog linka."
+          }
         }
       ]
     }
@@ -109,29 +113,41 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Besplatan alat za planiranje sprinta: kapacitet, budžet i plan</h1>
-        <p class="mt-5 text-lg leading-relaxed">Plan sprinta je pretpostavka o budućnosti. Bolji je kad polazi od toga koliko je tim stvarno završio i ko je tu ovog puta.</p>
+        <p class="mt-5 text-lg leading-relaxed">Većina preopterećenih sprintova propadne već prvog dana jer tim planira prema najboljem prošlom sprintu, a zanemari odmore, praznike i dežurstva. Budžet prilagođen stvarnom kapacitetu čuva realan plan.</p>
 
         <div class="guide mt-10">
-<h2>Od procena do plana</h2>
+<h2>Od procena do realnog plana sprinta</h2>
 <ol>
-  <li><strong>Proceni</strong> kandidat tikete planning pokerom ili tablom za sortiranje.</li>
-  <li><strong>Podesi kapacitet</strong>: dužinu sprinta i dostupne dane svakog člana, u polovinama dana.</li>
-  <li><strong>Dobij budžet</strong> iz poslednjih sprintova: poeni po čovek-danu kad su dani poznati, inače prosek.</li>
-  <li><strong>Izaberi tikete</strong> koji staju; traka pokazuje koliko je sprint pun. Kopiraj plan kao tekst ili premesti Jira issue-e u sprint.</li>
+  <li><strong>Procenite kandidate unapred:</strong> Ocenite tikete tokom <a class="link" href="/sr/agile-backlog-refinement/">backlog refinementa</a> kroz planning poker ili <a class="link" href="/sr/magic-estimation/">magičnu procenu</a>.</li>
+  <li><strong>Unesite stvarnu dostupnost tima:</strong> Podesite dužinu sprinta (npr. 10 radnih dana) i dostupne dane svakog člana u koracima od pola dana, nakon oduzimanja odmora, praznika i dežurstava.</li>
+  <li><strong>Dobijte budžet poena zasnovan na podacima:</strong> Kada prošli sprintovi imaju unete čovek-dane, timska soba množi ostvarene <em>poene po čovek-danu</em> iz poslednja tri sprinta sa dostupnim danima u novom sprintu (ili uzima prosek poslednja tri sprinta).</li>
+  <li><strong>Izaberite tikete uz vizuelnu traku budžeta:</strong> Uključujte tikete u plan prateći popunjenost i istorijski raspon. Kopirajte plan kao tekst ili prebacite izabrane stavke direktno u <a class="link" href="/sr/planning-poker-for-jira/">Jira sprint</a>.</li>
 </ol>
-<p>Probaj formulu bez naloga u <a class="link" href="/velocity-calculator/">kalkulatoru brzine</a>.</p>
-<figure class="not-prose my-8"><img src="/images/app-new-game-800.webp" srcset="/images/app-new-game-480.webp 480w, /images/app-new-game-800.webp 800w, /images/app-new-game-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Početak sesije planiranja sa izabranim špilom" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Posle sprinta</h2>
-<p>Vodi retrospektivu u istoj timskoj sobi: pišite u tišini, grupišite, glasajte tačkicama i dogovorite akcije, uz brojke sprinta na tabli. Otvorene akcije se vraćaju na sledećoj retrospektivi.</p>
-<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-11-21">2026-11-21</time></p>
+<p>Želiš odmah da isprobaš formulu bez otvaranja sobe? Otvori <a class="link" href="/sr/velocity-calculator/">kalkulator brzine i kapaciteta sprinta</a>.</p>
+<figure class="not-prose my-8"><img src="/images/app-new-game-800.webp" srcset="/images/app-new-game-480.webp 480w, /images/app-new-game-800.webp 800w, /images/app-new-game-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Početak sesije planiranja sprinta sa izabranim špilom" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Zašto je kapacitet bolji od fiksnog cilja poena</h2>
+<p>Ako četvoročlani tim u tri puna sprinta od po 40 čovek-dana završi 24, 26 i 22 poena (~0,60 poena po čovek-danu), a u sledećem sprintu zbog praznika i jednog odmora ima 27 čovek-dana, ponovno obećanje od 24 poena gotovo sigurno probija rok. Prilagođen budžet odmah predlaže realnih <strong>16 poena</strong>.</p>
+
+<h2>Zatvorite krug retrospektivom u istoj sobi</h2>
+<p>Na kraju sprinta vodite <a class="link" href="/sr/blog/sprint-retros-in-the-team-room/">retrospektivu u istoj timskoj sobi</a>: pišite kartice u tišini, grupišite, glasajte tačkicama i dodelite akcije — uz planirane i završene poene i nesigurne tikete na tabli. Otvorene akcije se automatski prenose u naredni sprint.</p>
+<h2 id="faq">Pitanja</h2>
+<h3>Zašto budžet gleda poslednja tri sprinta, a ne deset?</h3>
+<p>Sastav tima i poznavanje domena se menjaju kroz kvartal. Poslednja tri sprinta najbolje oslikavaju kako današnji tim realno isporučuje.</p>
+<h3>Treba li uvek popuniti 100% predloženog budžeta poena?</h3>
+<p>Budžet je gornja granica, a ne kvota. Kada sprint nosi nove integracije ili dosta nepoznanica, ostavite 10–15% rezerve.</p>
+<h3>Da li su potrebni nalozi za članove tima?</h3>
+<p>Ne. Timske sobe rade bez registracije mejlom, a članovi ulaze na planiranje i retrospektivu preko zajedničkog linka.</p>
+<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Povezane stranice</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/sr/agile-backlog-refinement/" class="link">Backlog refinement</a></li>
           <li><a href="/sr/velocity-calculator/" class="link">Kalkulator brzine</a></li>
           <li><a href="/sr/magic-estimation/" class="link">Magična procena</a></li>
-          <li><a href="/sr/planning-poker-for-jira/" class="link">Planning poker za Jira</a></li>
+          <li><a href="/sr/planning-poker-for-jira/" class="link">Planning poker za Jiru</a></li>
           </ul>
         </aside>
       </article>

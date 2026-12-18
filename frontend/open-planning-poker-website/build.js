@@ -100,16 +100,19 @@ console.log(`  ✓ v${release.version}`);
 
 // Sitemap: every localized page in every language, with its alternates. Pages that change with every
 // release (home, changelog) use the newest release date; guides use the date in their article metadata.
+const LOW_PRIORITY_PAGES = new Set(['privacy', 'terms', 'support']);
 const guideDate = slug => (read('pages', `${slug}.html`).match(/"dateModified": "([^"]+)"/) || [])[1] || release.date;
 const sitemapUrls = PAGES.flatMap(page => Object.keys(LANGUAGES).map(lang => {
   const guide = GUIDES.find(slug => `${slug}/` === page);
   const links = Object.entries(LANGUAGES)
     .map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${pageUrl(code, page)}"/>`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('en', page)}"/>`);
-  const priority = page === '' ? (lang === 'en' ? '1.0' : '0.9') : guide ? '0.8' : '0.6';
+  const isLow = guide && LOW_PRIORITY_PAGES.has(guide);
+  const priority = page === '' ? (lang === 'en' ? '1.0' : '0.9') : isLow ? '0.3' : guide ? '0.8' : '0.6';
+  const changefreq = isLow ? 'yearly' : (page === 'blog/' || !guide) ? 'weekly' : 'monthly';
   return ['  <url>', `    <loc>${pageUrl(lang, page)}</loc>`, ...links,
     `    <lastmod>${guide ? guideDate(guide) : release.date}</lastmod>`,
-    `    <changefreq>${guide ? 'monthly' : 'weekly'}</changefreq>`,
+    `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority}</priority>`,
     ...(page === '' && lang === 'en' ? ['<!-- HOME_IMAGES -->'] : []),
     '  </url>'].join('\n');

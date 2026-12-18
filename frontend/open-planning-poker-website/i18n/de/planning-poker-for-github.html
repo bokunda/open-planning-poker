@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning Poker für GitHub | Open Planning Poker</title>
-    <meta name="description" content="Kostenloses Planning Poker für GitHub: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach GitHub speichern. Open Source, ohne Anmeldung für Spieler.">
+    <title>Kostenloses Planning Poker für GitHub | Open Planning Poker</title>
+    <meta name="description" content="Kostenloses Planning Poker für GitHub Issues: offene Issues nach Repository und Labels filtern, geheim schätzen und als estimate: N-Label speichern.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/de/planning-poker-for-github/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/de/planning-poker-for-github/">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:title" content="Planning Poker für GitHub">
-    <meta property="og:description" content="Kostenloses Planning Poker für GitHub: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach GitHub speichern. Open Source, ohne Anmeldung für Spieler.">
+    <meta property="og:title" content="Planning Poker für GitHub Issues">
+    <meta property="og:description" content="Kostenloses Planning Poker für GitHub Issues: offene Issues nach Repository und Labels filtern, geheim schätzen und als estimate: N-Label speichern.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning Poker für GitHub Issues">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Planning Poker für GitHub">
-    <meta name="twitter:description" content="Kostenloses Planning Poker für GitHub: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach GitHub speichern. Open Source, ohne Anmeldung für Spieler.">
+    <meta name="twitter:title" content="Planning Poker für GitHub Issues">
+    <meta name="twitter:description" content="Kostenloses Planning Poker für GitHub Issues: offene Issues nach Repository und Labels filtern, geheim schätzen und als estimate: N-Label speichern.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning Poker für GitHub Issues">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,10 +46,11 @@
     },
     {
       "@type": "WebPage",
-      "name": "Planning Poker für GitHub",
-      "description": "Kostenloses Planning Poker für GitHub: Issues importieren, im Team geheim abstimmen und die vereinbarte Schätzung zurück nach GitHub speichern. Open Source, ohne Anmeldung für Spieler.",
+      "@id": "https://openplanningpoker.com/de/planning-poker-for-github/#page",
+      "name": "Planning Poker für GitHub Issues",
+      "description": "Kostenloses Planning Poker für GitHub Issues: offene Issues nach Repository und Labels filtern, geheim schätzen und als estimate: N-Label speichern.",
       "url": "https://openplanningpoker.com/de/planning-poker-for-github/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "de",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -58,51 +61,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Ist die GitHub-Integration kostenlos?",
+          "name": "Ist die GitHub-Integration auch für private Repositories kostenlos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Jede Integration von Open Planning Poker ist kostenlos, auch der Import und das Zurückspeichern der Schätzungen."
+            "text": "Ja. Öffentliche wie private Repositories werden komplett kostenlos ohne Limits bei Nutzern oder Sitzungen unterstützt."
           }
         },
         {
           "@type": "Question",
-          "name": "Brauchen Spieler ein GitHub-Konto?",
+          "name": "Brauchen alle Abstimmenden Schreibrechte auf GitHub?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Nur der Host verbindet GitHub; die Spieler treten dem Raum über einen Link bei."
+            "text": "Nein. Nur der Host verbindet GitHub; das restliche Team stimmt einfach über den Raum-Link ab."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "So läuft Planning Poker mit GitHub",
-      "inLanguage": "de",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "GitHub verbinden",
-          "text": "Der Host verbindet GitHub einmal im Import-Dialog. Spieler brauchen nie ein Konto."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Issues importieren",
-          "text": "Wähle Issues aus einem Repository, nach Labels gefiltert. Jedes Issue wird ein Ticket mit Link und Beschreibung."
+          "@type": "Question",
+          "name": "Werden beim Import auch offene Pull Requests geladen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Open Planning Poker filtert Einträge mit pull_request-Eigenschaft automatisch heraus, sodass nur echte Issues importiert werden."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Abstimmen und aufdecken",
-          "text": "Alle wählen geheim eine Karte. Der Host deckt auf, und der Raum zeigt die Streuung, den Durchschnitt und die Notizen der niedrigsten und höchsten Stimme."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Schätzung speichern",
-          "text": "Nach dem Aufdecken speicherst du die vereinbarte Karte mit einem Klick in ein Label \"estimate: N\", oder alle Schätzungen der Sitzung auf einmal."
+          "@type": "Question",
+          "name": "Können wir auch T-Shirt-Größen wie S, M, L nach GitHub speichern?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Da Schätzungen als 'estimate: <Karte>'-Label angelegt werden, funktionieren Zahlen und T-Shirt-Größen gleichermaßen."
+          }
         }
       ]
     }
@@ -122,36 +109,50 @@
             <li aria-current="page">Planning Poker für GitHub</li>
           </ol>
         </nav>
-        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning Poker für GitHub</h1>
-        <p class="mt-5 text-lg leading-relaxed">Schätzt euer GitHub-Backlog gemeinsam. Importiere die Issues, stimmt mit verdeckten Karten ab, deckt gleichzeitig auf und schreibt die vereinbarte Schätzung mit einem Klick zurück nach GitHub.</p>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning Poker für GitHub Issues</h1>
+        <p class="mt-5 text-lg leading-relaxed">Schätzt GitHub Issues direkt im Entwicklerteam. Importiere offene Issues aus jedem Repository, filtere nach Labels, stimmt verdeckt ab und speichert das Ergebnis als sauberes GitHub-Label zurück.</p>
 
         <div class="guide mt-10">
-<h2>So läuft Planning Poker mit GitHub</h2>
+<h2>So funktioniert das Schätzen mit GitHub Issues</h2>
 <ol>
-  <li><strong>GitHub verbinden</strong>: Der Host verbindet GitHub einmal im Import-Dialog. Spieler brauchen nie ein Konto.</li>
-  <li><strong>Issues importieren</strong>: Wähle Issues aus einem Repository, nach Labels gefiltert. Jedes Issue wird ein Ticket mit Link und Beschreibung.</li>
-  <li><strong>Abstimmen und aufdecken</strong>: Alle wählen geheim eine Karte. Der Host deckt auf, und der Raum zeigt die Streuung, den Durchschnitt und die Notizen der niedrigsten und höchsten Stimme.</li>
-  <li><strong>Schätzung speichern</strong>: Nach dem Aufdecken speicherst du die vereinbarte Karte mit einem Klick in ein Label "estimate: N", oder alle Schätzungen der Sitzung auf einmal.</li>
+  <li><strong>GitHub einmal verbinden:</strong> Öffne <strong>Import → From GitHub</strong>. Der Host meldet sich per GitHub OAuth an (Scope <code>repo</code> auch für private Repositories); Mitspieler brauchen kein GitHub-Konto.</li>
+  <li><strong>Repository und optionale Labels wählen:</strong> Repositories mit aktivierten Issues erscheinen nach Aktualität sortiert. Filtere offene Issues per Kommaliste wie <code>sprint-14, backend</code>. Pull Requests werden automatisch ausgefiltert.</li>
+  <li><strong>Geheim abstimmen und gemeinsam aufdecken:</strong> Jedes Issue erscheint mit Markdown-Text, <code>repo#Nummer</code> und direktem GitHub-Link.</li>
+  <li><strong>Als Label <code>estimate: N</code> zurückspeichern:</strong> Ein Klick auf <strong>Save</strong> setzt z. B. <code>estimate: 5</code> (oder <code>estimate: M</code>) und entfernt ältere <code>estimate: …</code>-Labels automatisch.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning-Poker-Raum nach dem Aufdecken, mit den Stimmen und der vereinbarten Schätzung" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Zuerst ein langes Backlog sortieren</h2>
-<p>Bei vielen Issues beginnst du mit dem Sortier-Board: Die Spieler ziehen Issues still auf Kartenspalten, und nur die, bei denen sie sich uneinig sind, bekommen eine richtige Abstimmung. Danach werden alle Schätzungen zusammen in GitHub gespeichert.</p>
-<h2>Was gespeichert wird</h2>
-<p>Das Verbindungs-Token wird verschlüsselt auf dem Server gespeichert und erreicht nie den Browser. Beim Trennen wird es gelöscht. Details stehen in der <a class="link" href="/privacy/">Datenschutzerklärung</a>.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning-Poker-Raum bei der Schätzung von GitHub Issues" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Warum <code>estimate: N</code>-Labels auf GitHub ideal sind</h2>
+<ul>
+  <li><strong>Funktioniert mit jedem Kartendeck:</strong> Sowohl Fibonacci-Zahlen (<code>estimate: 3</code>) als auch T-Shirt-Größen (<code>estimate: L</code>) lassen sich direkt als Label speichern.</li>
+  <li><strong>Keine doppelten Schätz-Labels:</strong> Bei einer geänderten Schätzung wird das alte <code>estimate:</code>-Label zuerst gelöscht.</li>
+  <li><strong>Vorhandene Labels werden erkannt:</strong> Trägt ein Issue bereits <code>estimate: 3</code>, liest Open Planning Poker den Wert beim Import ein.</li>
+</ul>
+
+<h2>Große GitHub-Backlogs schnell vorsortieren</h2>
+<p>Importiere bis zu 100 offene Issues vor einem Milestone und nutze <a class="link" href="/de/magic-estimation/">Magic Estimation</a>: Alle ziehen Tickets still auf Kartenspalten, diskutieren nur strittige Punkte und speichern sämtliche <code>estimate: N</code>-Labels gesammelt nach GitHub zurück.</p>
+
+<h2>Sicherheit und Datenschutz</h2>
+<p>Das OAuth-Token wird verschlüsselt auf dem Server abgelegt und erreicht nie den Browser. Beim Trennen wird es sofort gelöscht. Zudem kannst du Open Planning Poker per Docker <a class="link" href="/de/self-hosted-planning-poker/">selbst hosten</a>. Details in der <a class="link" href="/de/privacy/">Datenschutzerklärung</a>.</p>
 <h2 id="faq">Fragen</h2>
-<h3>Ist die GitHub-Integration kostenlos?</h3>
-<p>Ja. Jede Integration von Open Planning Poker ist kostenlos, auch der Import und das Zurückspeichern der Schätzungen.</p>
-<h3>Brauchen Spieler ein GitHub-Konto?</h3>
-<p>Nein. Nur der Host verbindet GitHub; die Spieler treten dem Raum über einen Link bei.</p>
-<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-11-21">2026-11-21</time></p>
+<h3>Ist die GitHub-Integration auch für private Repositories kostenlos?</h3>
+<p>Ja. Öffentliche wie private Repositories werden komplett kostenlos ohne Limits bei Nutzern oder Sitzungen unterstützt.</p>
+<h3>Brauchen alle Abstimmenden Schreibrechte auf GitHub?</h3>
+<p>Nein. Nur der Host verbindet GitHub; das restliche Team stimmt einfach über den Raum-Link ab.</p>
+<h3>Werden beim Import auch offene Pull Requests geladen?</h3>
+<p>Nein. Open Planning Poker filtert Einträge mit pull_request-Eigenschaft automatisch heraus, sodass nur echte Issues importiert werden.</p>
+<h3>Können wir auch T-Shirt-Größen wie S, M, L nach GitHub speichern?</h3>
+<p>Ja. Da Schätzungen als &#x27;estimate: &lt;Karte&gt;&#x27;-Label angelegt werden, funktionieren Zahlen und T-Shirt-Größen gleichermaßen.</p>
+<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Verwandte Seiten</h2>
           <ul class="mt-3 space-y-2">
           <li><a href="/de/planning-poker-for-linear/" class="link">Planning Poker für Linear</a></li>
-          <li><a href="/de/magic-estimation/" class="link">Magic Estimation</a></li>
-          <li><a href="/de/remote-planning-poker/" class="link">Remote-Teams</a></li>
+          <li><a href="/de/planning-poker-for-azure-devops/" class="link">Planning Poker für Azure DevOps</a></li>
+          <li><a href="/de/public-api/" class="link">Öffentliche API</a></li>
+          <li><a href="/de/agile-backlog-refinement/" class="link">Backlog Refinement</a></li>
           </ul>
         </aside>
       </article>

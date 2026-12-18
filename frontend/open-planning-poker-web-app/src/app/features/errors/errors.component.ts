@@ -14,6 +14,6 @@ export class ErrorsComponent implements OnInit {
   private readonly meta = inject(Meta);
 
   ngOnInit(): void {
-    this.meta.addTag({ name: 'robots', content: 'noindex' });
+    this.meta.updateTag({ name: 'robots', content: 'noindex, nofollow' });
   }
 }

@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning poker for remote teams | Open Planning Poker</title>
-    <meta name="description" content="Run planning poker with a remote or hybrid team: one link to join, hidden votes, a shared reveal and timer, async voting across time zones, and Slack and Teams integration.">
+    <title>Remote Planning Poker for Agile Teams | Open Planning Poker</title>
+    <meta name="description" content="Run planning poker with remote and hybrid teams: one link, hidden votes, shared timer, async voting across time zones, Slack and Teams.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/remote-planning-poker/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/remote-planning-poker/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Planning poker for remote teams">
-    <meta property="og:description" content="Run planning poker with a remote or hybrid team: one link to join, hidden votes, a shared reveal and timer, async voting across time zones, and Slack and Teams integration.">
+    <meta property="og:description" content="Run planning poker with remote and hybrid teams: one link, hidden votes, shared timer, async voting across time zones, Slack and Teams.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker for remote teams">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning poker for remote teams">
-    <meta name="twitter:description" content="Run planning poker with a remote or hybrid team: one link to join, hidden votes, a shared reveal and timer, async voting across time zones, and Slack and Teams integration.">
+    <meta name="twitter:description" content="Run planning poker with remote and hybrid teams: one link, hidden votes, shared timer, async voting across time zones, Slack and Teams.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker for remote teams">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,8 +46,9 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/remote-planning-poker/#article",
       "headline": "Planning poker for remote teams",
-      "description": "Run planning poker with a remote or hybrid team: one link to join, hidden votes, a shared reveal and timer, async voting across time zones, and Slack and Teams integration.",
+      "description": "Run planning poker with remote and hybrid teams: one link, hidden votes, shared timer, async voting across time zones, Slack and Teams.",
       "url": "https://openplanningpoker.com/remote-planning-poker/",
       "dateModified": "2026-11-21",
       "inLanguage": "en",
@@ -52,12 +56,37 @@
         "@id": "https://openplanningpoker.com/#org"
       },
       "datePublished": "2026-11-21",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/remote-planning-poker/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
         "name": "Open Planning Poker",
         "url": "https://openplanningpoker.com"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long should a remote planning poker session last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep live remote sessions under 45 minutes. If you have more than 12 tickets, use async voting or magic estimation before the call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we stop remote teammates from staying silent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turn on outlier notes so the lowest and highest voters explain their card in one line right after the reveal, without needing to talk over louder colleagues."
+          }
+        }
+      ]
     }
   ]
 }
@@ -87,20 +116,33 @@
   <li><strong>Notes from the lowest and highest voters.</strong> Quiet people get heard without having to interrupt.</li>
 </ul>
 <figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Players voting in secret with a shared timer" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+<h2>Remote facilitation checklist</h2>
+<ol>
+  <li><strong>Import tickets before the call.</strong> Load the next sprint's candidates from Jira, GitHub, Linear, Azure DevOps or CSV so nobody watches the host type titles live.</li>
+  <li><strong>Calibrate with one reference ticket.</strong> Spend 60 seconds reviewing a completed 3-point or 5-point story so distributed teammates share the same scale.</li>
+  <li><strong>Timebox every split vote.</strong> Start a 2-minute discussion timer after the reveal; if the ticket is still unclear, mark it as needing more information and move on.</li>
+  <li><strong>End with a shareable recap.</strong> Copy the read-only recap link into Slack or Teams so absent teammates see the agreed estimates without rewatching a recording.</li>
+</ol>
 <h2>Across time zones</h2>
-<p>With <strong>async voting</strong>, everyone votes on the tickets before the meeting; the votes stay hidden until the reveal. The call then only covers the tickets the team disagrees on.</p>
+<p>With <a class="link" href="/async-planning-poker/">async planning poker</a>, everyone votes on the tickets before the meeting; the votes stay hidden until the reveal. The call then only covers the tickets the team disagrees on.</p>
 
 <h2>Inside the tools you already use</h2>
 <p>Start a room from Slack with <code>/poker</code>, or add it as a tab to a Microsoft Teams meeting. See the <a class="link" href="/integrations/">integrations</a>.</p>
+<h2 id="faq">Questions</h2>
+<h3>How long should a remote planning poker session last?</h3>
+<p>Keep live remote sessions under 45 minutes. If you have more than 12 tickets, use async voting or magic estimation before the call.</p>
+<h3>How do we stop remote teammates from staying silent?</h3>
+<p>Turn on outlier notes so the lowest and highest voters explain their card in one line right after the reveal, without needing to talk over louder colleagues.</p>
 <p class="mt-10 text-sm">Last updated: <time datetime="2026-11-21">2026-11-21</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
-          <li><a href="/scrum-estimation-for-beginners/" class="link">Scrum for beginners</a></li>
+          <li><a href="/agile-backlog-refinement/" class="link">Backlog refinement</a></li>
           <li><a href="/planning-poker-tools-compared/" class="link">Tools compared</a></li>
           <li><a href="/planning-poker-for-jira/" class="link">Planning poker for Jira</a></li>
+          <li><a href="/story-points-vs-hours/" class="link">Story points vs hours</a></li>
           </ul>
         </aside>
       </article>

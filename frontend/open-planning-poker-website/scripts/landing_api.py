@@ -63,7 +63,7 @@ def verify(secret: str, header: str, body: str, tolerance: int = 300) -> bool:
 TEXT = {
     "en": {
         "title": "Public API and webhooks", "nav": "Public API",
-        "description": "Read your team's planning poker sessions, tickets and estimates with a token, and get signed webhooks when a ticket is estimated or a session finishes. Free, for scripts, Zapier and n8n.",
+        "description": "Free read-only planning poker API and signed webhooks: fetch sessions, tickets and estimates for scripts, dashboards, Zapier and n8n.",
         "lead": "Every team room has a small read-only API and outgoing webhooks. Use them to build your own reports, connect a tool we do not support yet, or practise integrations against a real API.",
         "auth": "Authentication",
         "authText": "The team owner creates a token in the team room under <strong>API and webhooks</strong>. It is shown once; we store only its hash. Send it as a bearer token. A token reads only its own team, and the owner can revoke it at any time.",
@@ -87,7 +87,7 @@ TEXT = {
     },
     "sr": {
         "title": "Javni API i webhookovi", "nav": "Javni API",
-        "description": "Čitaj planning poker sesije, tikete i procene svog tima pomoću tokena i primaj potpisane webhookove kad je tiket procenjen ili se sesija završi. Besplatno, za skripte, Zapier i n8n.",
+        "description": "Besplatan javni API i potpisani webhookovi za planning poker: čitaj sesije, tikete i procene za skripte, dashboarde, Zapier i n8n.",
         "lead": "Svaka timska soba ima mali API samo za čitanje i odlazne webhookove. Iskoristi ih za svoje izveštaje, za povezivanje alata koji još ne podržavamo ili za vežbanje integracija na pravom API-ju.",
         "auth": "Autentikacija",
         "authText": "Vlasnik tima pravi token u timskoj sobi pod <strong>API i webhookovi</strong>. Prikazuje se jednom; čuvamo samo njegov hash. Šalji ga kao bearer token. Token čita samo svoj tim, a vlasnik može da ga opozove u bilo kom trenutku.",
@@ -111,7 +111,7 @@ TEXT = {
     },
     "de": {
         "title": "Öffentliche API und Webhooks", "nav": "Öffentliche API",
-        "description": "Lies die Planning-Poker-Sitzungen, Tickets und Schätzungen deines Teams mit einem Token und erhalte signierte Webhooks, wenn ein Ticket geschätzt ist oder eine Sitzung endet. Kostenlos, für Skripte, Zapier und n8n.",
+        "description": "Kostenlose Planning-Poker-API und signierte Webhooks: Lies Sitzungen, Tickets und Schätzungen für Skripte, Dashboards, Zapier und n8n.",
         "lead": "Jeder Team-Raum hat eine kleine API zum Lesen und ausgehende Webhooks. Nutze sie für eigene Berichte, um ein Tool anzubinden, das wir noch nicht unterstützen, oder um Integrationen an einer echten API zu üben.",
         "auth": "Authentifizierung",
         "authText": "Der Inhaber des Teams erstellt im Team-Raum unter <strong>API und Webhooks</strong> ein Token. Es wird einmal angezeigt; wir speichern nur seinen Hash. Sende es als Bearer-Token. Ein Token liest nur sein eigenes Team, und der Inhaber kann es jederzeit widerrufen.",

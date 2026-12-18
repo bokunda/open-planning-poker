@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Points vs Hours in Agile | Open Planning Poker</title>
+    <meta name="description" content="Story points measure relative size, complexity and uncertainty; hours measure clock time. Compare both, see a concrete example, and learn when to use each.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://openplanningpoker.com/story-points-vs-hours/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://openplanningpoker.com/story-points-vs-hours/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Story points vs hours: when to use each">
+    <meta property="og:description" content="Story points measure relative size, complexity and uncertainty; hours measure clock time. Compare both, see a concrete example, and learn when to use each.">
+    <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Story points vs hours: when to use each">
+    <meta property="og:site_name" content="Open Planning Poker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Story points vs hours: when to use each">
+    <meta name="twitter:description" content="Story points measure relative size, complexity and uncertainty; hours measure clock time. Compare both, see a concrete example, and learn when to use each.">
+    <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Story points vs hours: when to use each">
+    <!-- SITE_HEAD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://openplanningpoker.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Story points vs hours",
+          "item": "https://openplanningpoker.com/story-points-vs-hours/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://openplanningpoker.com/story-points-vs-hours/#article",
+      "headline": "Story points vs hours: when to use each",
+      "description": "Story points measure relative size, complexity and uncertainty; hours measure clock time. Compare both, see a concrete example, and learn when to use each.",
+      "url": "https://openplanningpoker.com/story-points-vs-hours/",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/story-points-vs-hours/"
+      },
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many hours is 1 story point?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no universal conversion. One story point represents a small unit of relative effort defined by your own team's reference tickets, not a fixed number of hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we use both story points and hours in Scrum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as long as they serve different jobs: use story points to size backlog items and track velocity, and use available person-days or hours only to check team capacity for the upcoming sprint."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do teams use Fibonacci numbers for story points?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Larger tasks carry more uncertainty. Growing gaps between 5, 8 and 13 prevent teams from wasting time debating whether a big story is a 9 or a 10, and signal when a ticket should be split."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a junior and senior developer estimate the same story differently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is the main reason story points work better than hours. Both compare the story against the team's shared reference tickets rather than their personal coding speed, and discuss any hidden complexity they noticed."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
+    <!-- SITE_HEADER -->
+
+    <main id="main">
+      <article class="max-w-3xl px-4 pt-28 pb-16 mx-auto lg:pt-36">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex gap-2">
+            <li><a href="/" class="link">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Story points vs hours</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Story points vs hours: when to use each</h1>
+        <p class="mt-5 text-lg leading-relaxed">Story points measure how big and uncertain a piece of work is compared with other work. Hours measure clock time. Mixing the two is one of the fastest ways to break sprint planning.</p>
+
+        <div class="guide mt-10">
+<h2>The short answer</h2>
+<p>Use <strong>story points</strong> to size backlog items and forecast how much a Scrum team can finish per sprint. Use <strong>hours or days</strong> to measure team availability (vacations, holidays, support shifts) and to plan short, repeatable operational tasks. Never pin a fixed conversion such as "1 story point = 4 hours".</p>
+
+<h2>Story points vs hours at a glance</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Dimension</th><th scope="col">Story points</th><th scope="col">Hours / days</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">What it measures</th><td>Relative effort, complexity and uncertainty combined.</td><td>Elapsed or ideal clock time to complete a task.</td></tr>
+    <tr><th scope="row">Depends on who does it?</th><td>No. The work has one size regardless of seniority.</td><td>Yes. A senior engineer and a new joiner need different hours.</td></tr>
+    <tr><th scope="row">Handles unknowns</th><td>Gaps in Fibonacci (5, 8, 13) signal growing risk.</td><td>Invites false precision ("14 hours vs 16 hours").</td></tr>
+    <tr><th scope="row">Speed of estimation</th><td>Fast once the team shares 2–3 reference tickets.</td><td>Slow; teams debate edge cases before starting.</td></tr>
+    <tr><th scope="row">Best used for</th><td>Product backlogs, sprint planning, release forecasting.</td><td>Available sprint capacity, fixed support tasks, billing.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>A concrete example</h2>
+<p>Suppose a team needs to add webhook signature verification to an API. A senior backend engineer expects it to take <strong>4 hours</strong>. A newer teammate expects <strong>14 hours</strong> because they have not touched the auth middleware yet. In hours, the two cannot agree on one number unless they already know who will pick up the ticket.</p>
+<p>In story points, both look at a finished reference ticket — say, adding a new CSV export endpoint that the team sized as a <strong>3</strong> — and agree the webhook task has a bit more risk and security testing, so it is a <strong>5</strong>. Whoever ends up taking the ticket, the size is 5, and the team's <a class="link" href="/velocity-calculator/">sprint velocity</a> absorbs the difference automatically over time.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Team members agreeing on a relative story point estimate in a planning poker room" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Why converting points to hours breaks estimation</h2>
+<p>Many teams start with story points and then quietly adopt a cheat sheet like "1 point = half a day". That gives you the worst of both worlds:</p>
+<ul>
+  <li><strong>Anchoring returns.</strong> People stop comparing tickets to reference stories and start mentally counting hours again.</li>
+  <li><strong>Pressure to look busy.</strong> If a 5-point ticket takes 3 days instead of 2.5, developers start padding estimates to protect themselves.</li>
+  <li><strong>Velocity stops reflecting reality.</strong> Story points already account for code review, waiting on QA, context switching and unexpected bugs inside the team's historical velocity. Converting points to ideal hours double-counts or hides that overhead.</li>
+</ul>
+
+<h2>How to answer "when will it be done?" without hours</h2>
+<p>Stakeholders rarely care whether a team uses story points or hours — they want a realistic delivery window. Velocity bridges that gap cleanly:</p>
+<ol>
+  <li>Track how many points the team actually finishes over <strong>three to five sprints</strong>.</li>
+  <li>Sum the points of the remaining backlog items for the milestone.</li>
+  <li>Divide by your slowest and fastest recent sprint velocity to give a <strong>date range</strong>, not a false single-day promise.</li>
+</ol>
+<p>You can test this calculation right now with the <a class="link" href="/velocity-calculator/">sprint velocity and capacity calculator</a>.</p>
+
+<h2>When hours still make sense</h2>
+<p>Story points are not a rule for every kind of work. Hours or days are the better tool when:</p>
+<ul>
+  <li><strong>Planning sprint capacity.</strong> Knowing that four developers have 34 available person-days (after holidays and PTO) helps you adjust your point budget fairly.</li>
+  <li><strong>Fixed operational or support work.</strong> Rotating on-call shifts, scheduled upgrades or client billing require actual clock time.</li>
+  <li><strong>Sub-tasks inside a sprint.</strong> Some teams size stories in points during refinement and break the active sprint's work into rough hour tasks during daily execution.</li>
+</ul>
+
+<h2>How to switch from hours to story points in one sprint</h2>
+<ol>
+  <li><strong>Pick two reference tickets</strong> from recent finished work: one small, clean ticket (call it a <strong>2</strong>) and one medium, multi-layer ticket (call it a <strong>5</strong>).</li>
+  <li><strong>Choose a scale with growing gaps</strong>, such as Fibonacci (1, 2, 3, 5, 8, 13). See <a class="link" href="/story-point-scales/">story point scales compared</a> to pick a deck.</li>
+  <li><strong>Vote in secret with planning poker.</strong> Reveal all cards at once so nobody copies the first estimate. Read <a class="link" href="/what-is-planning-poker/">what planning poker is</a> and <a class="link" href="/how-to-run-planning-poker/">how to run a session</a>.</li>
+  <li><strong>Wait three sprints before forecasting.</strong> The first sprint calibrates the scale; by sprint three, velocity stabilizes enough to plan reliably.</li>
+</ol>
+<h2 id="faq">Questions</h2>
+<h3>How many hours is 1 story point?</h3>
+<p>There is no universal conversion. One story point represents a small unit of relative effort defined by your own team&#x27;s reference tickets, not a fixed number of hours.</p>
+<h3>Can we use both story points and hours in Scrum?</h3>
+<p>Yes, as long as they serve different jobs: use story points to size backlog items and track velocity, and use available person-days or hours only to check team capacity for the upcoming sprint.</p>
+<h3>Why do teams use Fibonacci numbers for story points?</h3>
+<p>Larger tasks carry more uncertainty. Growing gaps between 5, 8 and 13 prevent teams from wasting time debating whether a big story is a 9 or a 10, and signal when a ticket should be split.</p>
+<h3>What if a junior and senior developer estimate the same story differently?</h3>
+<p>That is the main reason story points work better than hours. Both compare the story against the team&#x27;s shared reference tickets rather than their personal coding speed, and discuss any hidden complexity they noticed.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
+        </div>
+
+        <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
+          <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
+          <ul class="mt-3 space-y-2">
+          <li><a href="/fibonacci-agile-estimation/" class="link">Fibonacci estimation</a></li>
+          <li><a href="/story-point-scales/" class="link">Story point scales</a></li>
+          <li><a href="/velocity-calculator/" class="link">Velocity calculator</a></li>
+          <li><a href="/scrum-estimation-for-beginners/" class="link">Scrum for beginners</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="px-4 pb-16 lg:pb-24">
+        <div class="cta-band max-w-(--breakpoint-lg) mx-auto">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Try it with your team.</h2>
+          <p class="mt-3 text-lg text-purple-100">Free, no sign-up. Share one link and you are playing.</p>
+          <a href="https://app.openplanningpoker.com" class="inline-flex items-center justify-center mt-8 px-6 py-3.5 font-bold rounded-full bg-white text-purple-700 shadow-lg hover:bg-purple-50 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60 transition">Start a game</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE_FOOTER -->
+</body>
+</html>

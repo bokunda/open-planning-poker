@@ -4,21 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Public API and webhooks | Open Planning Poker</title>
-    <meta name="description" content="Read your team&#x27;s planning poker sessions, tickets and estimates with a token, and get signed webhooks when a ticket is estimated or a session finishes. Free, for scripts, Zapier and n8n.">
+    <meta name="description" content="Free read-only planning poker API and signed webhooks: fetch sessions, tickets and estimates for scripts, dashboards, Zapier and n8n.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/public-api/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/public-api/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Public API and webhooks">
-    <meta property="og:description" content="Read your team&#x27;s planning poker sessions, tickets and estimates with a token, and get signed webhooks when a ticket is estimated or a session finishes. Free, for scripts, Zapier and n8n.">
+    <meta property="og:description" content="Free read-only planning poker API and signed webhooks: fetch sessions, tickets and estimates for scripts, dashboards, Zapier and n8n.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Public API and webhooks">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Public API and webhooks">
-    <meta name="twitter:description" content="Read your team&#x27;s planning poker sessions, tickets and estimates with a token, and get signed webhooks when a ticket is estimated or a session finishes. Free, for scripts, Zapier and n8n.">
+    <meta name="twitter:description" content="Free read-only planning poker API and signed webhooks: fetch sessions, tickets and estimates for scripts, dashboards, Zapier and n8n.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Public API and webhooks">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,8 +46,9 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/public-api/#article",
       "headline": "Public API and webhooks",
-      "description": "Read your team's planning poker sessions, tickets and estimates with a token, and get signed webhooks when a ticket is estimated or a session finishes. Free, for scripts, Zapier and n8n.",
+      "description": "Free read-only planning poker API and signed webhooks: fetch sessions, tickets and estimates for scripts, dashboards, Zapier and n8n.",
       "url": "https://openplanningpoker.com/public-api/",
       "dateModified": "2026-11-21",
       "inLanguage": "en",
@@ -52,6 +56,10 @@
         "@id": "https://openplanningpoker.com/#org"
       },
       "datePublished": "2026-11-21",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/public-api/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
@@ -181,8 +189,9 @@ def verify(secret: str, header: str, body: str, tolerance: int = 300) -&gt; bool
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
           <li><a href="/planning-poker-for-jira/" class="link">Planning poker for Jira</a></li>
+          <li><a href="/planning-poker-for-linear/" class="link">Planning poker for Linear</a></li>
           <li><a href="/sprint-planning-tool/" class="link">Sprint planning</a></li>
-          <li><a href="/magic-estimation/" class="link">Magic estimation</a></li>
+          <li><a href="/planning-poker-tools-compared/" class="link">Tools compared</a></li>
           </ul>
         </aside>
       </article>

@@ -3,58 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Was ist Planning Poker? Regeln, Beispiel und warum es funktioniert | Open Planning Poker</title>
-    <meta name="description" content="Planning Poker ist eine Methode, mit der agile Teams Arbeit gemeinsam schätzen: Alle wählen geheim eine Karte, die Karten werden gleichzeitig aufgedeckt, und die Ausreißer erklären. Regeln, eine Beispielrunde und häufige Fehler.">
+    <title>Was ist Planning Poker? Regeln & Beispiel | Open Planning Poker</title>
+    <meta name="description" content="Erfahre, was Planning Poker ist, wie eine Runde am Beispiel abläuft, warum verdeckte Karten Ankereffekte stoppen und welche Fehler typisch sind.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/de/what-is-planning-poker/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/de/what-is-planning-poker/">
     <meta property="og:locale" content="de_DE">
     <meta property="og:title" content="Was ist Planning Poker? Regeln, Beispiel und warum es funktioniert">
-    <meta property="og:description" content="Planning Poker ist eine Methode, mit der agile Teams Arbeit gemeinsam schätzen: Alle wählen geheim eine Karte, die Karten werden gleichzeitig aufgedeckt, und die Ausreißer erklären. Regeln, eine Beispielrunde und häufige Fehler.">
+    <meta property="og:description" content="Erfahre, was Planning Poker ist, wie eine Runde am Beispiel abläuft, warum verdeckte Karten Ankereffekte stoppen und welche Fehler typisch sind.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Was ist Planning Poker? Regeln, Beispiel und warum es funktioniert">
-    <meta name="twitter:description" content="Planning Poker ist eine Methode, mit der agile Teams Arbeit gemeinsam schätzen: Alle wählen geheim eine Karte, die Karten werden gleichzeitig aufgedeckt, und die Ausreißer erklären.">
+    <meta name="twitter:description" content="Erfahre, was Planning Poker ist, wie eine Runde am Beispiel abläuft, warum verdeckte Karten Ankereffekte stoppen und welche Fehler typisch sind.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://openplanningpoker.com/de/" },
-            { "@type": "ListItem", "position": 2, "name": "Was ist Planning Poker", "item": "https://openplanningpoker.com/de/what-is-planning-poker/" }
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://openplanningpoker.com/de/"
         },
         {
-          "@type": "Article",
-          "headline": "Was ist Planning Poker?",
-          "description": "Planning Poker ist eine Methode, mit der agile Teams Arbeit gemeinsam schätzen: Alle wählen geheim eine Karte, die Karten werden gleichzeitig aufgedeckt, und die Ausreißer erklären. Regeln, eine Beispielrunde und häufige Fehler.",
-          "url": "https://openplanningpoker.com/de/what-is-planning-poker/",
-          "datePublished": "2026-11-13",
-          "dateModified": "2026-11-13",
-          "inLanguage": "de",
-          "image": "https://openplanningpoker.com/images/og-card.png",
-          "author": { "@type": "Organization", "name": "Open Planning Poker", "url": "https://openplanningpoker.com" },
-          "publisher": { "@id": "https://openplanningpoker.com/#org" }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Was ist Planning Poker",
+          "item": "https://openplanningpoker.com/de/what-is-planning-poker/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Was ist Planning Poker?",
+      "description": "Erfahre, was Planning Poker ist, wie eine Runde am Beispiel abläuft, warum verdeckte Karten Ankereffekte stoppen und welche Fehler typisch sind.",
+      "url": "https://openplanningpoker.com/de/what-is-planning-poker/",
+      "datePublished": "2026-11-13",
+      "dateModified": "2026-11-13",
+      "inLanguage": "de",
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      },
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "@id": "https://openplanningpoker.com/de/what-is-planning-poker/#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/de/what-is-planning-poker/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wer hat Planning Poker erfunden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "James Grenning hat Planning Poker 2002 beschrieben. Bekannt wurde es durch Mike Cohns Buch Agile Estimating and Planning von 2005."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Wer hat Planning Poker erfunden?", "acceptedAnswer": { "@type": "Answer", "text": "James Grenning hat Planning Poker 2002 beschrieben. Bekannt wurde es durch Mike Cohns Buch Agile Estimating and Planning von 2005." } },
-            { "@type": "Question", "name": "Ist Planning Poker nur für Scrum?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Jedes Team, das Arbeit schätzt, kann es nutzen: Scrum-Teams, Kanban-Teams, die ihr Backlog schätzen, oder ein Projektteam, das ein Release plant." } },
-            { "@type": "Question", "name": "Was bedeuten die Zahlen?", "acceptedAnswer": { "@type": "Answer", "text": "Es sind relative Größen, meist Story Points. Eine 5 ist ungefähr doppelt so viel Aufwand wie eine 2 oder 3. Es sind keine Stunden." } },
-            { "@type": "Question", "name": "Wie lange dauert eine Runde?", "acceptedAnswer": { "@type": "Answer", "text": "Üblich sind ein bis drei Minuten pro Eintrag. Dauert die Diskussion viel länger, ist der Eintrag wahrscheinlich zu groß oder unklar und sollte erst aufgeteilt oder geklärt werden." } }
-          ]
+          "@type": "Question",
+          "name": "Ist Planning Poker nur für Scrum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Jedes Team, das Arbeit schätzt, kann es nutzen: Scrum-Teams, Kanban-Teams, die ihr Backlog schätzen, oder ein Projektteam, das ein Release plant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bedeuten die Zahlen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es sind relative Größen, meist Story Points. Eine 5 ist ungefähr doppelt so viel Aufwand wie eine 2 oder 3. Es sind keine Stunden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lange dauert eine Runde?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Üblich sind ein bis drei Minuten pro Eintrag. Dauert die Diskussion viel länger, ist der Eintrag wahrscheinlich zu groß oder unklar und sollte erst aufgeteilt oder geklärt werden."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 </head>
 <body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
@@ -116,6 +165,7 @@
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-guides">
           <h2 id="more-guides" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Weitere Anleitungen</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/de/story-points-vs-hours/" class="link">Story Points vs. Stunden</a></li>
           <li><a href="/how-to-run-planning-poker/" class="link">Eine Sitzung leiten</a></li>
           <li><a href="/planning-poker-cards/" class="link">Karten und Skalen</a></li>
           <li><a href="/self-hosted-planning-poker/" class="link">Selbst hosten</a></li>

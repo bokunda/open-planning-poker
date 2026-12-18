@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -33,6 +34,7 @@ export class RecapComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly meta = inject(Meta);
   private readonly title = inject(Title);
+  private readonly document = inject(DOCUMENT);
   private readonly i18n = inject(TranslocoService);
 
   recap: GameRecap | null = null;
@@ -51,6 +53,11 @@ export class RecapComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.token = this.route.snapshot.paramMap.get('token') ?? '';
+    this.meta.updateTag({ name: 'robots', content: 'noindex, nofollow' });
+    if (this.token) {
+      const link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (link) link.setAttribute('href', `${RECAP_ORIGIN}/recap/${this.token}`);
+    }
     try {
       const result = await firstValueFrom(this.apollo.query<{ gameRecap: GameRecap | { code: string } }>({
         query: GAME_RECAP, variables: { token: this.token }, fetchPolicy: 'network-only',
