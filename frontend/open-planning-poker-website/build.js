@@ -123,6 +123,70 @@ const sitemap = read('sitemap.xml')
 const homeImages = sitemap.match(/<!-- HOME_IMAGES_START -->\r?\n([\s\S]*?)<!-- HOME_IMAGES_END -->\r?\n/);
 write('sitemap.xml', sitemap.replace(homeImages[0], '').replace('<!-- HOME_IMAGES -->', homeImages[1].trimEnd()));
 
+// Localized Atom 1.0 feeds (/blog/feed.xml, /sr/blog/feed.xml, /de/blog/feed.xml)
+const xmlEscape = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const blogSlugs = GUIDES.filter(slug => slug.startsWith('blog/'));
+const FEED_META = {
+  en: { title: 'Open Planning Poker Blog', subtitle: 'Guides and release stories on agile estimation, planning poker, story points and sprint retrospectives.' },
+  sr: { title: 'Open Planning Poker Blog (Srpski)', subtitle: 'Vodiči i novosti o agilnoj proceni, planning pokeru, story poenima i sprint retrospektivama.' },
+  de: { title: 'Open Planning Poker Blog (Deutsch)', subtitle: 'Artikel und Neuigkeiten zu agiler Schätzung, Planning Poker, Story Points und Sprint-Retrospektiven.' },
+};
+for (const [lang, meta] of Object.entries(FEED_META)) {
+  const entries = blogSlugs.map(slug => {
+    const raw = lang === 'en' ? read('pages', `${slug}.html`) : read('i18n', lang, `${slug}.html`);
+    const blocks = [...raw.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => { try { return JSON.parse(m[1]); } catch { return null; } })
+      .filter(Boolean);
+    const post = blocks.find(b => b['@type'] === 'BlogPosting') || {};
+    const url = pageUrl(lang, `${slug}/`);
+    const published = post.datePublished || release.date;
+    const updated = post.dateModified || published;
+    return {
+      url,
+      title: post.headline || slug,
+      summary: post.description || '',
+      published: `${published}T00:00:00Z`,
+      updated: `${updated}T00:00:00Z`,
+    };
+  });
+  const feedUpdated = entries.map(e => e.updated).sort().reverse()[0] || `${release.date}T00:00:00Z`;
+  const feedFile = lang === 'en' ? 'blog/feed.xml' : `${lang}/blog/feed.xml`;
+  const atom = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${LANGUAGES[lang].htmlLang}">`,
+    `  <title>${xmlEscape(meta.title)}</title>`,
+    `  <subtitle>${xmlEscape(meta.subtitle)}</subtitle>`,
+    `  <link href="${pageUrl(lang, 'blog/feed.xml')}" rel="self" type="application/atom+xml"/>`,
+    `  <link href="${pageUrl(lang, 'blog/')}" rel="alternate" type="text/html"/>`,
+    `  <id>${pageUrl(lang, 'blog/')}</id>`,
+    `  <updated>${feedUpdated}</updated>`,
+    '  <author>',
+    '    <name>Bojan Piskulic</name>',
+    '    <uri>https://openplanningpoker.com/</uri>',
+    '  </author>',
+    ...entries.map(e => [
+      '  <entry>',
+      `    <title>${xmlEscape(e.title)}</title>`,
+      `    <link href="${e.url}" rel="alternate" type="text/html"/>`,
+      `    <id>${e.url}</id>`,
+      `    <published>${e.published}</published>`,
+      `    <updated>${e.updated}</updated>`,
+      `    <summary>${xmlEscape(e.summary)}</summary>`,
+      '  </entry>',
+    ].join('\n')),
+    '</feed>',
+    '',
+  ].join('\n');
+  write(feedFile, atom);
+}
+
+// IndexNow domain verification key file (written only when INDEX_NOW is provided at build time; never logged).
+const indexNowKey = (process.env.INDEX_NOW || '').trim();
+if (/^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
+  fs.writeFileSync(path.join(dist, `${indexNowKey}.txt`), indexNowKey, 'utf-8');
+  console.log('  ✓ IndexNow verification file written');
+}
+
 fs.writeFileSync(path.join(dist, '404.html'), fillRelease(fs.readFileSync(path.resolve(__dirname, '404.html'), 'utf-8')));
 
 const files = [

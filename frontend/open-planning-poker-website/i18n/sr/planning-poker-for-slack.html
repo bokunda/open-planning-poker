@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Besplatan Planning Poker za Slack | Open Planning Poker</title>
+    <meta name="description" content="Pokreni besplatnu planning poker sobu iz bilo kog Slack kanala komandom /poker: javno Join dugme, privatan link za hosta i procene u thread-u.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://openplanningpoker.com/sr/planning-poker-for-slack/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://openplanningpoker.com/sr/planning-poker-for-slack/">
+    <meta property="og:locale" content="sr_RS">
+    <meta property="og:title" content="Planning poker za Slack (/poker)">
+    <meta property="og:description" content="Pokreni besplatnu planning poker sobu iz bilo kog Slack kanala komandom /poker: javno Join dugme, privatan link za hosta i procene u thread-u.">
+    <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker za Slack (/poker)">
+    <meta property="og:site_name" content="Open Planning Poker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Planning poker za Slack (/poker)">
+    <meta name="twitter:description" content="Pokreni besplatnu planning poker sobu iz bilo kog Slack kanala komandom /poker: javno Join dugme, privatan link za hosta i procene u thread-u.">
+    <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker za Slack (/poker)">
+    <!-- SITE_HEAD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Početna",
+          "item": "https://openplanningpoker.com/sr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planning poker za Slack",
+          "item": "https://openplanningpoker.com/sr/planning-poker-for-slack/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://openplanningpoker.com/sr/planning-poker-for-slack/#page",
+      "name": "Planning poker za Slack (/poker)",
+      "description": "Pokreni besplatnu planning poker sobu iz bilo kog Slack kanala komandom /poker: javno Join dugme, privatan link za hosta i procene u thread-u.",
+      "url": "https://openplanningpoker.com/sr/planning-poker-for-slack/",
+      "dateModified": "2026-12-18",
+      "inLanguage": "sr-Latn",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Da li je Slack integracija potpuno besplatna?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da. Nema pretplate po korisniku, limita na broj komandi mesečno niti plaćenih paketa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Može li Slack aplikacija da čita poruke u našim kanalima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Aplikacija koristi isključivo commands, chat:write i chat:write.public dozvole i nema nikakav pristup istoriji poruka."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Da li radi u privatnim Slack kanalima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da. Samo jednom ukucaj /invite @Open Planning Poker u privatnom kanalu kako bi bot mogao da upisuje rezultate u thread."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Da li gostima u kanalu treba nalog za glasanje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Klik na Join otvara sobu u browseru sa privremenim imenom — bez registracije ili lozinke."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
+    <!-- SITE_HEADER -->
+
+    <main id="main">
+      <article class="max-w-3xl px-4 pt-28 pb-16 mx-auto lg:pt-36">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex gap-2">
+            <li><a href="/sr/" class="link">Početna</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Planning poker za Slack</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker za Slack (/poker)</h1>
+        <p class="mt-5 text-lg leading-relaxed">Pokreni sesiju procene direktno iz Slack kanala bez ručnog pravljenja linkova. Ukucaj /poker Sprint 43: ceo kanal dobija dugme Join, samo ti dobijaš link za hosta, a svaka otkrivena procena ostaje uredno zapisana u thread-u.</p>
+
+        <div class="guide mt-10">
+<h2>Kako radi Slack komanda /poker</h2>
+<ol>
+  <li><strong>Dodaj aplikaciju u Slack workspace:</strong> Instaliraj jednom preko <a class="link" href="https://ge.openplanningpoker.com/integrations/slack/install">Dodaj u Slack</a>. Za privatne kanale pozovi bota jednom komandom <code>/invite @Open Planning Poker</code>.</li>
+  <li><strong>Ukucaj <code>/poker [naziv sobe]</code>:</strong> Na primer <code>/poker Sprint 43</code> u bilo kom kanalu. Soba za igru se kreira istog trenutka.</li>
+  <li><strong>Javno dugme za ulaz, privatna kontrola za hosta:</strong> U kanalu izlazi kartica sa dugmetom <strong>Join</strong>, dok samo osoba koja je pokrenula komandu vidi privatnu (ephemeral) poruku sa linkom <strong>Open as host</strong>.</li>
+  <li><strong>Rezultati u thread-u posle svakog otkrivanja:</strong> Čim host otkrije karte, naziv tiketa i procena stižu u thread te poruke — kanal ostaje čist, a istorija pretraživa.</li>
+</ol>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code>/poker Sprint 43 — Refinement naplate</code></pre>
+<figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Tim ulazi iz Slack kanala i glasa skrivenim kartama" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Spoji Slack sa Jirom, GitHubom ili Linearom</h2>
+<p>Kada otvoriš sobu kao host, jednim klikom uvezi tikete iz <a class="link" href="/sr/planning-poker-for-jira/">Jire</a>, <a class="link" href="/sr/planning-poker-for-github/">GitHuba</a>, <a class="link" href="/sr/planning-poker-for-linear/">Lineara</a> ili <a class="link" href="/sr/planning-poker-for-azure-devops/">Azure DevOpsa</a>. Za timove u više vremenskih zona podeli sobu dan ranije uz <a class="link" href="/sr/async-planning-poker/">asinhrono glasanje</a>, a po završetku podeli <a class="link" href="/sr/blog/share-a-session-recap/">rezime sesije</a> sa bogatim Slack prikazom.</p>
+
+<h2>Minimalne dozvole — nikad ne čita poruke</h2>
+<p>Open Planning Poker traži samo tri minimalne Slack dozvole:</p>
+<ul>
+  <li><code>commands</code> — za komandu <code>/poker</code>.</li>
+  <li><code>chat:write</code> i <code>chat:write.public</code> — za objavu kartice sobe i rezultata u thread-u.</li>
+  <li><strong>Šta se čuva:</strong> Šifrovan bot token po workspace-u i samo SHA-256 hash host linka. Slack poruke i profili korisnika se nikada ne čitaju niti čuvaju.</li>
+</ul>
+<p>Za sopstveni server iskoristi <code>integrations/slack/manifest.yml</code> uz <a class="link" href="/sr/self-hosted-planning-poker/">self-hosted Docker vodič</a>. Detalji su u <a class="link" href="/sr/privacy/">politici privatnosti</a>.</p>
+<h2 id="faq">Pitanja</h2>
+<h3>Da li je Slack integracija potpuno besplatna?</h3>
+<p>Da. Nema pretplate po korisniku, limita na broj komandi mesečno niti plaćenih paketa.</p>
+<h3>Može li Slack aplikacija da čita poruke u našim kanalima?</h3>
+<p>Ne. Aplikacija koristi isključivo commands, chat:write i chat:write.public dozvole i nema nikakav pristup istoriji poruka.</p>
+<h3>Da li radi u privatnim Slack kanalima?</h3>
+<p>Da. Samo jednom ukucaj /invite @Open Planning Poker u privatnom kanalu kako bi bot mogao da upisuje rezultate u thread.</p>
+<h3>Da li gostima u kanalu treba nalog za glasanje?</h3>
+<p>Ne. Klik na Join otvara sobu u browseru sa privremenim imenom — bez registracije ili lozinke.</p>
+<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-12-18">2026-12-18</time></p>
+        </div>
+
+        <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
+          <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Povezane stranice</h2>
+          <ul class="mt-3 space-y-2">
+          <li><a href="/sr/planning-poker-for-microsoft-teams/" class="link">Planning poker za Teams</a></li>
+          <li><a href="/sr/planning-poker-for-jira/" class="link">Planning poker za Jiru</a></li>
+          <li><a href="/sr/planning-poker-for-github/" class="link">Planning poker za GitHub</a></li>
+          <li><a href="/sr/remote-planning-poker/" class="link">Timovi na daljinu</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="px-4 pb-16 lg:pb-24">
+        <div class="cta-band max-w-(--breakpoint-lg) mx-auto">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Probaj sa svojim timom.</h2>
+          <p class="mt-3 text-lg text-purple-100">Besplatno, bez registracije. Podeli jedan link i igra počinje.</p>
+          <a href="https://app.openplanningpoker.com" class="inline-flex items-center justify-center mt-8 px-6 py-3.5 font-bold rounded-full bg-white text-purple-700 shadow-lg hover:bg-purple-50 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60 transition">Pokreni igru</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE_FOOTER -->
+</body>
+</html>

@@ -39,6 +39,7 @@ jobs:
     uses: ./.github/workflows/deploy-opp-ui.yaml
     secrets: 
       SSH_DEPLOY_KEY: ${{ secrets.SSH_DEPLOY_KEY }}
+      INDEX_NOW: ${{ secrets.INDEX_NOW }}
 
   # The website shows the changelog and the version, so it is rebuilt with every release.
   opp-website:
@@ -47,26 +48,4 @@ jobs:
     uses: ./.github/workflows/deploy-opp-website.yaml
     secrets:
       SSH_DEPLOY_KEY: ${{ secrets.SSH_DEPLOY_KEY }}
-
-  indexnow:
-    name: Ping Search Engines
-    needs: [opp-ui, opp-website]
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Ping IndexNow (Bing + Yandex)
-        run: |
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://app.openplanningpoker.com/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/changelog/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/what-is-planning-poker/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/story-points-vs-hours/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/fibonacci-agile-estimation/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/agile-backlog-refinement/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/planning-poker-for-jira/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/planning-poker-tools-compared/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/velocity-calculator/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/how-to-run-planning-poker/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/planning-poker-cards/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/self-hosted-planning-poker/&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://openplanningpoker.com/sitemap.xml&key=${{ secrets.INDEX_NOW }}"
-          curl -s "https://www.bing.com/indexnow?url=https://app.openplanningpoker.com/sitemap.xml&key=${{ secrets.INDEX_NOW }}"
+      INDEX_NOW: ${{ secrets.INDEX_NOW }}
