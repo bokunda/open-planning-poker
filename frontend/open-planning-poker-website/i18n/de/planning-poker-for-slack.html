@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kostenloses Planning Poker für Slack | Open Planning Poker</title>
+    <meta name="description" content="Starte kostenloses Planning Poker aus jedem Slack-Kanal per /poker: öffentlicher Join-Button, privater Host-Link und Schätzungen direkt im Thread.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://openplanningpoker.com/de/planning-poker-for-slack/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://openplanningpoker.com/de/planning-poker-for-slack/">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Planning Poker für Slack (/poker)">
+    <meta property="og:description" content="Starte kostenloses Planning Poker aus jedem Slack-Kanal per /poker: öffentlicher Join-Button, privater Host-Link und Schätzungen direkt im Thread.">
+    <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning Poker für Slack (/poker)">
+    <meta property="og:site_name" content="Open Planning Poker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Planning Poker für Slack (/poker)">
+    <meta name="twitter:description" content="Starte kostenloses Planning Poker aus jedem Slack-Kanal per /poker: öffentlicher Join-Button, privater Host-Link und Schätzungen direkt im Thread.">
+    <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning Poker für Slack (/poker)">
+    <!-- SITE_HEAD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://openplanningpoker.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planning Poker für Slack",
+          "item": "https://openplanningpoker.com/de/planning-poker-for-slack/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://openplanningpoker.com/de/planning-poker-for-slack/#page",
+      "name": "Planning Poker für Slack (/poker)",
+      "description": "Starte kostenloses Planning Poker aus jedem Slack-Kanal per /poker: öffentlicher Join-Button, privater Host-Link und Schätzungen direkt im Thread.",
+      "url": "https://openplanningpoker.com/de/planning-poker-for-slack/",
+      "dateModified": "2026-12-18",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist die Slack-App komplett kostenlos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Keine Kosten pro Nutzer, keine Monatslimits für /poker-Befehle und kein Bezahltarif."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann die App unsere Slack-Nachrichten mitlesen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Sie besitzt ausschließlich commands, chat:write und chat:write.public — keinerlei Leserechte auf Kanalverläufe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funktioniert /poker auch in privaten Kanälen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Lade den Bot einmalig mit /invite @Open Planning Poker in den privaten Kanal ein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauchen Gäste in Slack-Connect-Kanälen ein Konto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Ein Klick auf Join öffnet sofort den Abstimmungsraum im Browser ohne Registrierung."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
+    <!-- SITE_HEADER -->
+
+    <main id="main">
+      <article class="max-w-3xl px-4 pt-28 pb-16 mx-auto lg:pt-36">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex gap-2">
+            <li><a href="/de/" class="link">Startseite</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Planning Poker für Slack</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning Poker für Slack (/poker)</h1>
+        <p class="mt-5 text-lg leading-relaxed">Starte eure Schätzrunde direkt in Slack. Tippe /poker Sprint 43 in den Team-Kanal: Alle sehen sofort den Join-Button, nur du erhältst den privaten Host-Link, und jede aufgedeckte Schätzung landet sauber im Thread.</p>
+
+        <div class="guide mt-10">
+<h2>So funktioniert der Slack-Befehl /poker</h2>
+<ol>
+  <li><strong>Einmal im Workspace installieren:</strong> Füge die App über <a class="link" href="https://ge.openplanningpoker.com/integrations/slack/install">Zu Slack hinzufügen</a> (OAuth 2.0) hinzu. In privaten Kanälen lädst du den Bot einmal per <code>/invite @Open Planning Poker</code> ein.</li>
+  <li><strong><code>/poker [Raumname]</code> eingeben:</strong> Tippe z. B. <code>/poker Sprint 43</code>. Der Raum ist sofort startklar.</li>
+  <li><strong>Öffentlicher Join-Button, privater Host-Link:</strong> Im Kanal erscheint der <strong>Join</strong>-Button; nur wer den Befehl ausgeführt hat, sieht eine nur für ihn sichtbare Nachricht mit dem <strong>Open as host</strong>-Link.</li>
+  <li><strong>Ergebnisse automatisch im Thread:</strong> Nach jedem Aufdecken postet der Bot Ticket und Schätzung in den Thread — der Hauptkanal bleibt übersichtlich.</li>
+</ol>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code>/poker Sprint 43 — Zahlungs-Refinement</code></pre>
+<figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Team tritt aus Slack bei und stimmt mit verdeckten Karten ab" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Slack mit Jira, GitHub oder Linear kombinieren</h2>
+<p>Im geöffneten Raum importierst du Tickets direkt aus <a class="link" href="/de/planning-poker-for-jira/">Jira Cloud</a>, <a class="link" href="/de/planning-poker-for-github/">GitHub</a>, <a class="link" href="/de/planning-poker-for-linear/">Linear</a> oder <a class="link" href="/de/planning-poker-for-azure-devops/">Azure DevOps</a>. Über Zeitzonen hinweg hilft vorab <a class="link" href="/de/async-planning-poker/">asynchrones Abstimmen</a>, und am Ende teilst du einen <a class="link" href="/de/blog/share-a-session-recap/">Rückblick-Link</a> mit Vorschaukarte in Slack.</p>
+
+<h2>Minimale Berechtigungen — kein Mitlesen von Nachrichten</h2>
+<ul>
+  <li><code>commands</code> — stellt den Slash-Befehl <code>/poker</code> bereit.</li>
+  <li><code>chat:write</code> und <code>chat:write.public</code> — sendet die Raum-Karte und Thread-Antworten.</li>
+  <li><strong>Gespeicherte Daten:</strong> Nur das verschlüsselte Workspace-Bot-Token und der SHA-256-Hash des Host-Links. Es werden niemals Kanalnachrichten gelesen.</li>
+</ul>
+<p>Für eigene Server liegt <code>integrations/slack/manifest.yml</code> im Repository bereit (<a class="link" href="/de/self-hosted-planning-poker/">Self-Hosting-Anleitung</a>). Mehr in der <a class="link" href="/de/privacy/">Datenschutzerklärung</a>.</p>
+<h2 id="faq">Fragen</h2>
+<h3>Ist die Slack-App komplett kostenlos?</h3>
+<p>Ja. Keine Kosten pro Nutzer, keine Monatslimits für /poker-Befehle und kein Bezahltarif.</p>
+<h3>Kann die App unsere Slack-Nachrichten mitlesen?</h3>
+<p>Nein. Sie besitzt ausschließlich commands, chat:write und chat:write.public — keinerlei Leserechte auf Kanalverläufe.</p>
+<h3>Funktioniert /poker auch in privaten Kanälen?</h3>
+<p>Ja. Lade den Bot einmalig mit /invite @Open Planning Poker in den privaten Kanal ein.</p>
+<h3>Brauchen Gäste in Slack-Connect-Kanälen ein Konto?</h3>
+<p>Nein. Ein Klick auf Join öffnet sofort den Abstimmungsraum im Browser ohne Registrierung.</p>
+<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-18">2026-12-18</time></p>
+        </div>
+
+        <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
+          <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Verwandte Seiten</h2>
+          <ul class="mt-3 space-y-2">
+          <li><a href="/de/planning-poker-for-microsoft-teams/" class="link">Planning Poker für Teams</a></li>
+          <li><a href="/de/planning-poker-for-jira/" class="link">Planning Poker für Jira</a></li>
+          <li><a href="/de/planning-poker-for-github/" class="link">Planning Poker für GitHub</a></li>
+          <li><a href="/de/remote-planning-poker/" class="link">Remote-Teams</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="px-4 pb-16 lg:pb-24">
+        <div class="cta-band max-w-(--breakpoint-lg) mx-auto">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Probier es mit deinem Team aus.</h2>
+          <p class="mt-3 text-lg text-purple-100">Kostenlos, ohne Anmeldung. Teile einen Link und ihr spielt.</p>
+          <a href="https://app.openplanningpoker.com" class="inline-flex items-center justify-center mt-8 px-6 py-3.5 font-bold rounded-full bg-white text-purple-700 shadow-lg hover:bg-purple-50 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60 transition">Spiel starten</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE_FOOTER -->
+</body>
+</html>

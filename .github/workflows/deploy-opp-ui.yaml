@@ -6,6 +6,8 @@ on:
     secrets:
       SSH_DEPLOY_KEY:
         required: true
+      INDEX_NOW:
+        required: false
 jobs:
   deploy-opp-ui:
     runs-on: ubuntu-24.04
@@ -40,11 +42,20 @@ jobs:
 
       - name: Build and push Docker image
         working-directory: frontend/open-planning-poker-web-app
+        env:
+          INDEX_NOW: ${{ secrets.INDEX_NOW }}
         run: |
+          node -e '
+            const fs = require("fs");
+            const key = (process.env.INDEX_NOW || "").trim();
+            if (/^[A-Za-z0-9-]{8,128}$/.test(key)) {
+              fs.writeFileSync("public/" + key + ".txt", key, "utf8");
+              console.log("IndexNow verification file added to public/");
+            }
+          '
           docker build -t ghcr.io/${{ github.repository_owner }}/openplanningpokerui:${{ github.run_number }} -f ./Dockerfile .
+          docker tag ghcr.io/${{ github.repository_owner }}/openplanningpokerui:${{ github.run_number }} ghcr.io/${{ github.repository_owner }}/openplanningpokerui:latest
           docker push ghcr.io/${{ github.repository_owner }}/openplanningpokerui:${{ github.run_number }}
-
-          docker build -t ghcr.io/${{ github.repository_owner }}/openplanningpokerui:latest -f ./Dockerfile .
           docker push ghcr.io/${{ github.repository_owner }}/openplanningpokerui:latest
 
       - name: Deploy using SSH
@@ -63,4 +74,34 @@ jobs:
               --network oppnetwork \
               -p 127.0.0.1:10000:4000 \
               ghcr.io/${{ github.repository_owner }}/openplanningpokerui:${{ github.run_number }}
+
+      - name: Submit app URLs to IndexNow
+        env:
+          INDEX_NOW: ${{ secrets.INDEX_NOW }}
+        run: |
+          node -e '
+            (async () => {
+              const key = (process.env.INDEX_NOW || "").trim();
+              if (!/^[A-Za-z0-9-]{8,128}$/.test(key)) return;
+              await new Promise(r => setTimeout(r, 4000));
+              const urlList = [
+                "https://app.openplanningpoker.com/",
+                "https://app.openplanningpoker.com/team",
+                "https://app.openplanningpoker.com/org"
+              ];
+              const keyRes = await fetch("https://app.openplanningpoker.com/" + key + ".txt");
+              console.log("App IndexNow key verification file HTTP status:", keyRes.status);
+              const res = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({
+                  host: "app.openplanningpoker.com",
+                  key,
+                  keyLocation: "https://app.openplanningpoker.com/" + key + ".txt",
+                  urlList
+                })
+              });
+              console.log(`Submitted ${urlList.length} app.openplanningpoker.com URLs to IndexNow (HTTP ${res.status})`);
+            })().catch(err => { console.warn("IndexNow warning:", err.message); });
+          '
 

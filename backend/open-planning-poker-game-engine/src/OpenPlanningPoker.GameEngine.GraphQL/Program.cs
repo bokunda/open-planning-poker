@@ -58,25 +58,28 @@ if (isSchemaExport)
 
 app.ApplyMigrations();
 
-// Dynamic sitemap endpoint — static routes only (games have TTL, avoid 404s)
+// Sitemap of the app: the public entry pages only. Rooms, retros and recaps are temporary and noindex.
+// No <lastmod>: a date that is always today tells search engines nothing and makes them ignore it.
 app.MapGet("/sitemap.xml", (HttpContext ctx) =>
 {
-    var now = DateTime.UtcNow.ToString("yyyy-MM-dd");
+    (string Path, string ChangeFreq, string Priority)[] pages =
+    [
+        ("", "weekly", "1.0"),
+        ("game", "weekly", "0.8"),
+        ("team", "monthly", "0.7"),
+        ("org", "monthly", "0.7"),
+    ];
     var sb = new System.Text.StringBuilder();
     sb.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
     sb.AppendLine("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
-    sb.AppendLine("  <url>");
-    sb.AppendLine("    <loc>https://app.openplanningpoker.com/</loc>");
-    sb.AppendLine($"    <lastmod>{now}</lastmod>");
-    sb.AppendLine("    <changefreq>weekly</changefreq>");
-    sb.AppendLine("    <priority>1.0</priority>");
-    sb.AppendLine("  </url>");
-    sb.AppendLine("  <url>");
-    sb.AppendLine("    <loc>https://app.openplanningpoker.com/game</loc>");
-    sb.AppendLine($"    <lastmod>{now}</lastmod>");
-    sb.AppendLine("    <changefreq>weekly</changefreq>");
-    sb.AppendLine("    <priority>0.8</priority>");
-    sb.AppendLine("  </url>");
+    foreach (var page in pages)
+    {
+        sb.AppendLine("  <url>");
+        sb.AppendLine($"    <loc>https://app.openplanningpoker.com/{page.Path}</loc>");
+        sb.AppendLine($"    <changefreq>{page.ChangeFreq}</changefreq>");
+        sb.AppendLine($"    <priority>{page.Priority}</priority>");
+        sb.AppendLine("  </url>");
+    }
     sb.AppendLine("</urlset>");
 
     ctx.Response.Headers["Cache-Control"] = "public, max-age=3600";

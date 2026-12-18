@@ -55,8 +55,6 @@
   <meta name="twitter:description" content="Play Planning Poker online for free. Create a game room, invite your team, and estimate user stories collaboratively.">
   <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
   <meta name="twitter:image:alt" content="A planning poker table with six players and their revealed cards">
-  <meta name="twitter:site" content="@openplanningpoker">
-  <meta name="twitter:creator" content="@openplanningpoker">
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/open-planning-poker-maskable-192x192.png">
@@ -72,11 +70,15 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": "https://app.openplanningpoker.com/#app",
     "name": "Open Planning Poker",
     "description": "Free online Planning Poker tool for agile Scrum teams. Create games, invite team members, and estimate stories collaboratively.",
-    "url": "https://app.openplanningpoker.com",
+    "url": "https://app.openplanningpoker.com/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "screenshot": "https://openplanningpoker.com/images/app-room-light.webp",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -85,6 +87,12 @@
     "author": {
       "@type": "Person",
       "name": "Bojan Piskulic"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://openplanningpoker.com/#org",
+      "name": "Open Planning Poker",
+      "url": "https://openplanningpoker.com/"
     }
   }
   </script>

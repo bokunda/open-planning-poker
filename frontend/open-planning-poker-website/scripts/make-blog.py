@@ -167,7 +167,7 @@ POSTS["sprint-retros-in-the-team-room"] = {
 
 <h2>Action items that come back</h2>
 <p>Open action items show in the team room until they are done, and the next retro opens with them. That is the part of a retro that most often gets lost.</p>
-<p>The retro uses the sprint's room, so everyone joins with the same link, guests too, and the room timer works for the writing step. Templates: Went well / To improve / Ideas, Start / Stop / Continue, Mad / Sad / Glad and 4Ls.</p>
+<p>The retro uses the sprint's room, so everyone joins with the same link, guests too, and the room timer works for the writing step. Compare all four formats in our <a class="link" href="/sprint-retrospective-templates/">sprint retrospective templates guide</a> (Went well / To improve / Ideas, Start / Stop / Continue, Mad / Sad / Glad and 4Ls).</p>
 """,
         "cta": "Open a team room", "cta_href": f"{APP}/team",
     },
@@ -191,7 +191,7 @@ POSTS["sprint-retros-in-the-team-room"] = {
 
 <h2>Akcije koje se vraćaju</h2>
 <p>Otvorene akcije stoje u timskoj sobi dok se ne završe, a sledeća retrospektiva počinje sa njima. To je deo retrospektive koji se najčešće izgubi.</p>
-<p>Retrospektiva koristi sobu sprinta, pa svi ulaze istim linkom, i gosti, a tajmer sobe radi i za pisanje. Šabloni: Dobro / Za poboljšanje / Ideje, Počni / Prestani / Nastavi, Ljut / Tužan / Srećan i 4L.</p>
+<p>Retrospektiva koristi sobu sprinta, pa svi ulaze istim linkom, i gosti, a tajmer sobe radi i za pisanje. Uporedi sva četiri formata u vodiču kroz <a class="link" href="/sr/sprint-retrospective-templates/">šablone za sprint retrospektivu</a> (Dobro / Za poboljšanje / Ideje, Počni / Prestani / Nastavi, Ljut / Tužan / Srećan i 4L).</p>
 """,
         "cta": "Otvori timsku sobu", "cta_href": f"{APP}/team",
     },
@@ -215,7 +215,7 @@ POSTS["sprint-retros-in-the-team-room"] = {
 
 <h2>Maßnahmen, die wiederkommen</h2>
 <p>Offene Maßnahmen stehen im Team-Raum, bis sie erledigt sind, und die nächste Retro beginnt mit ihnen. Genau dieser Teil einer Retro geht sonst am häufigsten verloren.</p>
-<p>Die Retro nutzt den Raum des Sprints, also kommen alle über denselben Link hinein, auch Gäste, und der Timer des Raums funktioniert beim Schreiben. Vorlagen: Lief gut / Verbessern / Ideen, Beginnen / Aufhören / Weitermachen, Wütend / Traurig / Froh und 4L.</p>
+<p>Die Retro nutzt den Raum des Sprints, also kommen alle über denselben Link hinein, auch Gäste, und der Timer des Raums funktioniert beim Schreiben. Alle vier Formate findest du im Leitfaden zu <a class="link" href="/de/sprint-retrospective-templates/">Sprint-Retrospektive-Vorlagen</a> (Lief gut / Verbessern / Ideen, Beginnen / Aufhören / Weitermachen, Wütend / Traurig / Froh und 4L).</p>
 """,
         "cta": "Team-Raum öffnen", "cta_href": f"{APP}/team",
     },
@@ -508,13 +508,13 @@ ORDER = list(POSTS)
 INDEX = {
     "en": {"title": "Agile estimation & planning poker blog", "metaTitle": "Agile Estimation & Planning Poker Blog | Open Planning Poker", "nav": "Blog",
            "description": "Guides and release stories on planning poker, story points, sprint retrospectives, public API webhooks and team facilitation.",
-           "lead": "Short articles about features and about running estimation and retros well.", "read": "Read"},
+           "lead": "Short articles about features and about running estimation and retros well.", "read": "Read", "feed": "Subscribe via Atom feed"},
     "sr": {"title": "Blog o agilnoj proceni i planning pokeru", "metaTitle": "Blog o agilnoj proceni i planning pokeru | Open Planning Poker", "nav": "Blog",
            "description": "Tekstovi i novosti o planning pokeru, story poenima, sprint retrospektivama, javnom API-ju i efikasnim timskim diskusijama.",
-           "lead": "Kratki članci o funkcijama i o tome kako dobro voditi procene i retrospektive.", "read": "Pročitaj"},
+           "lead": "Kratki članci o funkcijama i o tome kako dobro voditi procene i retrospektive.", "read": "Pročitaj", "feed": "Prati preko Atom feed-a"},
     "de": {"title": "Blog zu agiler Schätzung & Planning Poker", "metaTitle": "Blog zu Planning Poker & Agiler Schätzung | Open Planning Poker", "nav": "Blog",
            "description": "Artikel und Neuigkeiten zu Planning Poker, Story Points, Sprint-Retros, öffentlicher API und besseren Schätzdiskussionen.",
-           "lead": "Kurze Artikel über Funktionen und darüber, wie man Schätzungen und Retros gut führt.", "read": "Lesen"},
+           "lead": "Kurze Artikel über Funktionen und darüber, wie man Schätzungen und Retros gut führt.", "read": "Lesen", "feed": "Per Atom-Feed abonnieren"},
 }
 
 
@@ -524,7 +524,8 @@ def index_page(lang):
         f'<article class="not-prose mt-6"><h2 class="font-display text-xl font-extrabold text-gray-900 dark:text-white"><a class="link" href="{prefix(lang)}blog/{slug}/">{html.escape(POSTS[slug][lang]["title"])}</a></h2>'
         f'<p class="mt-2">{html.escape(POSTS[slug][lang]["description"])}</p></article>'
         for slug in ORDER)
-    return {"title": t["title"], "metaTitle": t["metaTitle"], "nav": t["nav"], "description": t["description"], "lead": t["lead"], "body": items}
+    feed_note = f'\n<p class="mt-8 text-sm"><a class="link" href="{prefix(lang)}blog/feed.xml">{html.escape(t["feed"])}</a></p>'
+    return {"title": t["title"], "metaTitle": t["metaTitle"], "nav": t["nav"], "description": t["description"], "lead": t["lead"], "body": items + feed_note}
 
 
 def write(slug, lang, page, related, kind):

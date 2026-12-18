@@ -31,11 +31,11 @@ PAGES = {
             "body": f"""
 <h2>Slack</h2>
 <p>Type <code>/poker Sprint 43</code> in any channel. Open Planning Poker creates a room and posts a <strong>Join</strong> button. Only you get the link to run the game. After each reveal, the ticket and its estimate are posted in the thread.</p>
-<p><a class="link" href="{SLACK_INSTALL}">Add to Slack</a></p>
+<p><a class="link" href="{SLACK_INSTALL}">Add to Slack</a> · <a class="link" href="/planning-poker-for-slack/">Slack /poker setup guide</a></p>
 
 <h2>Microsoft Teams</h2>
 <p>Add Open Planning Poker as a tab in a meeting, a channel or a chat. Start a new game or show one you already have. Everyone votes from the tab, in the meeting side panel or on the shared stage.</p>
-<p>A Teams admin uploads the app package once in the Teams admin center. The package <code>open-planning-poker-teams.zip</code> is attached to every <a class="link" href="{TEAMS_PACKAGE}">release on GitHub</a>.</p>
+<p>A Teams admin uploads the app package once in the Teams admin center. The package <code>open-planning-poker-teams.zip</code> is attached to every <a class="link" href="{TEAMS_PACKAGE}">release on GitHub</a>. Read the <a class="link" href="/planning-poker-for-microsoft-teams/">Microsoft Teams setup guide</a>.</p>
 
 <h2>Jira Cloud</h2>
 <p>Connect your Jira site once from the import dialog. <strong>From Jira</strong> imports the issues of a sprint, a board or a JQL query, with their story points. After the reveal, <strong>Save to KEY</strong> writes the agreed estimate to the issue, optionally with a comment showing the votes and the notes of the lowest and highest voters.</p>
@@ -59,11 +59,11 @@ PAGES = {
             "body": f"""
 <h2>Slack</h2>
 <p>Ukucaj <code>/poker Sprint 43</code> u bilo kom kanalu. Open Planning Poker pravi sobu i objavljuje dugme <strong>Join</strong>. Samo ti dobijaš link za vođenje igre. Posle svakog otkrivanja karata, tiket i njegova procena stižu u thread.</p>
-<p><a class="link" href="{SLACK_INSTALL}">Dodaj u Slack</a></p>
+<p><a class="link" href="{SLACK_INSTALL}">Dodaj u Slack</a> · <a class="link" href="/sr/planning-poker-for-slack/">Vodič za Slack /poker</a></p>
 
 <h2>Microsoft Teams</h2>
 <p>Dodaj Open Planning Poker kao tab u sastanak, kanal ili chat. Pokreni novu igru ili prikaži postojeću. Svi glasaju iz taba, u bočnom panelu sastanka ili na zajedničkom ekranu.</p>
-<p>Teams administrator jednom otprema paket aplikacije u Teams admin centru. Paket <code>open-planning-poker-teams.zip</code> je priložen uz svako <a class="link" href="{TEAMS_PACKAGE}">izdanje na GitHubu</a>.</p>
+<p>Teams administrator jednom otprema paket aplikacije u Teams admin centru. Paket <code>open-planning-poker-teams.zip</code> je priložen uz svako <a class="link" href="{TEAMS_PACKAGE}">izdanje na GitHubu</a>. Pogledaj <a class="link" href="/sr/planning-poker-for-microsoft-teams/">vodič za Microsoft Teams</a>.</p>
 
 <h2>Jira Cloud</h2>
 <p>Poveži svoj Jira sajt jednom iz dijaloga za uvoz. <strong>From Jira</strong> uvozi issue-e iz sprinta, table ili JQL upita, zajedno sa story points. Posle otkrivanja karata, <strong>Save to KEY</strong> upisuje dogovorenu procenu u issue, po želji sa komentarom koji prikazuje glasove i beleške najnižeg i najvišeg glasa.</p>
@@ -87,11 +87,11 @@ PAGES = {
             "body": f"""
 <h2>Slack</h2>
 <p>Tippe <code>/poker Sprint 43</code> in einen beliebigen Kanal. Open Planning Poker erstellt einen Raum und postet einen <strong>Join</strong>-Button. Nur du bekommst den Link, um das Spiel zu leiten. Nach jedem Aufdecken erscheinen das Ticket und seine Schätzung im Thread.</p>
-<p><a class="link" href="{SLACK_INSTALL}">Zu Slack hinzufügen</a></p>
+<p><a class="link" href="{SLACK_INSTALL}">Zu Slack hinzufügen</a> · <a class="link" href="/de/planning-poker-for-slack/">Slack-/poker-Anleitung</a></p>
 
 <h2>Microsoft Teams</h2>
 <p>Füge Open Planning Poker als Tab in ein Meeting, einen Kanal oder einen Chat ein. Starte ein neues Spiel oder zeige ein vorhandenes. Alle stimmen im Tab ab, im Seitenbereich des Meetings oder auf der gemeinsamen Bühne.</p>
-<p>Ein Teams-Admin lädt das App-Paket einmal im Teams Admin Center hoch. Das Paket <code>open-planning-poker-teams.zip</code> hängt an jedem <a class="link" href="{TEAMS_PACKAGE}">Release auf GitHub</a>.</p>
+<p>Ein Teams-Admin lädt das App-Paket einmal im Teams Admin Center hoch. Das Paket <code>open-planning-poker-teams.zip</code> hängt an jedem <a class="link" href="{TEAMS_PACKAGE}">Release auf GitHub</a>. Lies die <a class="link" href="/de/planning-poker-for-microsoft-teams/">Microsoft-Teams-Anleitung</a>.</p>
 
 <h2>Jira Cloud</h2>
 <p>Verbinde deine Jira-Site einmal im Import-Dialog. <strong>From Jira</strong> importiert die Issues eines Sprints, Boards oder einer JQL-Abfrage mit ihren Story Points. Nach dem Aufdecken schreibt <strong>Save to KEY</strong> die vereinbarte Schätzung in das Issue, auf Wunsch mit einem Kommentar mit den Stimmen und den Notizen der niedrigsten und höchsten Stimme.</p>

@@ -19,6 +19,7 @@
 - [Remote planning poker](https://openplanningpoker.com/remote-planning-poker/): facilitation checklist for distributed and hybrid teams
 - [Magic estimation](https://openplanningpoker.com/magic-estimation/): silent backlog sorting for sizing large backlogs in minutes
 - [Sprint planning tool](https://openplanningpoker.com/sprint-planning-tool/): capacity, point budget from past sprints and Jira sprint move
+- [Sprint retrospective templates](https://openplanningpoker.com/sprint-retrospective-templates/): Went well / To improve / Ideas, Start / Stop / Continue, Mad / Sad / Glad and 4Ls compared, with action items that carry over
 - [How to use Open Planning Poker](https://openplanningpoker.com/open-planning-poker-guide/): full tour of rooms, roles, timer, reveal, async mode, team rooms and reports
 - [Self-hosted planning poker](https://openplanningpoker.com/self-hosted-planning-poker/): stack, requirements, Docker setup and stored data
 
@@ -28,6 +29,8 @@
 
 ## Integrations & Comparisons
 - [Integrations overview](https://openplanningpoker.com/integrations/): Slack (`/poker`), Microsoft Teams tab, Jira Cloud, GitHub, Linear and Azure DevOps
+- [Planning poker for Slack](https://openplanningpoker.com/planning-poker-for-slack/): the `/poker` command, Join button and estimates posted in the thread
+- [Planning poker for Microsoft Teams](https://openplanningpoker.com/planning-poker-for-microsoft-teams/): meeting, channel and chat tab, admin upload of the app package
 - [Planning poker for Jira](https://openplanningpoker.com/planning-poker-for-jira/)
 - [Planning poker for GitHub](https://openplanningpoker.com/planning-poker-for-github/)
 - [Planning poker for Linear](https://openplanningpoker.com/planning-poker-for-linear/)
@@ -36,7 +39,7 @@
 - [Public API and webhooks](https://openplanningpoker.com/public-api/): free read-only REST API and HMAC-signed webhooks
 
 ## Blog & Project
-- [Agile estimation & planning poker blog](https://openplanningpoker.com/blog/)
+- [Agile estimation & planning poker blog](https://openplanningpoker.com/blog/) ([Atom feed](https://openplanningpoker.com/blog/feed.xml))
 - [Changelog](https://openplanningpoker.com/changelog/)
 - [Source code on GitHub](https://github.com/bokunda/open-planning-poker)
 - Localized editions available at `/sr/` (Serbian) and `/de/` (German).

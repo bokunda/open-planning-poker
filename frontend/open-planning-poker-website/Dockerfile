@@ -7,7 +7,8 @@ RUN npm install
 
 COPY . .
 
-RUN npm run build
+ARG INDEX_NOW=""
+RUN INDEX_NOW="$INDEX_NOW" npm run build
 
 FROM nginx:alpine
 

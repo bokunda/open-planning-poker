@@ -98,6 +98,7 @@ function finishPage(html, lang, page) {
 
   if (lang !== 'en') {
     html = html
+      .replace('href="/blog/feed.xml"', `href="${l.path}blog/feed.xml"`)
       .replace(/href="\/#/g, `href="${l.path}#`)
       .replace(/href="\/"/g, `href="${l.path}"`)
       .replace(/href="\/((?:[a-z0-9-]+\/)+)"/g, (match, target) => (PAGES.includes(target) ? `href="${l.path}${target}"` : match));

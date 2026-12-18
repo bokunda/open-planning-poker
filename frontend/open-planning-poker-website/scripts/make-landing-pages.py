@@ -15,6 +15,7 @@ from landing_api import api_page  # noqa: E402
 from landing_story_points import PAGE as STORY_POINTS_PAGE  # noqa: E402
 from landing_trackers import TRACKER_PAGES  # noqa: E402
 from landing_evergreen import EVERGREEN_PAGES  # noqa: E402
+from landing_chat_retros import CHAT_RETRO_PAGES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATE = "2026-11-21"
@@ -789,6 +790,7 @@ PAGES["planning-poker-tools-compared"] = {
 PAGES["public-api"] = {"kind": "Article", **{lang: api_page(lang) for lang in ("en", "sr", "de")}}
 PAGES["story-points-vs-hours"] = STORY_POINTS_PAGE
 PAGES.update(EVERGREEN_PAGES)
+PAGES.update(CHAT_RETRO_PAGES)
 
 # ------------------------------------------------------------------------------------------------ tools and related pages
 
@@ -799,21 +801,24 @@ PAGES["story-point-scales"]["script"] = SCALES_SCRIPT
 PAGES["velocity-calculator"]["cta_href"] = f"{APP}/team"
 
 RELATED = {
-    "velocity-calculator": ["story-points-vs-hours", "sprint-planning-tool", "story-point-scales", "planning-poker-for-jira"],
+    "velocity-calculator": ["story-points-vs-hours", "sprint-planning-tool", "sprint-retrospective-templates", "planning-poker-for-jira"],
     "story-point-scales": ["fibonacci-agile-estimation", "story-points-vs-hours", "velocity-calculator", "scrum-estimation-for-beginners"],
     "story-points-vs-hours": ["fibonacci-agile-estimation", "story-point-scales", "velocity-calculator", "scrum-estimation-for-beginners"],
     "fibonacci-agile-estimation": ["story-point-scales", "story-points-vs-hours", "agile-backlog-refinement", "scrum-estimation-for-beginners"],
-    "agile-backlog-refinement": ["magic-estimation", "sprint-planning-tool", "fibonacci-agile-estimation", "planning-poker-for-jira"],
-    "planning-poker-for-jira": ["agile-backlog-refinement", "sprint-planning-tool", "planning-poker-for-github", "planning-poker-for-azure-devops"],
-    "planning-poker-for-github": ["planning-poker-for-linear", "planning-poker-for-azure-devops", "public-api", "agile-backlog-refinement"],
-    "planning-poker-for-linear": ["planning-poker-for-github", "planning-poker-for-jira", "public-api", "remote-planning-poker"],
-    "planning-poker-for-azure-devops": ["planning-poker-for-jira", "planning-poker-for-github", "sprint-planning-tool", "planning-poker-tools-compared"],
-    "remote-planning-poker": ["agile-backlog-refinement", "planning-poker-tools-compared", "planning-poker-for-jira", "story-points-vs-hours"],
+    "agile-backlog-refinement": ["magic-estimation", "sprint-planning-tool", "sprint-retrospective-templates", "planning-poker-for-jira"],
+    "planning-poker-for-jira": ["agile-backlog-refinement", "sprint-planning-tool", "planning-poker-for-slack", "planning-poker-for-microsoft-teams"],
+    "planning-poker-for-github": ["planning-poker-for-linear", "planning-poker-for-slack", "public-api", "agile-backlog-refinement"],
+    "planning-poker-for-linear": ["planning-poker-for-github", "planning-poker-for-slack", "public-api", "remote-planning-poker"],
+    "planning-poker-for-azure-devops": ["planning-poker-for-microsoft-teams", "planning-poker-for-jira", "sprint-planning-tool", "planning-poker-tools-compared"],
+    "planning-poker-for-slack": ["planning-poker-for-microsoft-teams", "planning-poker-for-jira", "planning-poker-for-github", "remote-planning-poker"],
+    "planning-poker-for-microsoft-teams": ["planning-poker-for-azure-devops", "planning-poker-for-slack", "sprint-planning-tool", "remote-planning-poker"],
+    "sprint-retrospective-templates": ["sprint-planning-tool", "velocity-calculator", "agile-backlog-refinement", "planning-poker-tools-compared"],
+    "remote-planning-poker": ["planning-poker-for-slack", "planning-poker-for-microsoft-teams", "agile-backlog-refinement", "planning-poker-tools-compared"],
     "scrum-estimation-for-beginners": ["story-points-vs-hours", "fibonacci-agile-estimation", "story-point-scales", "remote-planning-poker"],
     "magic-estimation": ["agile-backlog-refinement", "sprint-planning-tool", "planning-poker-for-jira", "fibonacci-agile-estimation"],
-    "sprint-planning-tool": ["agile-backlog-refinement", "velocity-calculator", "magic-estimation", "planning-poker-for-jira"],
-    "planning-poker-tools-compared": ["remote-planning-poker", "sprint-planning-tool", "planning-poker-for-jira", "public-api"],
-    "public-api": ["planning-poker-for-jira", "planning-poker-for-linear", "sprint-planning-tool", "planning-poker-tools-compared"],
+    "sprint-planning-tool": ["sprint-retrospective-templates", "velocity-calculator", "agile-backlog-refinement", "planning-poker-for-jira"],
+    "planning-poker-tools-compared": ["sprint-retrospective-templates", "remote-planning-poker", "sprint-planning-tool", "planning-poker-for-jira"],
+    "public-api": ["planning-poker-for-slack", "planning-poker-for-jira", "planning-poker-for-linear", "sprint-planning-tool"],
 }
 
 

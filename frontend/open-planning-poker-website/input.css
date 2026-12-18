@@ -238,9 +238,6 @@
   & p {
     @apply pb-5 leading-relaxed;
   }
-  .guide &details {
-    @apply border-b border-gray-200 dark:border-gray-800;
-  }
 }
 
 @utility cta-band {
@@ -337,24 +334,6 @@
   }
   & details.faq {
     @apply border-b border-gray-200 dark:border-gray-800;
-  }
-}
-
-@utility steps {
-  .guide &ol {
-    @apply pl-0 list-none space-y-4;
-    counter-reset: step;
-  }
-  .guide &ol > li {
-    @apply relative pl-14 py-1;
-    counter-increment: step;
-  }
-  .guide &ol > li::before {
-    content: counter(step);
-    @apply absolute left-0 top-0 grid w-10 h-10 font-display font-extrabold text-white rounded-xl place-items-center bg-purple-600;
-  }
-  .guide &ol p {
-    @apply mt-1 mb-0;
   }
 }
 
