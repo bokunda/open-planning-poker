@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning poker za Jira | Open Planning Poker</title>
-    <meta name="description" content="Besplatan planning poker za Jira: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Jira. Otvoren kod, bez registracije za igrače.">
+    <title>Besplatan Planning Poker za Jiru | Open Planning Poker</title>
+    <meta name="description" content="Besplatan planning poker za Jira Cloud: uvezi sprint, tablu ili JQL, glasaj tajno i sačuvaj Story Points nazad jednim klikom. Bez naloga za igrače.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/sr/planning-poker-for-jira/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/sr/planning-poker-for-jira/">
     <meta property="og:locale" content="sr_RS">
-    <meta property="og:title" content="Planning poker za Jira">
-    <meta property="og:description" content="Besplatan planning poker za Jira: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Jira. Otvoren kod, bez registracije za igrače.">
+    <meta property="og:title" content="Planning poker za Jira Cloud">
+    <meta property="og:description" content="Besplatan planning poker za Jira Cloud: uvezi sprint, tablu ili JQL, glasaj tajno i sačuvaj Story Points nazad jednim klikom. Bez naloga za igrače.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker za Jira Cloud">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Planning poker za Jira">
-    <meta name="twitter:description" content="Besplatan planning poker za Jira: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Jira. Otvoren kod, bez registracije za igrače.">
+    <meta name="twitter:title" content="Planning poker za Jira Cloud">
+    <meta name="twitter:description" content="Besplatan planning poker za Jira Cloud: uvezi sprint, tablu ili JQL, glasaj tajno i sačuvaj Story Points nazad jednim klikom. Bez naloga za igrače.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker za Jira Cloud">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -37,17 +39,18 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Planning poker za Jira",
+          "name": "Planning poker za Jiru",
           "item": "https://openplanningpoker.com/sr/planning-poker-for-jira/"
         }
       ]
     },
     {
       "@type": "WebPage",
-      "name": "Planning poker za Jira",
-      "description": "Besplatan planning poker za Jira: uvezi issue-e, glasaj tajno sa timom i sačuvaj dogovorenu procenu nazad u Jira. Otvoren kod, bez registracije za igrače.",
+      "@id": "https://openplanningpoker.com/sr/planning-poker-for-jira/#page",
+      "name": "Planning poker za Jira Cloud",
+      "description": "Besplatan planning poker za Jira Cloud: uvezi sprint, tablu ili JQL, glasaj tajno i sačuvaj Story Points nazad jednim klikom. Bez naloga za igrače.",
       "url": "https://openplanningpoker.com/sr/planning-poker-for-jira/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "sr-Latn",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -58,51 +61,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Da li je integracija sa Jira besplatna?",
+          "name": "Da li je Jira Cloud integracija potpuno besplatna?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Da. Svaka integracija Open Planning Pokera je besplatna, uključujući uvoz i čuvanje procena nazad."
+            "text": "Da. Uvoz iz sprinta i JQL-a, čuvanje Story Points polja, komentari i prebacivanje tiketa u Jira sprint su besplatni bez ograničenja broja igrača ili sesija."
           }
         },
         {
           "@type": "Question",
-          "name": "Da li igračima treba Jira nalog?",
+          "name": "Da li igračima treba Jira nalog za glasanje?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ne. Samo host povezuje Jira; igrači ulaze u sobu preko linka."
+            "text": "Ne. Samo host povezuje Jiru. Ostali članovi tima ulaze u sobu preko običnog linka bez registracije."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "Kako voditi planning poker sa Jira",
-      "inLanguage": "sr-Latn",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Poveži Jira",
-          "text": "Host jednom povezuje Jira iz dijaloga za uvoz. Igračima nikad ne treba nalog."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Uvezi issue-e",
-          "text": "Izaberi issue-e iz sprinta, table ili JQL upita. Svaki issue postaje tiket sa linkom i opisom."
+          "@type": "Question",
+          "name": "Zašto Jira javlja da Story Points polje nedostaje na tiketu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jira dozvoljava upis samo u polja koja se nalaze na Edit Screen-u tog tipa tiketa. Dodaj 'Story Points' ili 'Story point estimate' na ekran u podešavanjima Jira projekta."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Glasajte i otkrijte",
-          "text": "Svi biraju kartu tajno. Host otkriva karte, a soba prikazuje raspon, prosek i beleške najnižeg i najvišeg glasa."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Sačuvaj procenu",
-          "text": "Posle otkrivanja sačuvaj dogovorenu kartu u Story Points jednim klikom, ili sačuvaj sve procene sesije odjednom."
+          "@type": "Question",
+          "name": "Da li radi sa Jira Data Center / Server verzijom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ugrađena OAuth 2.0 veza je namenjena za Jira Cloud. Za self-hosted Jira Data Center možeš koristiti CSV/JSON uvoz ili naš besplatni javni API i webhookove."
+          }
         }
       ]
     }
@@ -119,39 +106,75 @@
           <ol class="flex gap-2">
             <li><a href="/sr/" class="link">Početna</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">Planning poker za Jira</li>
+            <li aria-current="page">Planning poker za Jiru</li>
           </ol>
         </nav>
-        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker za Jira</h1>
-        <p class="mt-5 text-lg leading-relaxed">Procenite Jira backlog zajedno. Uvezi issue-e, glasajte skrivenim kartama, otkrijte ih odjednom i upišite dogovorenu procenu nazad u Jira jednim klikom.</p>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker za Jira Cloud</h1>
+        <p class="mt-5 text-lg leading-relaxed">Procenite Jira Cloud backlog bez plaćanja po korisniku i bez pravljenja naloga za učesnike. Samo host povezuje Jiru; ostali ulaze preko jednog linka, glasaju tajno i otkrivaju karte u istom trenutku.</p>
 
         <div class="guide mt-10">
-<h2>Kako voditi planning poker sa Jira</h2>
+<h2>Kako izgleda rad sa Jira Cloud-om</h2>
 <ol>
-  <li><strong>Poveži Jira</strong>: Host jednom povezuje Jira iz dijaloga za uvoz. Igračima nikad ne treba nalog.</li>
-  <li><strong>Uvezi issue-e</strong>: Izaberi issue-e iz sprinta, table ili JQL upita. Svaki issue postaje tiket sa linkom i opisom.</li>
-  <li><strong>Glasajte i otkrijte</strong>: Svi biraju kartu tajno. Host otkriva karte, a soba prikazuje raspon, prosek i beleške najnižeg i najvišeg glasa.</li>
-  <li><strong>Sačuvaj procenu</strong>: Posle otkrivanja sačuvaj dogovorenu kartu u Story Points jednim klikom, ili sačuvaj sve procene sesije odjednom.</li>
+  <li><strong>Poveži Jiru jednom (OAuth 2.0):</strong> Otvori <strong>Import → From Jira</strong> i odobri pristup svom Atlassian Cloud sajtu. Ako imaš pristup na više Jira sajtova, izaberi onaj za trenutnu sesiju.</li>
+  <li><strong>Uvezi iz sprinta, table ili JQL upita:</strong> Učitaj do 100 issue-a odjednom sa ključem, naslovom, opisom, postojećim poenima i direktnim linkom. Ponovni uvoz automatski preskače tikete koji su već u sobi.</li>
+  <li><strong>Glasajte tajno i prodiskutujte odstupanja:</strong> Karte su skrivene na serveru sve do otkrivanja. Najniži i najviši glas mogu da dodaju kratku belešku uz svoj broj.</li>
+  <li><strong>Sačuvaj Story Points nazad u Jiru:</strong> Klikni <strong>Save to KEY</strong> za pojedinačni tiket ili sačuvaj celu sesiju odjednom, uz opcioni komentar sa raspodelom glasova na samom Jira tiketu.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Soba za planning poker posle otkrivanja, sa glasovima i dogovorenom procenom" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Isplaniraj i sprint</h2>
-<p>U timskoj sobi podešavaš dane svakog člana, dobijaš budžet poena iz prošlih sprintova i biraš issue-e koji staju. Za Jiru, planirani issue-i se jednim potezom premeštaju u aktivan ili budući sprint table.</p>
-<h2>Šta se čuva</h2>
-<p>Token veze se čuva šifrovan na serveru i nikad ne stiže do browsera. Prekid veze ga briše. Detalje pročitaj u <a class="link" href="/privacy/">politici privatnosti</a>.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Soba za planning poker posle otkrivanja sa Jira ključevima, glasovima i konačnom procenom" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Company-managed i Team-managed Story Points polja</h2>
+<p>Jira Cloud koristi dva različita naziva polja u zavisnosti od tipa projekta. Open Planning Poker automatski prepoznaje oba preko Jira REST API v3 i proverava da li je polje dozvoljeno za izmenu na ekranu tiketa:</p>
+<ul>
+  <li><strong>Company-managed projekti:</strong> upisuje u polje <code>Story Points</code>.</li>
+  <li><strong>Team-managed projekti:</strong> upisuje u polje <code>Story point estimate</code>.</li>
+</ul>
+<p>Ako Jira javi da polje nedostaje, dodaj <em>Story Points</em> ili <em>Story point estimate</em> na <strong>Edit screen</strong> odgovarajućeg tipa tiketa u podešavanjima Jira projekta. U numerička polja Jire upisuju se brojevi (npr. <code>0.5</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>5</code>, <code>8</code>, <code>13</code>); za veličine majica prvo dogovori mapiranje kroz <a class="link" href="/sr/story-point-scales/">konvertor skala story poena</a>.</p>
+
+<h2>Uvoz sa table, sprinta ili prilagođenog JQL-a</h2>
+<p>Scrum table prikazuju aktivne i buduće sprintove poređane po rangu. Kanban table (koje nemaju sprintove) uvoze otvorene stavke upitom <code>statusCategory != Done ORDER BY Rank ASC</code>. Za potpunu kontrolu izaberi <strong>JQL</strong> i unesi bilo koji validan upit:</p>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code># Unestimated stories and bugs in a project, ordered by board rank
+project = PAY AND issuetype in (Story, Bug) AND &quot;Story Points&quot; is EMPTY ORDER BY Rank ASC
+
+# Team-managed Jira project using &quot;Story point estimate&quot;
+project = WEB AND statusCategory != Done AND &quot;Story point estimate&quot; is EMPTY ORDER BY created DESC</code></pre>
+
+<h2>Kako izgleda opcioni Jira komentar</h2>
+<p>Kada uključiš komentar pri čuvanju, Open Planning Poker ostavlja uredan komentar sa raspodelom glasova, opcionim <a class="link" href="/sr/blog/ai-help-that-never-picks-a-card/">AI rezimeom diskusije</a> i beleškama krajnjih glasova — bez otkrivanja imena pojedinačnih igrača:</p>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code>Estimated with Open Planning Poker: 5
+Votes: 5 ×4, 8
+Summary: Includes webhook retry handling and signature timestamp check.
+Note (3): Auth middleware helper already exists
+Note (8): Needs idempotency test coverage for duplicate deliveries</code></pre>
+
+<h2>Planiranje kapaciteta, prebacivanje u sprint i uvid u trajanje</h2>
+<p>U <a class="link" href="/sr/sprint-planning-tool/">timskoj sobi</a> integracija sa Jirom pokriva ceo ciklus:</p>
+<ul>
+  <li><strong>Prebacivanje tiketa u Jira sprint:</strong> Unesi dostupne dane članova, proveri budžet poena iz istorijske brzine i jednim klikom prebaci izabrane tikete u aktivan ili budući Jira sprint.</li>
+  <li><strong>Poređenje poena i stvarnog trajanja u Jiri:</strong> Uvidi čitaju prvi prelazak statusa i <code>resolutiondate</code> iz Jira istorije, pa na <a class="link" href="/sr/blog/sprint-retros-in-the-team-room/">retrospektivi sprinta</a> vidiš koji su tiketi od 3 poena zapravo trajali dve nedelje.</li>
+  <li><strong>Brzo sortiranje velikog backloga:</strong> Za 60 neprocenjenih tiketa pokreni <a class="link" href="/sr/magic-estimation/">magičnu procenu</a>, sortirajte ih u tišini, glasajte samo o spornim i sačuvajte sve procene odjednom.</li>
+</ul>
+
+<h2>Bezbednost i čuvanje podataka</h2>
+<p>Atlassian OAuth 2.0 tokeni se čuvaju šifrovani na serveru (ASP.NET Core Data Protection) i nikad ne stižu u browser. Prekid veze odmah briše tokene. Detalji su u <a class="link" href="/sr/privacy/">politici privatnosti</a> i na stranici <a class="link" href="/sr/integrations/">integracije</a>.</p>
 <h2 id="faq">Pitanja</h2>
-<h3>Da li je integracija sa Jira besplatna?</h3>
-<p>Da. Svaka integracija Open Planning Pokera je besplatna, uključujući uvoz i čuvanje procena nazad.</p>
-<h3>Da li igračima treba Jira nalog?</h3>
-<p>Ne. Samo host povezuje Jira; igrači ulaze u sobu preko linka.</p>
-<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-11-21">2026-11-21</time></p>
+<h3>Da li je Jira Cloud integracija potpuno besplatna?</h3>
+<p>Da. Uvoz iz sprinta i JQL-a, čuvanje Story Points polja, komentari i prebacivanje tiketa u Jira sprint su besplatni bez ograničenja broja igrača ili sesija.</p>
+<h3>Da li igračima treba Jira nalog za glasanje?</h3>
+<p>Ne. Samo host povezuje Jiru. Ostali članovi tima ulaze u sobu preko običnog linka bez registracije.</p>
+<h3>Zašto Jira javlja da Story Points polje nedostaje na tiketu?</h3>
+<p>Jira dozvoljava upis samo u polja koja se nalaze na Edit Screen-u tog tipa tiketa. Dodaj &#x27;Story Points&#x27; ili &#x27;Story point estimate&#x27; na ekran u podešavanjima Jira projekta.</p>
+<h3>Da li radi sa Jira Data Center / Server verzijom?</h3>
+<p>Ugrađena OAuth 2.0 veza je namenjena za Jira Cloud. Za self-hosted Jira Data Center možeš koristiti CSV/JSON uvoz ili naš besplatni javni API i webhookove.</p>
+<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Povezane stranice</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/sr/agile-backlog-refinement/" class="link">Backlog refinement</a></li>
           <li><a href="/sr/sprint-planning-tool/" class="link">Planiranje sprinta</a></li>
-          <li><a href="/sr/magic-estimation/" class="link">Magična procena</a></li>
           <li><a href="/sr/planning-poker-for-github/" class="link">Planning poker za GitHub</a></li>
+          <li><a href="/sr/planning-poker-for-azure-devops/" class="link">Planning poker za Azure DevOps</a></li>
           </ul>
         </aside>
       </article>

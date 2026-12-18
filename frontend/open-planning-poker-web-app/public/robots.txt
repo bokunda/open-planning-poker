@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /_health
+Disallow: /integrations/
+Disallow: /teams/config
+Disallow: /estimate
 
 Sitemap: https://app.openplanningpoker.com/sitemap.xml
 Agentmap: https://app.openplanningpoker.com/.well-known/ard.json

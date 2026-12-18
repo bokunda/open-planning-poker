@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Open Planning Poker — Free & Open Source Agile Estimation Tool</title>
-    <meta name="title" content="Open Planning Poker — Free & Open Source Agile Estimation Tool">
-    <meta name="description" content="Free, open-source planning poker for Scrum teams. Create a room, share the link, vote in secret and reveal the cards together. No registration, works on phones, self-hostable.">
+    <title>Open Planning Poker — Free Open-Source Agile Estimation</title>
+    <meta name="title" content="Open Planning Poker — Free Open-Source Agile Estimation">
+    <meta name="description" content="Free, open-source planning poker for Scrum teams. Vote in secret, reveal together, sync with Jira, GitHub and Slack. No sign-up, self-hostable.">
     <meta name="keywords" content="planning poker, scrum poker, agile estimation, sprint planning, scrum tool, free planning poker, open source planning poker, story points, estimation tool">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Bojan Piskulic">
@@ -29,7 +29,7 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/">
-    <meta property="og:title" content="Open Planning Poker — Free & Open Source Agile Estimation Tool">
+    <meta property="og:title" content="Open Planning Poker — Free Open-Source Agile Estimation">
     <meta property="og:description" content="Create a room, share the link, vote in secret and reveal the cards together. Free, open source, no registration.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://openplanningpoker.com/">
-    <meta name="twitter:title" content="Open Planning Poker — Free & Open Source Agile Estimation Tool">
+    <meta name="twitter:title" content="Open Planning Poker — Free Open-Source Agile Estimation">
     <meta name="twitter:description" content="Create a room, share the link, vote in secret and reveal the cards together. Free, open source, no registration.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta name="twitter:image:alt" content="A planning poker table with six players and their revealed cards">
@@ -70,10 +70,14 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@id": "https://openplanningpoker.com/#website",
       "@type": "WebSite",
       "name": "Open Planning Poker",
       "url": "https://openplanningpoker.com",
-      "description": "Free and open-source agile estimation tool for Scrum teams."
+      "description": "Free and open-source agile estimation tool for Scrum teams.",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      }
     }
     </script>
 
@@ -81,6 +85,7 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@id": "https://openplanningpoker.com/#app",
       "@type": "SoftwareApplication",
       "name": "Open Planning Poker",
       "description": "Free and open-source planning poker for Scrum teams: hidden voting, a shared reveal, results with average and median, custom decks, a timer, chat and PDF reports.",
@@ -88,6 +93,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "softwareVersion": "__APP_VERSION__",
+      "isAccessibleForFree": true,
       "screenshot": "https://openplanningpoker.com/images/app-room-light.webp",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "offers": {
@@ -98,6 +104,9 @@
       "author": {
         "@type": "Person",
         "name": "Bojan Piskulic"
+      },
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
       }
     }
     </script>
@@ -279,6 +288,25 @@
         </div>
     </section>
 
+    <!-- Integrations & full sprint workflow (v3.x) -->
+    <section id="workflow" class="scroll-mt-20 border-t border-gray-100 dark:border-gray-800/70">
+        <div class="max-w-(--breakpoint-xl) px-4 pb-16 mx-auto lg:pb-24">
+            <div class="max-w-2xl">
+                <p class="eyebrow">Beyond the vote</p>
+                <h2 class="section-title">Connected to your tracker, chat and sprint cycle.</h2>
+                <p class="mt-4 text-lg leading-relaxed">Import real issues, sort large backlogs in silence, plan capacity and run the retrospective in the same team room — still free and without player accounts.</p>
+            </div>
+            <ul class="grid gap-4 mt-10 sm:grid-cols-2 lg:grid-cols-3">
+                <li><a href="/planning-poker-for-jira/" class="guide-card"><h3>Jira, GitHub, Linear and Azure DevOps</h3><p>Import sprints, boards, JQL or WIQL and save Story Points back in one click.</p></a></li>
+                <li><a href="/integrations/" class="guide-card"><h3>Slack /poker and Microsoft Teams</h3><p>Start a room from any Slack channel or vote live inside a Teams meeting tab.</p></a></li>
+                <li><a href="/magic-estimation/" class="guide-card"><h3>Magic estimation board</h3><p>Drag 50+ backlog items onto card columns in silence and vote only on disputes.</p></a></li>
+                <li><a href="/sprint-planning-tool/" class="guide-card"><h3>Capacity and sprint retros</h3><p>Plan against person-day velocity and run data-backed retrospectives after the sprint.</p></a></li>
+                <li><a href="/public-api/" class="guide-card"><h3>Organizations and Public API</h3><p>Compare team rooms side by side and automate workflows with signed webhooks.</p></a></li>
+                <li><a href="/blog/ai-help-that-never-picks-a-card/" class="guide-card"><h3>Optional AI facilitator</h3><p>Flags missing acceptance criteria and suggests story splits — never picks a card.</p></a></li>
+            </ul>
+        </div>
+    </section>
+
     <!-- What's new: generated from CHANGELOG.md by generate-changelog.js -->
     <section id="whats-new" class="scroll-mt-20 bg-gray-50 dark:bg-gray-950/40">
         <div class="max-w-(--breakpoint-md) px-4 py-16 mx-auto lg:py-24">
@@ -307,12 +335,19 @@
             </div>
             <ul class="grid gap-4 mt-10 sm:grid-cols-2 lg:grid-cols-3">
                 <li><a href="/open-planning-poker-guide/" class="guide-card"><h3>How to use Open Planning Poker</h3><p>A tour of the game: roles, the timer, the reveal and reports.</p></a></li>
-                <li><a href="/async-planning-poker/" class="guide-card"><h3>Async planning poker</h3><p>Vote before the meeting and discuss only where votes differ.</p></a></li>
                 <li><a href="/what-is-planning-poker/" class="guide-card"><h3>What is planning poker?</h3><p>The rules, an example round and why secret votes work.</p></a></li>
+                <li><a href="/story-points-vs-hours/" class="guide-card"><h3>Story points vs hours</h3><p>When to estimate in points, when hours fit, and how to switch.</p></a></li>
+                <li><a href="/fibonacci-agile-estimation/" class="guide-card"><h3>Fibonacci agile estimation</h3><p>Why 1, 2, 3, 5, 8, 13 beats linear scales and when to split.</p></a></li>
+                <li><a href="/agile-backlog-refinement/" class="guide-card"><h3>Agile backlog refinement</h3><p>A 45-minute agenda, Definition of Ready and vertical story splitting.</p></a></li>
                 <li><a href="/how-to-run-planning-poker/" class="guide-card"><h3>How to run a session</h3><p>Step by step, for remote, hybrid and in-person teams.</p></a></li>
                 <li><a href="/planning-poker-cards/" class="guide-card"><h3>Cards and scales</h3><p>Fibonacci, T-shirt sizes and powers of 2 compared.</p></a></li>
+                <li><a href="/async-planning-poker/" class="guide-card"><h3>Async planning poker</h3><p>Vote before the meeting and discuss only where votes differ.</p></a></li>
+                <li><a href="/remote-planning-poker/" class="guide-card"><h3>Remote planning poker</h3><p>Facilitation checklist for distributed and hybrid teams.</p></a></li>
+                <li><a href="/planning-poker-for-jira/" class="guide-card"><h3>Planning poker for Jira</h3><p>Import issues, estimate together and save story points back.</p></a></li>
+                <li><a href="/planning-poker-tools-compared/" class="guide-card"><h3>Tools compared</h3><p>Free plan limits, open source, self-hosting and tracker sync.</p></a></li>
                 <li><a href="/self-hosted-planning-poker/" class="guide-card"><h3>Self-hosting</h3><p>Run Open Planning Poker on your own servers.</p></a></li>
             </ul>
+            <p class="mt-6 text-sm">More tools and docs: <a href="/velocity-calculator/" class="link">Velocity calculator</a> · <a href="/story-point-scales/" class="link">T-shirt size converter</a> · <a href="/planning-poker-for-github/" class="link">GitHub</a> · <a href="/planning-poker-for-linear/" class="link">Linear</a> · <a href="/planning-poker-for-azure-devops/" class="link">Azure DevOps</a> · <a href="/public-api/" class="link">Public API</a> · <a href="/blog/" class="link">Blog</a></p>
         </div>
     </section>
 
@@ -371,6 +406,7 @@
                     </a>
                 </div>
                 <p class="mt-4 text-sm">GitHub Sponsors takes no fee. Ko-fi works without an account, for a one-off coffee.</p>
+                <p class="mt-2 text-sm">Using it with your team? <a href="/support/" class="link">Add the README or wiki badge</a> to help other agile teams find the project.</p>
             </div>
             <div class="p-6 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:p-8">
                 <h3 class="font-display text-xl font-extrabold text-gray-900 dark:text-white">About the creator</h3>

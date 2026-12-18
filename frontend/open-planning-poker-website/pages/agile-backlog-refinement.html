@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile Backlog Refinement Guide | Open Planning Poker</title>
+    <meta name="description" content="How to run agile backlog refinement in 45 minutes: refinement vs sprint planning, Definition of Ready, vertical story splitting and fast estimation.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://openplanningpoker.com/agile-backlog-refinement/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://openplanningpoker.com/agile-backlog-refinement/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Agile backlog refinement: agenda, sizing and splitting">
+    <meta property="og:description" content="How to run agile backlog refinement in 45 minutes: refinement vs sprint planning, Definition of Ready, vertical story splitting and fast estimation.">
+    <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Agile backlog refinement: agenda, sizing and splitting">
+    <meta property="og:site_name" content="Open Planning Poker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agile backlog refinement: agenda, sizing and splitting">
+    <meta name="twitter:description" content="How to run agile backlog refinement in 45 minutes: refinement vs sprint planning, Definition of Ready, vertical story splitting and fast estimation.">
+    <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Agile backlog refinement: agenda, sizing and splitting">
+    <!-- SITE_HEAD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://openplanningpoker.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Backlog refinement",
+          "item": "https://openplanningpoker.com/agile-backlog-refinement/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://openplanningpoker.com/agile-backlog-refinement/#article",
+      "headline": "Agile backlog refinement: agenda, sizing and splitting",
+      "description": "How to run agile backlog refinement in 45 minutes: refinement vs sprint planning, Definition of Ready, vertical story splitting and fast estimation.",
+      "url": "https://openplanningpoker.com/agile-backlog-refinement/",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/agile-backlog-refinement/"
+      },
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much time should a Scrum team spend on backlog refinement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly 5% to 10% of sprint capacity — typically one 45-to-60-minute session per week — is enough to keep one to two sprints of ready work ahead of the team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the whole team attend backlog refinement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, whenever possible. Estimates come from the people who build and test the work, and hearing a QA engineer or frontend developer spot an edge case early saves days mid-sprint."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do we do when everyone plays the '?' card during refinement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not guess a number. Mark the ticket as needing more information, assign one person or the Product Owner to answer the open question, and bring it back to the next session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we run backlog refinement asynchronously?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Have everyone cast secret async votes and leave questions on tickets before the meeting, then hold a 20-minute live call exclusively for split votes and story splitting."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
+    <!-- SITE_HEADER -->
+
+    <main id="main">
+      <article class="max-w-3xl px-4 pt-28 pb-16 mx-auto lg:pt-36">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex gap-2">
+            <li><a href="/" class="link">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Backlog refinement</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Agile backlog refinement: agenda, sizing and splitting</h1>
+        <p class="mt-5 text-lg leading-relaxed">Sprint planning drags on for hours when the team sees tickets for the first time during the planning call. A focused 45-minute backlog refinement session clarifies, splits and sizes work days before the sprint starts.</p>
+
+        <div class="guide mt-10">
+<h2>Backlog refinement vs. sprint planning</h2>
+<p>Many teams blur the two meetings together and wonder why everyone is exhausted. Separating discovery from commitment makes both meetings shorter:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Focus</th><th scope="col">Backlog refinement</th><th scope="col">Sprint planning</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">When it happens</th><td>Mid-sprint (45–60 minutes per week).</td><td>First day of the new sprint.</td></tr>
+    <tr><th scope="row">Main question</th><td>"Do we understand these items, and how big are they?"</td><td>"Given our capacity, which ready items fit this sprint's goal?"</td></tr>
+    <tr><th scope="row">Output</th><td>Clarified acceptance criteria, split stories and story points.</td><td>A sprint goal, a capacity-checked backlog and a committed plan.</td></tr>
+    <tr><th scope="row">What happens to unclear items</th><td>Parked with a <em>needs info</em> flag for the Product Owner.</td><td>Never pulled in — they were filtered out in refinement.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>A 45-minute weekly refinement agenda</h2>
+<ol>
+  <li><strong>Before the meeting (5 min async):</strong> The Product Owner picks 8–12 candidate tickets for the next sprint or two and imports them from <a class="link" href="/planning-poker-for-jira/">Jira</a>, <a class="link" href="/planning-poker-for-github/">GitHub</a>, <a class="link" href="/planning-poker-for-linear/">Linear</a> or <a class="link" href="/planning-poker-for-azure-devops/">Azure DevOps</a>. For distributed teams, turn on <a class="link" href="/async-planning-poker/">async voting</a> a day early.</li>
+  <li><strong>Minutes 0–10 — Instant consensus pass:</strong> Reveal pre-voted tickets (or run a 45-second secret vote). Lock in items where cards match immediately.</li>
+  <li><strong>Minutes 10–35 — Outliers and edge cases:</strong> Spend 2–3 timed minutes on tickets where votes split (e.g., 3 vs. 13). Capture missing acceptance criteria right in the ticket notes.</li>
+  <li><strong>Minutes 35–45 — Split oversized stories &amp; park blockers:</strong> Any ticket landing at 13 or 20+ gets sliced into smaller vertical stories or marked <em>needs more information</em>.</li>
+</ol>
+<figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Team refining backlog items with a shared countdown timer and hidden cards" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>A lightweight Definition of Ready (without bureaucracy)</h2>
+<p>A Definition of Ready should protect the team from vague work, not block progress with paperwork. Four checks are enough before a ticket gets a final estimate:</p>
+<ul>
+  <li><strong>Why and for whom:</strong> One clear sentence stating the user or system problem being solved.</li>
+  <li><strong>Testable acceptance criteria:</strong> Two to four bullet points describing how the team knows it works.</li>
+  <li><strong>External dependencies named:</strong> APIs, designs, feature flags or other teams are identified up front.</li>
+  <li><strong>Small enough for one sprint:</strong> Sized at 8 points or fewer on a <a class="link" href="/fibonacci-agile-estimation/">Fibonacci scale</a>.</li>
+</ul>
+
+<h2>How to split a 13- or 20-point story the right way</h2>
+<p>Avoid splitting horizontally into "Backend ticket" and "Frontend ticket" — neither delivers testable user value on its own and integration bugs hide until the last day of the sprint. Instead, split <strong>vertically</strong>:</p>
+<ul>
+  <li><strong>By workflow step:</strong> Ship read-only session recap first (5 pts), then Slack/Teams image preview cards (3 pts).</li>
+  <li><strong>By business rule:</strong> Support single-issue Jira save-back first (3 pts), then bulk session save and sprint move (5 pts).</li>
+  <li><strong>By happy path vs. edge cases:</strong> Core CSV import in story one (3 pts), custom delimiter and malformed-row recovery in story two (2 pts).</li>
+</ul>
+
+<h2>Refining 50+ backlog items at once</h2>
+<p>When a neglected backlog has dozens of unestimated items, ticket-by-ticket planning poker is too slow. Run a 15-minute <a class="link" href="/magic-estimation/">magic estimation</a> pass first: everyone drags tickets onto card columns in silence, tickets that move three times are flagged automatically, and only those disputed tickets go to a live vote. Once sized, feed the numbers straight into your <a class="link" href="/sprint-planning-tool/">sprint planning budget</a>.</p>
+<h2 id="faq">Questions</h2>
+<h3>How much time should a Scrum team spend on backlog refinement?</h3>
+<p>Roughly 5% to 10% of sprint capacity — typically one 45-to-60-minute session per week — is enough to keep one to two sprints of ready work ahead of the team.</p>
+<h3>Should the whole team attend backlog refinement?</h3>
+<p>Yes, whenever possible. Estimates come from the people who build and test the work, and hearing a QA engineer or frontend developer spot an edge case early saves days mid-sprint.</p>
+<h3>What do we do when everyone plays the &#x27;?&#x27; card during refinement?</h3>
+<p>Do not guess a number. Mark the ticket as needing more information, assign one person or the Product Owner to answer the open question, and bring it back to the next session.</p>
+<h3>Can we run backlog refinement asynchronously?</h3>
+<p>Yes. Have everyone cast secret async votes and leave questions on tickets before the meeting, then hold a 20-minute live call exclusively for split votes and story splitting.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
+        </div>
+
+        <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
+          <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
+          <ul class="mt-3 space-y-2">
+          <li><a href="/magic-estimation/" class="link">Magic estimation</a></li>
+          <li><a href="/sprint-planning-tool/" class="link">Sprint planning</a></li>
+          <li><a href="/fibonacci-agile-estimation/" class="link">Fibonacci estimation</a></li>
+          <li><a href="/planning-poker-for-jira/" class="link">Planning poker for Jira</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="px-4 pb-16 lg:pb-24">
+        <div class="cta-band max-w-(--breakpoint-lg) mx-auto">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Try it with your team.</h2>
+          <p class="mt-3 text-lg text-purple-100">Free, no sign-up. Share one link and you are playing.</p>
+          <a href="https://app.openplanningpoker.com" class="inline-flex items-center justify-center mt-8 px-6 py-3.5 font-bold rounded-full bg-white text-purple-700 shadow-lg hover:bg-purple-50 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60 transition">Start a game</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE_FOOTER -->
+</body>
+</html>

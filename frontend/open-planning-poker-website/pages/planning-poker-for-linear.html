@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning poker for Linear | Open Planning Poker</title>
-    <meta name="description" content="Free planning poker for Linear: import issues, vote in secret with your team and save the agreed estimate back to Linear. Open source, no sign-up for players.">
+    <title>Free Planning Poker for Linear | Open Planning Poker</title>
+    <meta name="description" content="Free planning poker for Linear: import your team&#x27;s active cycle or open backlog, vote with hidden cards and save estimates to Linear in one click.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/planning-poker-for-linear/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/planning-poker-for-linear/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Planning poker for Linear">
-    <meta property="og:description" content="Free planning poker for Linear: import issues, vote in secret with your team and save the agreed estimate back to Linear. Open source, no sign-up for players.">
+    <meta property="og:description" content="Free planning poker for Linear: import your team&#x27;s active cycle or open backlog, vote with hidden cards and save estimates to Linear in one click.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker for Linear">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning poker for Linear">
-    <meta name="twitter:description" content="Free planning poker for Linear: import issues, vote in secret with your team and save the agreed estimate back to Linear. Open source, no sign-up for players.">
+    <meta name="twitter:description" content="Free planning poker for Linear: import your team&#x27;s active cycle or open backlog, vote with hidden cards and save estimates to Linear in one click.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker for Linear">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,10 +46,11 @@
     },
     {
       "@type": "WebPage",
+      "@id": "https://openplanningpoker.com/planning-poker-for-linear/#page",
       "name": "Planning poker for Linear",
-      "description": "Free planning poker for Linear: import issues, vote in secret with your team and save the agreed estimate back to Linear. Open source, no sign-up for players.",
+      "description": "Free planning poker for Linear: import your team's active cycle or open backlog, vote with hidden cards and save estimates to Linear in one click.",
       "url": "https://openplanningpoker.com/planning-poker-for-linear/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -60,48 +64,32 @@
           "name": "Is the Linear integration free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Every integration of Open Planning Poker is free, including import and saving estimates back."
+            "text": "Yes. Importing cycles or open issues and saving estimates back to Linear is completely free with no team-size or monthly session limits."
           }
         },
         {
           "@type": "Question",
-          "name": "Do players need a Linear account?",
+          "name": "Do all voters need a Linear seat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Only the host connects Linear; players join the room with a link."
+            "text": "No. Product managers, guests or external collaborators can join the estimation room with a link; only the host needs a connected Linear account."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to run planning poker with Linear",
-      "inLanguage": "en",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Connect Linear",
-          "text": "The host connects Linear once from the import dialog. Players never need an account."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Import the issues",
-          "text": "Choose issues from a team's active cycle or its open issues. Each issue becomes a ticket with its link and description."
+          "@type": "Question",
+          "name": "How do I import backlog issues when our Linear team does not use Cycles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Type 'open' into the query filter in the Linear import dialog (or if no active cycle exists, Open Planning Poker automatically falls back to open, non-canceled issues)."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Vote and reveal",
-          "text": "Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Save the estimate",
-          "text": "After the reveal, save the agreed card to the issue's estimate (whole numbers) with one click, or save all estimates of the session at once."
+          "@type": "Question",
+          "name": "Why can't I save 0.5 or T-shirt letters directly to Linear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Linear's GraphQL API accepts whole integers (Int!) for issue estimates. Use whole numbers like 1, 2, 3, 5, 8 or map T-shirt sizes to whole numbers before saving."
+          }
         }
       ]
     }
@@ -122,34 +110,48 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker for Linear</h1>
-        <p class="mt-5 text-lg leading-relaxed">Estimate your Linear backlog together. Import the issues, vote with hidden cards, reveal at once and write the agreed estimate back to Linear in one click.</p>
+        <p class="mt-5 text-lg leading-relaxed">Run fast, bias-free estimation sessions on top of Linear. Import issues from your team&#x27;s active cycle or open backlog, reveal everyone&#x27;s cards simultaneously and write the final points straight to Linear&#x27;s native estimate field.</p>
 
         <div class="guide mt-10">
-<h2>How to run planning poker with Linear</h2>
+<h2>How the Linear integration works</h2>
 <ol>
-  <li><strong>Connect Linear</strong>: The host connects Linear once from the import dialog. Players never need an account.</li>
-  <li><strong>Import the issues</strong>: Choose issues from a team's active cycle or its open issues. Each issue becomes a ticket with its link and description.</li>
-  <li><strong>Vote and reveal</strong>: Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters.</li>
-  <li><strong>Save the estimate</strong>: After the reveal, save the agreed card to the issue's estimate (whole numbers) with one click, or save all estimates of the session at once.</li>
+  <li><strong>Connect Linear once:</strong> Open <strong>Import → From Linear</strong> and authorize via Linear OAuth (<code>read,write</code> scopes). Only the host connects; teammates join the poker room via a link with zero sign-up.</li>
+  <li><strong>Select your Linear team &amp; scope:</strong> Leave the filter empty to load your team's <strong>active cycle</strong> automatically, or type <code>open</code> to pull open issues across the team (excluding <code>completed</code> and <code>canceled</code> states).</li>
+  <li><strong>Estimate without anchoring:</strong> Each imported Linear issue keeps its identifier (such as <code>ENG-142</code>), description, current estimate and direct Linear URL.</li>
+  <li><strong>Write back to Linear's native <code>estimate</code> field:</strong> After revealing cards, save individual estimates or update the whole batch via Linear's GraphQL <code>issueUpdate</code> mutation.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room after the reveal, with the votes and the agreed estimate" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Sort a long backlog first</h2>
-<p>With many issues, start with the sorting board: players drag issues onto card columns in silence, and only the ones they disagree on get a full vote. All estimates are then saved to Linear together.</p>
-<h2>What is stored</h2>
-<p>The connection token is stored encrypted on the server and never reaches the browser. Disconnecting deletes it. Read the <a class="link" href="/privacy/">privacy policy</a> for details.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker session with Linear cycle issues and agreed point estimates" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Choosing a deck that matches Linear's point scale</h2>
+<p>Linear stores issue estimates as <strong>non-negative whole numbers</strong> (integers). Open Planning Poker validates this before saving so you never hit silent API errors:</p>
+<ul>
+  <li><strong>Best deck choices for Linear:</strong> Fibonacci (skipping <code>½</code>, using <code>0, 1, 2, 3, 5, 8, 13, 21</code>), Modified Fibonacci, or Powers of 2 (<code>1, 2, 4, 8, 16</code>) — matching Linear's own Exponential, Fibonacci and Linear scale presets.</li>
+  <li><strong>Using T-shirt sizes in Linear?</strong> Linear maps T-shirt sizes to underlying integers in its database. Run T-shirt estimation or use our <a class="link" href="/story-point-scales/">story point scales converter</a> to agree on integer equivalents.</li>
+</ul>
+
+<h2>Active cycle refinement and async pre-voting</h2>
+<p>Linear teams usually keep meetings short. Combine Linear import with <a class="link" href="/async-planning-poker/">async planning poker</a>: import the upcoming cycle's issues in the morning, post the room link in Slack, let engineers vote before standup, and spend 15 minutes live discussing only the tickets where cards diverged. For larger quarterly backlogs, use <a class="link" href="/magic-estimation/">magic estimation</a> first.</p>
+
+<h2>Security and token storage</h2>
+<p>Linear OAuth tokens are encrypted at rest on the server and refreshed automatically. Disconnecting removes them immediately. Read the <a class="link" href="/privacy/">privacy policy</a> and explore <a class="link" href="/integrations/">other integrations</a>.</p>
 <h2 id="faq">Questions</h2>
 <h3>Is the Linear integration free?</h3>
-<p>Yes. Every integration of Open Planning Poker is free, including import and saving estimates back.</p>
-<h3>Do players need a Linear account?</h3>
-<p>No. Only the host connects Linear; players join the room with a link.</p>
-<p class="mt-10 text-sm">Last updated: <time datetime="2026-11-21">2026-11-21</time></p>
+<p>Yes. Importing cycles or open issues and saving estimates back to Linear is completely free with no team-size or monthly session limits.</p>
+<h3>Do all voters need a Linear seat?</h3>
+<p>No. Product managers, guests or external collaborators can join the estimation room with a link; only the host needs a connected Linear account.</p>
+<h3>How do I import backlog issues when our Linear team does not use Cycles?</h3>
+<p>Type &#x27;open&#x27; into the query filter in the Linear import dialog (or if no active cycle exists, Open Planning Poker automatically falls back to open, non-canceled issues).</p>
+<h3>Why can&#x27;t I save 0.5 or T-shirt letters directly to Linear?</h3>
+<p>Linear&#x27;s GraphQL API accepts whole integers (Int!) for issue estimates. Use whole numbers like 1, 2, 3, 5, 8 or map T-shirt sizes to whole numbers before saving.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
           <li><a href="/planning-poker-for-github/" class="link">Planning poker for GitHub</a></li>
-          <li><a href="/magic-estimation/" class="link">Magic estimation</a></li>
+          <li><a href="/planning-poker-for-jira/" class="link">Planning poker for Jira</a></li>
+          <li><a href="/public-api/" class="link">Public API</a></li>
           <li><a href="/remote-planning-poker/" class="link">Remote teams</a></li>
           </ul>
         </aside>

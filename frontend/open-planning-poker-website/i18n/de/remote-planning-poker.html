@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning Poker für Remote-Teams | Open Planning Poker</title>
-    <meta name="description" content="Planning Poker mit einem Remote- oder Hybrid-Team: ein Link zum Beitreten, geheime Stimmen, gemeinsames Aufdecken und Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.">
+    <title>Remote Planning Poker für agile Teams | Open Planning Poker</title>
+    <meta name="description" content="Planning Poker für Remote- und Hybrid-Teams: ein Link, geheime Stimmen, Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/de/remote-planning-poker/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/de/remote-planning-poker/">
     <meta property="og:locale" content="de_DE">
     <meta property="og:title" content="Planning Poker für Remote-Teams">
-    <meta property="og:description" content="Planning Poker mit einem Remote- oder Hybrid-Team: ein Link zum Beitreten, geheime Stimmen, gemeinsames Aufdecken und Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.">
+    <meta property="og:description" content="Planning Poker für Remote- und Hybrid-Teams: ein Link, geheime Stimmen, Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning Poker für Remote-Teams">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning Poker für Remote-Teams">
-    <meta name="twitter:description" content="Planning Poker mit einem Remote- oder Hybrid-Team: ein Link zum Beitreten, geheime Stimmen, gemeinsames Aufdecken und Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.">
+    <meta name="twitter:description" content="Planning Poker für Remote- und Hybrid-Teams: ein Link, geheime Stimmen, Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning Poker für Remote-Teams">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -44,8 +46,9 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/de/remote-planning-poker/#article",
       "headline": "Planning Poker für Remote-Teams",
-      "description": "Planning Poker mit einem Remote- oder Hybrid-Team: ein Link zum Beitreten, geheime Stimmen, gemeinsames Aufdecken und Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.",
+      "description": "Planning Poker für Remote- und Hybrid-Teams: ein Link, geheime Stimmen, Timer, asynchrones Abstimmen über Zeitzonen, Slack und Teams.",
       "url": "https://openplanningpoker.com/de/remote-planning-poker/",
       "dateModified": "2026-11-21",
       "inLanguage": "de",
@@ -53,12 +56,37 @@
         "@id": "https://openplanningpoker.com/#org"
       },
       "datePublished": "2026-11-21",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/de/remote-planning-poker/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
         "name": "Open Planning Poker",
         "url": "https://openplanningpoker.com"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie lange sollte eine Remote-Planning-Poker-Sitzung dauern?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Halte Live-Sitzungen unter 45 Minuten. Bei mehr als 12 Tickets helfen asynchrones Abstimmen oder Magic Estimation vor dem Call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie werden ruhigere Teammitglieder im Call gehört?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Schalte Ausreißer-Notizen ein: Die niedrigste und höchste Stimme schreiben nach dem Aufdecken eine kurze Begründung, ohne lautere Kollegen unterbrechen zu müssen."
+          }
+        }
+      ]
     }
   ]
 }
@@ -88,20 +116,33 @@
   <li><strong>Notizen der niedrigsten und höchsten Stimme.</strong> Stille Leute werden gehört, ohne unterbrechen zu müssen.</li>
 </ul>
 <figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Spieler stimmen geheim mit einem gemeinsamen Timer ab" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+<h2>Checkliste für Remote-Sitzungen</h2>
+<ol>
+  <li><strong>Tickets vor dem Call importieren.</strong> Lade die Kandidaten aus Jira, GitHub, Linear, Azure DevOps oder CSV, damit niemand beim Tippen zuschaut.</li>
+  <li><strong>Mit einem Referenz-Ticket kalibrieren.</strong> Erinnert euch kurz an ein erledigtes 3er- oder 5er-Ticket, damit alle dieselbe Skala im Kopf haben.</li>
+  <li><strong>Jede Diskussion zeitlich begrenzen.</strong> Starte nach dem Aufdecken einen 2-Minuten-Timer; bleibt das Ticket unklar, markiere es als „braucht mehr Informationen“ und mach weiter.</li>
+  <li><strong>Mit einem Rückblick-Link abschließen.</strong> Teile den schreibgeschützten Link in Slack oder Teams, damit abwesende Kollegen die Schätzungen sofort sehen.</li>
+</ol>
 <h2>Über Zeitzonen hinweg</h2>
-<p>Mit <strong>asynchronem Abstimmen</strong> stimmen alle vor dem Meeting über die Tickets ab; die Stimmen bleiben bis zum Aufdecken verborgen. Im Call geht es dann nur um die Tickets, bei denen das Team uneinig ist.</p>
+<p>Mit <a class="link" href="/de/async-planning-poker/">asynchronem Planning Poker</a> stimmen alle vor dem Meeting über die Tickets ab; die Stimmen bleiben bis zum Aufdecken verborgen. Im Call geht es dann nur um die Tickets, bei denen das Team uneinig ist.</p>
 
 <h2>In den Tools, die ihr schon nutzt</h2>
-<p>Starte einen Raum in Slack mit <code>/poker</code> oder füge ihn als Tab in ein Microsoft-Teams-Meeting ein. Siehe <a class="link" href="/integrations/">Integrationen</a>.</p>
+<p>Starte einen Raum in Slack mit <code>/poker</code> oder füge ihn als Tab in ein Microsoft-Teams-Meeting ein. Siehe <a class="link" href="/de/integrations/">Integrationen</a>.</p>
+<h2 id="faq">Fragen</h2>
+<h3>Wie lange sollte eine Remote-Planning-Poker-Sitzung dauern?</h3>
+<p>Halte Live-Sitzungen unter 45 Minuten. Bei mehr als 12 Tickets helfen asynchrones Abstimmen oder Magic Estimation vor dem Call.</p>
+<h3>Wie werden ruhigere Teammitglieder im Call gehört?</h3>
+<p>Schalte Ausreißer-Notizen ein: Die niedrigste und höchste Stimme schreiben nach dem Aufdecken eine kurze Begründung, ohne lautere Kollegen unterbrechen zu müssen.</p>
 <p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-11-21">2026-11-21</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Verwandte Seiten</h2>
           <ul class="mt-3 space-y-2">
-          <li><a href="/de/scrum-estimation-for-beginners/" class="link">Scrum für Einsteiger</a></li>
+          <li><a href="/de/agile-backlog-refinement/" class="link">Backlog Refinement</a></li>
           <li><a href="/de/planning-poker-tools-compared/" class="link">Tools im Vergleich</a></li>
           <li><a href="/de/planning-poker-for-jira/" class="link">Planning Poker für Jira</a></li>
+          <li><a href="/de/story-points-vs-hours/" class="link">Story Points vs. Stunden</a></li>
           </ul>
         </aside>
       </article>

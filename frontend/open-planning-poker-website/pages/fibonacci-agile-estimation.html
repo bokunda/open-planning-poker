@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci Agile Estimation &amp; Story Points | Open Planning Poker</title>
+    <meta name="description" content="Why agile teams use the Fibonacci sequence (1, 2, 3, 5, 8, 13) for story points, what each card means, standard vs modified Fibonacci, and when to split.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://openplanningpoker.com/fibonacci-agile-estimation/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://openplanningpoker.com/fibonacci-agile-estimation/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Fibonacci agile estimation: why the sequence works">
+    <meta property="og:description" content="Why agile teams use the Fibonacci sequence (1, 2, 3, 5, 8, 13) for story points, what each card means, standard vs modified Fibonacci, and when to split.">
+    <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fibonacci agile estimation: why the sequence works">
+    <meta property="og:site_name" content="Open Planning Poker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fibonacci agile estimation: why the sequence works">
+    <meta name="twitter:description" content="Why agile teams use the Fibonacci sequence (1, 2, 3, 5, 8, 13) for story points, what each card means, standard vs modified Fibonacci, and when to split.">
+    <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Fibonacci agile estimation: why the sequence works">
+    <!-- SITE_HEAD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://openplanningpoker.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fibonacci estimation",
+          "item": "https://openplanningpoker.com/fibonacci-agile-estimation/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://openplanningpoker.com/fibonacci-agile-estimation/#article",
+      "headline": "Fibonacci agile estimation: why the sequence works",
+      "description": "Why agile teams use the Fibonacci sequence (1, 2, 3, 5, 8, 13) for story points, what each card means, standard vs modified Fibonacci, and when to split.",
+      "url": "https://openplanningpoker.com/fibonacci-agile-estimation/",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/fibonacci-agile-estimation/"
+      },
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Fibonacci skip 4, 6 and 7 in planning poker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each step in Fibonacci grows by roughly 60%. Skipping intermediate numbers prevents teams from wasting time debating minor differences that nobody can predict accurately before coding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should we average 5 and 8 to 6.5 after a split vote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Recording 6.5 brings back false precision. Have the 5 and 8 voters share what risk they see; if uncertainty remains, choose 8 and move on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum Fibonacci card allowed into a sprint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most Scrum teams cap sprint-ready stories at 8 (or occasionally 13 for a two-week sprint). Anything sized 13 or higher is a signal to split the story into smaller vertical slices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 20 or 21 better after 13?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either works, as long as both mean 'too large for one sprint — split before committing'. Modified Fibonacci uses 20 to signal a rounded rough estimate for epics."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
+    <!-- SITE_HEADER -->
+
+    <main id="main">
+      <article class="max-w-3xl px-4 pt-28 pb-16 mx-auto lg:pt-36">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex gap-2">
+            <li><a href="/" class="link">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Fibonacci estimation</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Fibonacci agile estimation: why the sequence works</h1>
+        <p class="mt-5 text-lg leading-relaxed">In the Fibonacci sequence, each number is the sum of the two before it: 1, 2, 3, 5, 8, 13, 21. Agile teams use those growing gaps to stop arguing about false precision on large, uncertain tasks.</p>
+
+        <div class="guide mt-10">
+<h2>Why linear numbers fail in software estimation</h2>
+<p>Hold a 1 kg weight in one hand and a 2 kg weight in the other: anyone notices the difference immediately. Hold 20 kg and 21 kg: they feel identical. In psychology this is known as <strong>Weber's Law</strong> — humans perceive differences in proportion to size, not in fixed steps of one unit.</p>
+<p>Software work behaves the same way. Distinguishing a 1-point text change from a 2-point form validation is easy. Debating whether a complex payment migration is an 11 or a 12 is pure noise. By removing the numbers in between (no 4, no 6, no 7, no 9–12), Fibonacci cards force a clean choice between meaningfully different buckets.</p>
+
+<h2>What each Fibonacci card means in practice</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Card</th><th scope="col">Uncertainty</th><th scope="col">Typical scope</th><th scope="col">Action during planning</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0 / ½</th><td>None</td><td>Config tweak, copy fix, tiny one-line change.</td><td>Accept quickly; batch small items if needed.</td></tr>
+    <tr><th scope="row">1 – 2</th><td>Very low</td><td>Well-understood change in one place with clear tests.</td><td>Vote once and move on.</td></tr>
+    <tr><th scope="row">3 – 5</th><td>Moderate</td><td>Standard sprint story touching multiple files or layers.</td><td>Good baseline reference stories for the team.</td></tr>
+    <tr><th scope="row">8</th><td>Noticeable</td><td>Cross-cutting feature, external API or non-trivial edge cases.</td><td>Verify acceptance criteria; check if it fits comfortably.</td></tr>
+    <tr><th scope="row">13</th><td>High</td><td>Large feature with unknowns; risky to finish in one sprint.</td><td>Split into 2–3 smaller stories during <a class="link" href="/agile-backlog-refinement/">backlog refinement</a>.</td></tr>
+    <tr><th scope="row">20 / 21+</th><td>Too high</td><td>Epic-sized work item, not a sprint-ready story.</td><td>Do not pull into a sprint; slice vertically first.</td></tr>
+  </tbody>
+</table>
+</div>
+<figure class="not-prose my-8"><img src="/images/app-new-game-800.webp" srcset="/images/app-new-game-480.webp 480w, /images/app-new-game-800.webp 800w, /images/app-new-game-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Choosing between Fibonacci and Modified Fibonacci card decks in Open Planning Poker" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Standard Fibonacci vs. Modified Fibonacci</h2>
+<p>Mike Cohn popularized a slight adjustment to the mathematical sequence: replacing <code>21, 34, 55</code> with rounded numbers <code>20, 40, 100</code>. Why? Because writing <code>21</code> can trick stakeholders into thinking the estimate is accurate to one point, whereas <code>20</code> and <code>40</code> clearly communicate a rough ballpark.</p>
+<ul>
+  <li><strong>Use Standard Fibonacci (<code>0, ½, 1, 2, 3, 5, 8, 13</code>)</strong> for sprint-level user stories where anything above 13 gets split anyway.</li>
+  <li><strong>Use Modified Fibonacci (<code>0, 1, 2, 3, 5, 8, 13, 20, 40, 100</code>)</strong> during early roadmap or release sizing when epics are still on the board.</li>
+  <li>Compare both side by side with T-shirt sizes in our <a class="link" href="/story-point-scales/">story point scales &amp; converter tool</a>, or read <a class="link" href="/planning-poker-cards/">all planning poker cards explained</a>.</li>
+</ul>
+
+<h2>How to calibrate Fibonacci cards with your team</h2>
+<ol>
+  <li><strong>Never map Fibonacci numbers to hours.</strong> Saying "3 = one day, 5 = two days, 8 = four days" destroys relative sizing. Read <a class="link" href="/story-points-vs-hours/">story points vs hours</a> for why.</li>
+  <li><strong>Pin two real reference tickets.</strong> Pick one finished ticket everyone agrees was a straightforward <strong>2</strong>, and one multi-layer ticket that was a solid <strong>5</strong>. Keep them visible in your team room.</li>
+  <li><strong>Treat wide jumps (3 vs. 13) as discovery, not conflict.</strong> When cards land two or more Fibonacci steps apart after a secret reveal, someone spotted a hidden dependency or misunderstood the scope. Let the lowest and highest voters speak for two minutes, then re-vote once.</li>
+  <li><strong>Never average Fibonacci votes into non-Fibonacci numbers.</strong> If three people vote 5 and two vote 8, do not record <code>6.2</code>. Talk briefly and pick either <code>5</code> or <code>8</code> so your scale keeps its meaning.</li>
+</ol>
+
+<h2>When Fibonacci is not the right tool</h2>
+<p>Fibonacci shines when a cross-functional team estimates uncertain product stories for <a class="link" href="/velocity-calculator/">sprint velocity</a>. If your team works a pure support queue of uniform small tickets, counting throughput (tickets finished per week) or using simple T-shirt buckets (<code>S / M / L</code>) can be faster with less ceremony.</p>
+<h2 id="faq">Questions</h2>
+<h3>Why does Fibonacci skip 4, 6 and 7 in planning poker?</h3>
+<p>Each step in Fibonacci grows by roughly 60%. Skipping intermediate numbers prevents teams from wasting time debating minor differences that nobody can predict accurately before coding.</p>
+<h3>Should we average 5 and 8 to 6.5 after a split vote?</h3>
+<p>No. Recording 6.5 brings back false precision. Have the 5 and 8 voters share what risk they see; if uncertainty remains, choose 8 and move on.</p>
+<h3>What is the maximum Fibonacci card allowed into a sprint?</h3>
+<p>Most Scrum teams cap sprint-ready stories at 8 (or occasionally 13 for a two-week sprint). Anything sized 13 or higher is a signal to split the story into smaller vertical slices.</p>
+<h3>Is 20 or 21 better after 13?</h3>
+<p>Either works, as long as both mean &#x27;too large for one sprint — split before committing&#x27;. Modified Fibonacci uses 20 to signal a rounded rough estimate for epics.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
+        </div>
+
+        <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
+          <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
+          <ul class="mt-3 space-y-2">
+          <li><a href="/story-point-scales/" class="link">Story point scales</a></li>
+          <li><a href="/story-points-vs-hours/" class="link">Story points vs hours</a></li>
+          <li><a href="/agile-backlog-refinement/" class="link">Backlog refinement</a></li>
+          <li><a href="/scrum-estimation-for-beginners/" class="link">Scrum for beginners</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="px-4 pb-16 lg:pb-24">
+        <div class="cta-band max-w-(--breakpoint-lg) mx-auto">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Try it with your team.</h2>
+          <p class="mt-3 text-lg text-purple-100">Free, no sign-up. Share one link and you are playing.</p>
+          <a href="https://app.openplanningpoker.com" class="inline-flex items-center justify-center mt-8 px-6 py-3.5 font-bold rounded-full bg-white text-purple-700 shadow-lg hover:bg-purple-50 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-white/60 transition">Start a game</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE_FOOTER -->
+</body>
+</html>

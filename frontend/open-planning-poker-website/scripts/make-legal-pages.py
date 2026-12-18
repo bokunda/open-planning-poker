@@ -24,9 +24,9 @@ UI = {
 PAGES = {
     "integrations": {
         "en": {
-            "title": "Integrations: Slack, Microsoft Teams and Jira",
+            "title": "Integrations: Slack, Teams & Trackers",
             "nav": "Integrations",
-            "description": "Start planning poker from Slack with /poker, add it as a tab in a Microsoft Teams meeting, and import a Jira sprint and save the estimates back. Free and open source.",
+            "description": "Free planning poker integrations for Slack (/poker), Microsoft Teams, Jira, GitHub, Linear and Azure DevOps. Open source, no account needed.",
             "lead": "Open Planning Poker works where your team already works. Every integration is free and needs no account: players still join with a link.",
             "body": f"""
 <h2>Slack</h2>
@@ -52,9 +52,9 @@ PAGES = {
 """,
         },
         "sr": {
-            "title": "Integracije: Slack, Microsoft Teams i Jira",
+            "title": "Integracije: Slack, Teams i alati za tikete",
             "nav": "Integracije",
-            "description": "Pokreni planning poker iz Slacka komandom /poker, dodaj ga kao tab u Microsoft Teams sastanak, uvezi Jira sprint i sačuvaj procene nazad. Besplatno i otvorenog koda.",
+            "description": "Besplatne planning poker integracije za Slack (/poker), Microsoft Teams, Jiru, GitHub, Linear i Azure DevOps. Otvorenog koda, bez naloga.",
             "lead": "Open Planning Poker radi tamo gde tvoj tim već radi. Svaka integracija je besplatna i ne traži nalog: igrači i dalje ulaze preko linka.",
             "body": f"""
 <h2>Slack</h2>
@@ -80,9 +80,9 @@ PAGES = {
 """,
         },
         "de": {
-            "title": "Integrationen: Slack, Microsoft Teams und Jira",
+            "title": "Integrationen: Slack, Teams & Tracker",
             "nav": "Integrationen",
-            "description": "Starte Planning Poker in Slack mit /poker, füge es als Tab in ein Microsoft-Teams-Meeting ein, importiere einen Jira-Sprint und speichere die Schätzungen zurück. Kostenlos und Open Source.",
+            "description": "Kostenlose Planning-Poker-Integrationen für Slack (/poker), Microsoft Teams, Jira, GitHub, Linear und Azure DevOps. Open Source, ohne Konto.",
             "lead": "Open Planning Poker funktioniert dort, wo dein Team schon arbeitet. Jede Integration ist kostenlos und braucht kein Konto: Spieler treten weiterhin über einen Link bei.",
             "body": f"""
 <h2>Slack</h2>
@@ -434,6 +434,7 @@ def render(slug, lang):
     others = "\n".join(
         f'          <li><a href="{prefix(lang)}{other}/" class="link">{esc(PAGES[other][lang]["nav"])}</a></li>'
         for other in ORDER if other != slug)
+    og_locale = {"en": "en_US", "sr": "sr_RS", "de": "de_DE"}[lang]
     return f"""<!DOCTYPE html>
 <html lang="{'sr-Latn' if lang == 'sr' else lang}">
 <head>
@@ -445,16 +446,19 @@ def render(slug, lang):
     <link rel="canonical" href="{url}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{url}">
+    <meta property="og:locale" content="{og_locale}">
     <meta property="og:title" content="{esc(p['title'])}">
     <meta property="og:description" content="{esc(p['description'])}">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{esc(p['title'])}">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{esc(p['title'])}">
     <meta name="twitter:description" content="{esc(p['description'])}">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="{esc(p['title'])}">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}

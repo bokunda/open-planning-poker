@@ -1,19 +1,24 @@
 # Open Planning Poker
 
-> Free and open-source agile estimation tool for Scrum teams. Collaborative voting, real-time results, and PDF exports.
+> Free and open-source agile estimation tool for Scrum teams. Collaborative voting, real-time results, async voting, team rooms, sprint retrospectives, tracker integrations, and PDF/CSV exports.
 
 ## Links
 
-- [Open Planning Poker App](https://app.openplanningpoker.com): Main web application for playing planning poker
-- [Website](https://openplanningpoker.com): Marketing website with FAQs and changelog
-- [GitHub Repository](https://github.com/bokunda/open-planning-poker): Source code, issues, and contributions
+- [Open Planning Poker App](https://app.openplanningpoker.com/): Main web application for playing planning poker
+- [Team Rooms](https://app.openplanningpoker.com/team): Sprint history, velocity, capacity planning and retrospectives
+- [Website & Guides](https://openplanningpoker.com/): Marketing website, estimation guides, free calculators, comparisons and FAQs
+- [Website overview for language models](https://openplanningpoker.com/llms.txt)
+- [Integrations](https://openplanningpoker.com/integrations/): Slack, Microsoft Teams, Jira, GitHub, Linear and Azure DevOps
+- [Public API & Webhooks](https://openplanningpoker.com/public-api/): Read-only REST API and signed webhooks
 - [Changelog](https://openplanningpoker.com/changelog/): Release notes and version history
+- [GitHub Repository](https://github.com/bokunda/open-planning-poker): GPL-3.0 source code, issues, and contributions
 
 ## About
 
-Open Planning Poker is built with Angular, .NET 10, GraphQL (HotChocolate Fusion), PostgreSQL, and Redis. It supports real-time collaborative estimation, hidden votes, custom voting decks, game timers, chat, PDF reports, and more.
+Open Planning Poker is built with Angular SSR, .NET 10, GraphQL (HotChocolate Fusion), PostgreSQL, and Redis. It supports real-time collaborative estimation, server-enforced hidden votes, custom voting decks, timers, outlier notes, magic estimation sorting board, async voting, sprint capacity planning, retrospectives, PDF/CSV reports, and self-hosting via Docker.
 
 ## API
 
+- Public REST API: `https://ge.openplanningpoker.com/api/v1` (documented at `https://openplanningpoker.com/public-api/`)
 - GraphQL endpoint: `https://gateway.openplanningpoker.com/graphql`
 - WebSocket endpoint: `wss://ge.openplanningpoker.com/graphql` (subscriptions)

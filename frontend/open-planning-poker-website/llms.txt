@@ -1,19 +1,42 @@
 # Open Planning Poker
 
-> Free, open-source planning poker for agile teams. Create a room, share the link, vote in secret and reveal the cards together. No sign-up, works on phones, self-hostable (GPL-3.0).
+> Free, open-source planning poker for agile and Scrum teams. Create a room, share one link, vote in secret and reveal cards together. No sign-up, works on phones, integrates with Jira, GitHub, Linear, Azure DevOps, Slack and Microsoft Teams, and self-hosts with Docker (GPL-3.0).
 
 ## App
-- [Open Planning Poker app](https://app.openplanningpoker.com/): create or join a game
+- [Open Planning Poker app](https://app.openplanningpoker.com/): create or join a planning poker room
+- [Team rooms](https://app.openplanningpoker.com/team): keep sprint history, velocity charts, capacity planning and retrospectives
 - [App overview for language models](https://app.openplanningpoker.com/llms.txt)
 
-## Guides
-- [What is planning poker?](https://openplanningpoker.com/what-is-planning-poker/): rules, an example round, why it works, common mistakes
+## Core Guides
+- [What is planning poker?](https://openplanningpoker.com/what-is-planning-poker/): rules, an example round, why hidden votes work, common mistakes
+- [Story points vs hours](https://openplanningpoker.com/story-points-vs-hours/): when to use story points vs hours, real example, velocity forecasting and how to switch
+- [Fibonacci agile estimation](https://openplanningpoker.com/fibonacci-agile-estimation/): why 1, 2, 3, 5, 8, 13 beats linear scales, card meanings, standard vs modified Fibonacci and when to split
+- [Agile backlog refinement](https://openplanningpoker.com/agile-backlog-refinement/): 45-minute weekly agenda, Definition of Ready, vertical story splitting and fast sizing
 - [How to run a planning poker session](https://openplanningpoker.com/how-to-run-planning-poker/): step by step for remote, hybrid and in-person teams
-- [Planning poker cards and scales](https://openplanningpoker.com/planning-poker-cards/): Fibonacci, modified Fibonacci, T-shirt sizes, powers of 2
-- [Self-hosted planning poker](https://openplanningpoker.com/self-hosted-planning-poker/): stack, requirements, data stored
-- [How to use Open Planning Poker](https://openplanningpoker.com/open-planning-poker-guide/): a tour of the game: rooms, roles, voting, the reveal, the final estimate, reports, async voting and team rooms
-- [Async planning poker](https://openplanningpoker.com/async-planning-poker/): estimate before the meeting and discuss only where votes differ
+- [Planning poker cards and scales](https://openplanningpoker.com/planning-poker-cards/): Fibonacci, modified Fibonacci, T-shirt sizes, powers of 2 and special cards
+- [Scrum estimation for beginners](https://openplanningpoker.com/scrum-estimation-for-beginners/): first session walkthrough and common beginner mistakes
+- [Async planning poker](https://openplanningpoker.com/async-planning-poker/): vote before the meeting and discuss only where votes differ
+- [Remote planning poker](https://openplanningpoker.com/remote-planning-poker/): facilitation checklist for distributed and hybrid teams
+- [Magic estimation](https://openplanningpoker.com/magic-estimation/): silent backlog sorting for sizing large backlogs in minutes
+- [Sprint planning tool](https://openplanningpoker.com/sprint-planning-tool/): capacity, point budget from past sprints and Jira sprint move
+- [How to use Open Planning Poker](https://openplanningpoker.com/open-planning-poker-guide/): full tour of rooms, roles, timer, reveal, async mode, team rooms and reports
+- [Self-hosted planning poker](https://openplanningpoker.com/self-hosted-planning-poker/): stack, requirements, Docker setup and stored data
 
-## Project
+## Free Interactive Tools
+- [Sprint velocity and capacity calculator](https://openplanningpoker.com/velocity-calculator/): browser-only sprint point budget calculator
+- [Story point scales & T-shirt size converter](https://openplanningpoker.com/story-point-scales/): compare scales side by side and convert T-shirt sizes to points
+
+## Integrations & Comparisons
+- [Integrations overview](https://openplanningpoker.com/integrations/): Slack (`/poker`), Microsoft Teams tab, Jira Cloud, GitHub, Linear and Azure DevOps
+- [Planning poker for Jira](https://openplanningpoker.com/planning-poker-for-jira/)
+- [Planning poker for GitHub](https://openplanningpoker.com/planning-poker-for-github/)
+- [Planning poker for Linear](https://openplanningpoker.com/planning-poker-for-linear/)
+- [Planning poker for Azure DevOps](https://openplanningpoker.com/planning-poker-for-azure-devops/)
+- [Planning poker tools compared](https://openplanningpoker.com/planning-poker-tools-compared/): Open Planning Poker vs PlanITpoker, Pointing Poker, Parabol and Kollabe
+- [Public API and webhooks](https://openplanningpoker.com/public-api/): free read-only REST API and HMAC-signed webhooks
+
+## Blog & Project
+- [Agile estimation & planning poker blog](https://openplanningpoker.com/blog/)
 - [Changelog](https://openplanningpoker.com/changelog/)
 - [Source code on GitHub](https://github.com/bokunda/open-planning-poker)
+- Localized editions available at `/sr/` (Serbian) and `/de/` (German).

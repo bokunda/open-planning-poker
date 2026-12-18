@@ -18,7 +18,8 @@
         "scrum poker",
         "agile estimation",
         "story points",
-        "sprint planning"
+        "sprint planning",
+        "retrospectives"
       ],
       "capabilities": [
         "create-game",
@@ -28,22 +29,57 @@
         "custom-decks",
         "timer",
         "chat",
-        "pdf-report"
+        "async-voting",
+        "magic-estimation",
+        "team-rooms",
+        "sprint-retros",
+        "tracker-integrations",
+        "public-api",
+        "pdf-csv-export"
       ],
       "representativeQueries": [
         "free planning poker tool for my scrum team",
         "estimate user stories with story points online",
-        "run a planning poker session without registration"
+        "run a planning poker session without registration",
+        "free planning poker for jira github linear azure devops"
       ],
-      "version": "2.1.1",
-      "updatedAt": "2026-11-13T00:00:00Z"
+      "version": "3.9.0",
+      "updatedAt": "2026-12-18T00:00:00Z"
     },
     {
       "identifier": "urn:air:openplanningpoker.com:docs:llms-txt",
-      "displayName": "Open Planning Poker for language models (llms.txt)",
+      "displayName": "Open Planning Poker overview for language models (llms.txt)",
       "type": "text/markdown",
-      "url": "https://app.openplanningpoker.com/llms.txt",
-      "description": "Short Markdown overview of the product, its links and its public API endpoints."
+      "url": "https://openplanningpoker.com/llms.txt",
+      "description": "Structured Markdown directory of the app, estimation guides, interactive tools, integrations and public API."
+    },
+    {
+      "identifier": "urn:air:openplanningpoker.com:docs:public-api",
+      "displayName": "Open Planning Poker Public API and Webhooks",
+      "type": "text/html",
+      "url": "https://openplanningpoker.com/public-api/",
+      "description": "Free read-only REST API and HMAC-SHA256 signed webhooks for team sessions, tickets and agreed estimates."
+    },
+    {
+      "identifier": "urn:air:openplanningpoker.com:docs:integrations",
+      "displayName": "Integrations: Slack, Microsoft Teams, Jira, GitHub, Linear, Azure DevOps",
+      "type": "text/html",
+      "url": "https://openplanningpoker.com/integrations/",
+      "description": "Free issue-tracker import/save-back and chat integrations for agile teams."
+    },
+    {
+      "identifier": "urn:air:openplanningpoker.com:docs:guides",
+      "displayName": "Planning poker & agile estimation guides",
+      "type": "text/html",
+      "url": "https://openplanningpoker.com/what-is-planning-poker/",
+      "description": "Guides on planning poker rules, story points vs hours, Fibonacci estimation, agile backlog refinement, card scales, async voting, magic estimation, velocity calculation and self-hosting.",
+      "representativeQueries": [
+        "how does planning poker work",
+        "story points vs hours in agile",
+        "why fibonacci sequence for story points",
+        "how to run agile backlog refinement",
+        "compare free planning poker tools"
+      ]
     },
     {
       "identifier": "urn:air:openplanningpoker.com:docs:changelog",
@@ -57,18 +93,7 @@
       "displayName": "Open Planning Poker source code",
       "type": "text/html",
       "url": "https://github.com/bokunda/open-planning-poker",
-      "description": "GPL-3.0 source code (Angular, .NET 10, GraphQL Fusion), issues and contribution guide."
-    },
-    {
-      "identifier": "urn:air:openplanningpoker.com:docs:guides",
-      "displayName": "Planning poker guides",
-      "type": "text/html",
-      "url": "https://openplanningpoker.com/what-is-planning-poker/",
-      "description": "Guides: what planning poker is, how to run a session, card scales (Fibonacci, T-shirt sizes), and self-hosting Open Planning Poker.",
-      "representativeQueries": [
-        "how does planning poker work",
-        "which planning poker card scale should we use"
-      ]
+      "description": "GPL-3.0 source code (Angular, .NET 10, GraphQL Fusion), Docker self-hosting, issues and contribution guide."
     }
   ]
 }

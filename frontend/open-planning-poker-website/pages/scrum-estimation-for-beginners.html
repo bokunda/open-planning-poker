@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Story point estimation for Scrum beginners | Open Planning Poker</title>
-    <meta name="description" content="New to Scrum estimation? What story points are, how a first planning poker session works step by step, and the mistakes new teams make. With a free tool to try it.">
+    <title>Scrum Estimation for Beginners | Open Planning Poker</title>
+    <meta name="description" content="New to Scrum estimation? Learn what story points are, how a first planning poker session works step by step, and common beginner mistakes to avoid.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/scrum-estimation-for-beginners/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/scrum-estimation-for-beginners/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Story point estimation for Scrum beginners">
-    <meta property="og:description" content="New to Scrum estimation? What story points are, how a first planning poker session works step by step, and the mistakes new teams make. With a free tool to try it.">
+    <meta property="og:description" content="New to Scrum estimation? Learn what story points are, how a first planning poker session works step by step, and common beginner mistakes to avoid.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Story point estimation for Scrum beginners">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Story point estimation for Scrum beginners">
-    <meta name="twitter:description" content="New to Scrum estimation? What story points are, how a first planning poker session works step by step, and the mistakes new teams make. With a free tool to try it.">
+    <meta name="twitter:description" content="New to Scrum estimation? Learn what story points are, how a first planning poker session works step by step, and common beginner mistakes to avoid.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Story point estimation for Scrum beginners">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,15 +46,20 @@
     },
     {
       "@type": "Article",
+      "@id": "https://openplanningpoker.com/scrum-estimation-for-beginners/#article",
       "headline": "Story point estimation for Scrum beginners",
-      "description": "New to Scrum estimation? What story points are, how a first planning poker session works step by step, and the mistakes new teams make. With a free tool to try it.",
+      "description": "New to Scrum estimation? Learn what story points are, how a first planning poker session works step by step, and common beginner mistakes to avoid.",
       "url": "https://openplanningpoker.com/scrum-estimation-for-beginners/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
       },
-      "datePublished": "2026-11-21",
+      "datePublished": "2026-12-18",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/scrum-estimation-for-beginners/"
+      },
       "image": "https://openplanningpoker.com/images/og-card.png",
       "author": {
         "@type": "Organization",
@@ -60,40 +68,31 @@
       }
     },
     {
-      "@type": "HowTo",
-      "name": "How to run a first planning poker session",
-      "inLanguage": "en",
-      "totalTime": "PT10M",
-      "step": [
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Pick a reference ticket",
-          "text": "Choose a ticket the whole team knows and call it a 3."
+          "@type": "Question",
+          "name": "Who votes during Scrum estimation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everyone who does the work to deliver the increment — developers, QA, mobile, data or designers on the team. The Product Owner clarifies scope, and managers observe without voting."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Read the next ticket",
-          "text": "Read it out loud and answer questions about what it means."
+          "@type": "Question",
+          "name": "What if our first sprint estimates turn out wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is normal. Do not go back and rewrite estimates mid-sprint; finish what you can, count completed points only, and use that real velocity to plan Sprint 2 better."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Vote in secret",
-          "text": "Everyone compares the ticket with the reference and picks a card."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Reveal together",
-          "text": "If the votes are far apart, the lowest and highest voters explain why."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 5,
-          "name": "Vote again once",
-          "text": "Take the card most people agree on and move on."
+          "@type": "Question",
+          "name": "Which card deck should a beginner team start with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with standard Fibonacci (0, ½, 1, 2, 3, 5, 8, 13, ?). If numbers trigger hour-counting habits, run two sprints with T-shirt sizes (XS–XL) first."
+          }
         }
       ]
     }
@@ -117,30 +116,56 @@
         <p class="mt-5 text-lg leading-relaxed">Story points measure how big a piece of work is compared with other work, not how many hours it takes. Planning poker is the simplest way for a new team to agree on them.</p>
 
         <div class="guide mt-10">
-<h2>Your first session in five steps</h2>
-<ol>
-  <li><strong>Pick a reference ticket</strong> the whole team knows and call it a 3.</li>
-  <li><strong>Read the next ticket</strong> out loud; answer questions about what it means, not how long it takes.</li>
-  <li><strong>Everyone votes in secret</strong>, comparing it with the reference: smaller, about the same, or bigger?</li>
-  <li><strong>Reveal together.</strong> If the votes are far apart, the lowest and highest voters say why.</li>
-  <li><strong>Vote again once</strong> and take the card most people agree on. Move on.</li>
-</ol>
-<h2>Mistakes new teams make</h2>
+<h2>What a story point actually combines</h2>
+<p>Beginners often assume story points are just disguised days. In reality, a story point packs three things into one relative size:</p>
 <ul>
-  <li>Turning points back into hours. Points only work as relative size.</li>
-  <li>Discussing every ticket for ten minutes. Use a timer; a close vote is good enough.</li>
-  <li>Comparing velocity between teams. Every team's scale is its own.</li>
+  <li><strong>Effort:</strong> How much work there is to build, test and review.</li>
+  <li><strong>Complexity:</strong> How tricky the logic, edge cases or architecture are.</li>
+  <li><strong>Uncertainty:</strong> What could surprise us once we open the code or call an external service.</li>
 </ul>
-<p>Next, read <a class="link" href="/what-is-planning-poker/">what planning poker is</a> and <a class="link" href="/how-to-run-planning-poker/">how to run a session</a>, or pick a scale with the <a class="link" href="/story-point-scales/">story point scales</a> tool.</p>
-<p class="mt-10 text-sm">Last updated: <time datetime="2026-11-21">2026-11-21</time></p>
+<p>A repetitive task with ten form fields might have low complexity but medium effort (say, a <strong>3</strong>). A five-line change inside legacy billing logic might have tiny typing effort yet high risk — also a <strong>3</strong> or <strong>5</strong>. See <a class="link" href="/story-points-vs-hours/">story points vs hours</a> for a full comparison.</p>
+
+<h2>Your first planning poker session in five steps</h2>
+<ol>
+  <li><strong>Pick two reference tickets</strong> from work your team recently finished: a small, clean task as a <strong>2</strong>, and a multi-layer task as a <strong>5</strong>.</li>
+  <li><strong>Read the next ticket</strong> out loud; answer questions about what "done" means, not how many hours it will take.</li>
+  <li><strong>Everyone votes in secret</strong> using a <a class="link" href="/fibonacci-agile-estimation/">Fibonacci deck</a> (1, 2, 3, 5, 8, 13): is it smaller, similar, or bigger than your reference tickets?</li>
+  <li><strong>Reveal together.</strong> If cards split wide (for example 2 and 8), ask only the lowest and highest voters to explain in one minute each.</li>
+  <li><strong>Vote again once</strong>, pick the agreed card and move on. Never spend ten minutes chasing perfection on one ticket.</li>
+</ol>
+<figure class="not-prose my-8"><img src="/images/app-voting-light-800.webp" srcset="/images/app-voting-light-480.webp 480w, /images/app-voting-light-800.webp 800w, /images/app-voting-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="A Scrum team voting in secret during their first planning poker session" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>What the special cards mean (? and 0)</h2>
+<ul>
+  <li><strong>? (question mark):</strong> "We do not know enough to size this yet." Park the ticket for <a class="link" href="/agile-backlog-refinement/">backlog refinement</a> instead of guessing.</li>
+  <li><strong>0:</strong> Trivial change or already done.</li>
+  <li><strong>13 or higher:</strong> Too big for one sprint — split the story into smaller pieces first.</li>
+</ul>
+
+<h2>Three mistakes new Scrum teams make</h2>
+<ul>
+  <li><strong>Translating points back into hours ("1 point = 4 hours").</strong> That brings back anchoring and personal speed differences.</li>
+  <li><strong>Panicking in Sprint 1.</strong> Your first sprint calibrates the scale; <a class="link" href="/velocity-calculator/">sprint velocity</a> becomes useful after three completed sprints.</li>
+  <li><strong>Comparing velocity across teams.</strong> Team A's 30 points and Team B's 50 points use different reference tickets and cannot be compared.</li>
+</ul>
+<p>Next, read <a class="link" href="/what-is-planning-poker/">what planning poker is</a> and <a class="link" href="/how-to-run-planning-poker/">how to run a session</a>, or pick a deck with the <a class="link" href="/story-point-scales/">story point scales</a> tool.</p>
+<h2 id="faq">Questions</h2>
+<h3>Who votes during Scrum estimation?</h3>
+<p>Everyone who does the work to deliver the increment — developers, QA, mobile, data or designers on the team. The Product Owner clarifies scope, and managers observe without voting.</p>
+<h3>What if our first sprint estimates turn out wrong?</h3>
+<p>That is normal. Do not go back and rewrite estimates mid-sprint; finish what you can, count completed points only, and use that real velocity to plan Sprint 2 better.</p>
+<h3>Which card deck should a beginner team start with?</h3>
+<p>Start with standard Fibonacci (0, ½, 1, 2, 3, 5, 8, 13, ?). If numbers trigger hour-counting habits, run two sprints with T-shirt sizes (XS–XL) first.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/story-points-vs-hours/" class="link">Story points vs hours</a></li>
+          <li><a href="/fibonacci-agile-estimation/" class="link">Fibonacci estimation</a></li>
           <li><a href="/story-point-scales/" class="link">Story point scales</a></li>
           <li><a href="/remote-planning-poker/" class="link">Remote teams</a></li>
-          <li><a href="/velocity-calculator/" class="link">Velocity calculator</a></li>
           </ul>
         </aside>
       </article>

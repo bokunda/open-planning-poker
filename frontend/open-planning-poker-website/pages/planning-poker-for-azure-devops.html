@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning poker for Azure DevOps | Open Planning Poker</title>
-    <meta name="description" content="Free planning poker for Azure DevOps: import issues, vote in secret with your team and save the agreed estimate back to Azure DevOps. Open source, no sign-up for players.">
+    <title>Free Planning Poker for Azure DevOps | Open Planning Poker</title>
+    <meta name="description" content="Free planning poker for Azure DevOps Boards: import work items by iteration path or WIQL, vote in secret and save Story Points, Effort or Size back.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/planning-poker-for-azure-devops/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/planning-poker-for-azure-devops/">
-    <meta property="og:title" content="Planning poker for Azure DevOps">
-    <meta property="og:description" content="Free planning poker for Azure DevOps: import issues, vote in secret with your team and save the agreed estimate back to Azure DevOps. Open source, no sign-up for players.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Planning poker for Azure DevOps Boards">
+    <meta property="og:description" content="Free planning poker for Azure DevOps Boards: import work items by iteration path or WIQL, vote in secret and save Story Points, Effort or Size back.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker for Azure DevOps Boards">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Planning poker for Azure DevOps">
-    <meta name="twitter:description" content="Free planning poker for Azure DevOps: import issues, vote in secret with your team and save the agreed estimate back to Azure DevOps. Open source, no sign-up for players.">
+    <meta name="twitter:title" content="Planning poker for Azure DevOps Boards">
+    <meta name="twitter:description" content="Free planning poker for Azure DevOps Boards: import work items by iteration path or WIQL, vote in secret and save Story Points, Effort or Size back.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker for Azure DevOps Boards">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,10 +46,11 @@
     },
     {
       "@type": "WebPage",
-      "name": "Planning poker for Azure DevOps",
-      "description": "Free planning poker for Azure DevOps: import issues, vote in secret with your team and save the agreed estimate back to Azure DevOps. Open source, no sign-up for players.",
+      "@id": "https://openplanningpoker.com/planning-poker-for-azure-devops/#page",
+      "name": "Planning poker for Azure DevOps Boards",
+      "description": "Free planning poker for Azure DevOps Boards: import work items by iteration path or WIQL, vote in secret and save Story Points, Effort or Size back.",
       "url": "https://openplanningpoker.com/planning-poker-for-azure-devops/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -57,51 +61,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is the Azure DevOps integration free?",
+          "name": "Is Azure DevOps Boards integration free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Every integration of Open Planning Poker is free, including import and saving estimates back."
+            "text": "Yes. Importing work items via Iteration Path or WIQL and saving Story Points, Effort or Size back to Azure Boards is completely free without per-user fees."
           }
         },
         {
           "@type": "Question",
-          "name": "Do players need a Azure DevOps account?",
+          "name": "Do all players need Azure DevOps Stakeholder or Basic licenses?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Only the host connects Azure DevOps; players join the room with a link."
+            "text": "No. Only the host connects Azure DevOps. Everyone else votes in the planning poker room via a link without signing in."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to run planning poker with Azure DevOps",
-      "inLanguage": "en",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Connect Azure DevOps",
-          "text": "The host connects Azure DevOps once from the import dialog. Players never need an account."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Import the issues",
-          "text": "Choose issues from a project, by iteration path or a WIQL query. Each issue becomes a ticket with its link and description."
+          "@type": "Question",
+          "name": "Which Azure Boards process templates are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All three built-in templates — Agile (Story Points), Scrum (Effort) and CMMI (Size) — plus custom inherited processes that use any of those three scheduling fields."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Vote and reveal",
-          "text": "Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Save the estimate",
-          "text": "After the reveal, save the agreed card to Story Points, Effort or Size, whichever the work item has with one click, or save all estimates of the session at once."
+          "@type": "Question",
+          "name": "Can we run this inside Microsoft Teams during refinement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can add Open Planning Poker as a Microsoft Teams meeting tab so everyone votes in the side panel or stage while the host saves estimates back to Azure Boards."
+          }
         }
       ]
     }
@@ -121,36 +109,65 @@
             <li aria-current="page">Planning poker for Azure DevOps</li>
           </ol>
         </nav>
-        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker for Azure DevOps</h1>
-        <p class="mt-5 text-lg leading-relaxed">Estimate your Azure DevOps backlog together. Import the issues, vote with hidden cards, reveal at once and write the agreed estimate back to Azure DevOps in one click.</p>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker for Azure DevOps Boards</h1>
+        <p class="mt-5 text-lg leading-relaxed">Estimate Azure Boards work items without installing heavy marketplace extensions or requiring accounts for every participant. Import by iteration path or WIQL, reveal cards together and write estimates back to your process template&#x27;s native field.</p>
 
         <div class="guide mt-10">
-<h2>How to run planning poker with Azure DevOps</h2>
+<h2>How Azure DevOps Boards integration works</h2>
 <ol>
-  <li><strong>Connect Azure DevOps</strong>: The host connects Azure DevOps once from the import dialog. Players never need an account.</li>
-  <li><strong>Import the issues</strong>: Choose issues from a project, by iteration path or a WIQL query. Each issue becomes a ticket with its link and description.</li>
-  <li><strong>Vote and reveal</strong>: Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters.</li>
-  <li><strong>Save the estimate</strong>: After the reveal, save the agreed card to Story Points, Effort or Size, whichever the work item has with one click, or save all estimates of the session at once.</li>
+  <li><strong>Sign in with Microsoft Entra ID:</strong> Open <strong>Import → From Azure DevOps</strong>. The host connects once using delegated Azure DevOps OAuth (<code>user_impersonation</code>); Open Planning Poker automatically discovers the organizations and projects you belong to.</li>
+  <li><strong>Filter by Iteration Path or WIQL:</strong> Choose an <code>Organization / Project</code> and import open backlog items, narrow to a sprint iteration path, or paste a full WIQL query. HTML descriptions are converted cleanly into readable text.</li>
+  <li><strong>Vote with hidden cards:</strong> Teammates join via a browser link (or directly inside a <a class="link" href="/integrations/">Microsoft Teams meeting tab</a>) and pick cards in secret.</li>
+  <li><strong>Save back via JSON Patch:</strong> Agreed numeric estimates are written directly to Azure DevOps REST API v7.1 on single work items or across the whole session.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room after the reveal, with the votes and the agreed estimate" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Sort a long backlog first</h2>
-<p>With many issues, start with the sorting board: players drag issues onto card columns in silence, and only the ones they disagree on get a full vote. All estimates are then saved to Azure DevOps together.</p>
-<h2>What is stored</h2>
-<p>The connection token is stored encrypted on the server and never reaches the browser. Disconnecting deletes it. Read the <a class="link" href="/privacy/">privacy policy</a> for details.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room estimating Azure DevOps work items" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Works with Agile, Scrum and CMMI process templates</h2>
+<p>Different Azure Boards process templates name their estimation fields differently. Before saving, Open Planning Poker inspects the work item type's schema and writes to whichever standard scheduling field exists:</p>
+<ul>
+  <li><strong>Agile process:</strong> <code>Microsoft.VSTS.Scheduling.StoryPoints</code> (Story Points on User Stories and Bugs).</li>
+  <li><strong>Scrum process:</strong> <code>Microsoft.VSTS.Scheduling.Effort</code> (Effort on Product Backlog Items and Bugs).</li>
+  <li><strong>CMMI process:</strong> <code>Microsoft.VSTS.Scheduling.Size</code> (Size on Requirements).</li>
+</ul>
+
+<h2>Three ways to filter work items (Iteration Path &amp; WIQL)</h2>
+<ul>
+  <li><strong>Leave the filter empty:</strong> Imports open <code>User Story</code>, <code>Product Backlog Item</code>, <code>Requirement</code> and <code>Bug</code> items not in <code>Done</code>, <code>Closed</code> or <code>Removed</code>, newest changes first.</li>
+  <li><strong>Enter an Iteration Path:</strong> Type e.g. <code>MyProject\Sprint 14</code> to load open items under that iteration ordered by <code>BacklogPriority</code>.</li>
+  <li><strong>Run a custom WIQL query:</strong> Start the filter with <code>SELECT</code> to execute any Work Item Query Language statement (up to 200 items):</li>
+</ul>
+<pre class="overflow-x-auto rounded-lg bg-gray-100 p-3 text-sm dark:bg-gray-800"><code>SELECT [System.Id]
+FROM WorkItems
+WHERE [System.TeamProject] = @project
+  AND [System.WorkItemType] IN (&#x27;User Story&#x27;, &#x27;Product Backlog Item&#x27;, &#x27;Bug&#x27;)
+  AND [System.State] IN (&#x27;New&#x27;, &#x27;Active&#x27;, &#x27;Approved&#x27;)
+  AND [Microsoft.VSTS.Scheduling.StoryPoints] = &#x27;&#x27;
+ORDER BY [Microsoft.VSTS.Common.BacklogPriority] ASC</code></pre>
+
+<h2>Pair Azure Boards with Microsoft Teams</h2>
+<p>Organizations using Azure DevOps almost always run meetings in Microsoft Teams. Add Open Planning Poker as a tab inside your Teams sprint planning call, import the iteration's work items, or sort a big backlog first with <a class="link" href="/magic-estimation/">magic estimation</a>.</p>
+
+<h2>Security and privacy</h2>
+<p>OAuth tokens are encrypted on the server with ASP.NET Core Data Protection and never sent to the browser. Disconnecting deletes them immediately, or you can <a class="link" href="/self-hosted-planning-poker/">self-host with Docker</a> using your own Entra ID app registration. See the <a class="link" href="/privacy/">privacy policy</a>.</p>
 <h2 id="faq">Questions</h2>
-<h3>Is the Azure DevOps integration free?</h3>
-<p>Yes. Every integration of Open Planning Poker is free, including import and saving estimates back.</p>
-<h3>Do players need a Azure DevOps account?</h3>
-<p>No. Only the host connects Azure DevOps; players join the room with a link.</p>
-<p class="mt-10 text-sm">Last updated: <time datetime="2026-11-21">2026-11-21</time></p>
+<h3>Is Azure DevOps Boards integration free?</h3>
+<p>Yes. Importing work items via Iteration Path or WIQL and saving Story Points, Effort or Size back to Azure Boards is completely free without per-user fees.</p>
+<h3>Do all players need Azure DevOps Stakeholder or Basic licenses?</h3>
+<p>No. Only the host connects Azure DevOps. Everyone else votes in the planning poker room via a link without signing in.</p>
+<h3>Which Azure Boards process templates are supported?</h3>
+<p>All three built-in templates — Agile (Story Points), Scrum (Effort) and CMMI (Size) — plus custom inherited processes that use any of those three scheduling fields.</p>
+<h3>Can we run this inside Microsoft Teams during refinement?</h3>
+<p>Yes. You can add Open Planning Poker as a Microsoft Teams meeting tab so everyone votes in the side panel or stage while the host saves estimates back to Azure Boards.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
           <li><a href="/planning-poker-for-jira/" class="link">Planning poker for Jira</a></li>
-          <li><a href="/magic-estimation/" class="link">Magic estimation</a></li>
+          <li><a href="/planning-poker-for-github/" class="link">Planning poker for GitHub</a></li>
           <li><a href="/sprint-planning-tool/" class="link">Sprint planning</a></li>
+          <li><a href="/planning-poker-tools-compared/" class="link">Tools compared</a></li>
           </ul>
         </aside>
       </article>

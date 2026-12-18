@@ -3,58 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Šta je planning poker? Pravila, primer i zašto funkcioniše | Open Planning Poker</title>
-    <meta name="description" content="Planning poker je način na koji agilni tim zajedno procenjuje posao: svako u tajnosti bira kartu, karte se otkrivaju u isto vreme, a oni sa najvišom i najnižom kartom objašnjavaju. Pravila, primer runde i česte greške.">
+    <title>Šta je planning poker? Pravila i primer | Open Planning Poker</title>
+    <meta name="description" content="Saznaj šta je planning poker, kako izgleda jedna runda kroz primer, zašto tajno glasanje sprečava sidrenje i koje su česte greške.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/sr/what-is-planning-poker/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://openplanningpoker.com/sr/what-is-planning-poker/">
     <meta property="og:locale" content="sr_RS">
     <meta property="og:title" content="Šta je planning poker? Pravila, primer i zašto funkcioniše">
-    <meta property="og:description" content="Planning poker je način na koji agilni tim zajedno procenjuje posao: svako u tajnosti bira kartu, karte se otkrivaju u isto vreme, a oni sa najvišom i najnižom kartom objašnjavaju. Pravila, primer runde i česte greške.">
+    <meta property="og:description" content="Saznaj šta je planning poker, kako izgleda jedna runda kroz primer, zašto tajno glasanje sprečava sidrenje i koje su česte greške.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Šta je planning poker? Pravila, primer i zašto funkcioniše">
-    <meta name="twitter:description" content="Planning poker je način na koji agilni tim zajedno procenjuje posao: svako u tajnosti bira kartu, karte se otkrivaju u isto vreme, a oni sa najvišom i najnižom kartom objašnjavaju.">
+    <meta name="twitter:description" content="Saznaj šta je planning poker, kako izgleda jedna runda kroz primer, zašto tajno glasanje sprečava sidrenje i koje su česte greške.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Početna", "item": "https://openplanningpoker.com/sr/" },
-            { "@type": "ListItem", "position": 2, "name": "Šta je planning poker", "item": "https://openplanningpoker.com/sr/what-is-planning-poker/" }
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Početna",
+          "item": "https://openplanningpoker.com/sr/"
         },
         {
-          "@type": "Article",
-          "headline": "Šta je planning poker?",
-          "description": "Planning poker je način na koji agilni tim zajedno procenjuje posao: svako u tajnosti bira kartu, karte se otkrivaju u isto vreme, a oni sa najvišom i najnižom kartom objašnjavaju. Pravila, primer runde i česte greške.",
-          "url": "https://openplanningpoker.com/sr/what-is-planning-poker/",
-          "datePublished": "2026-11-13",
-          "dateModified": "2026-11-13",
-          "inLanguage": "sr-Latn",
-          "image": "https://openplanningpoker.com/images/og-card.png",
-          "author": { "@type": "Organization", "name": "Open Planning Poker", "url": "https://openplanningpoker.com" },
-          "publisher": { "@id": "https://openplanningpoker.com/#org" }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Šta je planning poker",
+          "item": "https://openplanningpoker.com/sr/what-is-planning-poker/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Šta je planning poker?",
+      "description": "Saznaj šta je planning poker, kako izgleda jedna runda kroz primer, zašto tajno glasanje sprečava sidrenje i koje su česte greške.",
+      "url": "https://openplanningpoker.com/sr/what-is-planning-poker/",
+      "datePublished": "2026-11-13",
+      "dateModified": "2026-11-13",
+      "inLanguage": "sr-Latn",
+      "image": "https://openplanningpoker.com/images/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Open Planning Poker",
+        "url": "https://openplanningpoker.com"
+      },
+      "publisher": {
+        "@id": "https://openplanningpoker.com/#org"
+      },
+      "@id": "https://openplanningpoker.com/sr/what-is-planning-poker/#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://openplanningpoker.com/sr/what-is-planning-poker/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ko je izmislio planning poker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "James Grenning je opisao planning poker 2002. godine. Mike Cohn ga je proslavio u knjizi Agile Estimating and Planning iz 2005."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Ko je izmislio planning poker?", "acceptedAnswer": { "@type": "Answer", "text": "James Grenning je opisao planning poker 2002. godine. Mike Cohn ga je proslavio u knjizi Agile Estimating and Planning iz 2005." } },
-            { "@type": "Question", "name": "Da li je planning poker samo za Scrum?", "acceptedAnswer": { "@type": "Answer", "text": "Ne. Može da ga koristi svaki tim koji procenjuje posao: Scrum timovi, Kanban timovi koji procenjuju backlog ili projektni tim koji planira izdanje." } },
-            { "@type": "Question", "name": "Šta znače brojevi?", "acceptedAnswer": { "@type": "Answer", "text": "To su relativne veličine, najčešće story pointovi. Petica je otprilike dvostruko više posla od dvojke ili trojke. To nisu sati." } },
-            { "@type": "Question", "name": "Koliko traje jedna runda?", "acceptedAnswer": { "@type": "Answer", "text": "Obično od jednog do tri minuta po stavci. Ako diskusija traje mnogo duže, stavka je verovatno prevelika ili nejasna i treba je prvo podeliti ili istražiti." } }
-          ]
+          "@type": "Question",
+          "name": "Da li je planning poker samo za Scrum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Može da ga koristi svaki tim koji procenjuje posao: Scrum timovi, Kanban timovi koji procenjuju backlog ili projektni tim koji planira izdanje."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Šta znače brojevi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To su relativne veličine, najčešće story pointovi. Petica je otprilike dvostruko više posla od dvojke ili trojke. To nisu sati."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Koliko traje jedna runda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Obično od jednog do tri minuta po stavci. Ako diskusija traje mnogo duže, stavka je verovatno prevelika ili nejasna i treba je prvo podeliti ili istražiti."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 </head>
 <body class="bg-white text-gray-600 font-sans antialiased dark:bg-gray-900 dark:text-gray-400">
@@ -116,6 +165,7 @@
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-guides">
           <h2 id="more-guides" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Još vodiča</h2>
           <ul class="mt-3 space-y-2">
+          <li><a href="/sr/story-points-vs-hours/" class="link">Story poeni vs sati</a></li>
           <li><a href="/how-to-run-planning-poker/" class="link">Kako voditi sesiju</a></li>
           <li><a href="/planning-poker-cards/" class="link">Karte i skale</a></li>
           <li><a href="/self-hosted-planning-poker/" class="link">Self-hosting</a></li>

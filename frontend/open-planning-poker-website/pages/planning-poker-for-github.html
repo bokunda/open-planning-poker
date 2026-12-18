@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planning poker for GitHub | Open Planning Poker</title>
-    <meta name="description" content="Free planning poker for GitHub: import issues, vote in secret with your team and save the agreed estimate back to GitHub. Open source, no sign-up for players.">
+    <title>Free Planning Poker for GitHub Issues | Open Planning Poker</title>
+    <meta name="description" content="Free planning poker for GitHub Issues: filter open issues by repository and labels, estimate in secret and save estimate: N labels back automatically.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/planning-poker-for-github/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/planning-poker-for-github/">
-    <meta property="og:title" content="Planning poker for GitHub">
-    <meta property="og:description" content="Free planning poker for GitHub: import issues, vote in secret with your team and save the agreed estimate back to GitHub. Open source, no sign-up for players.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Planning poker for GitHub Issues">
+    <meta property="og:description" content="Free planning poker for GitHub Issues: filter open issues by repository and labels, estimate in secret and save estimate: N labels back automatically.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Planning poker for GitHub Issues">
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Planning poker for GitHub">
-    <meta name="twitter:description" content="Free planning poker for GitHub: import issues, vote in secret with your team and save the agreed estimate back to GitHub. Open source, no sign-up for players.">
+    <meta name="twitter:title" content="Planning poker for GitHub Issues">
+    <meta name="twitter:description" content="Free planning poker for GitHub Issues: filter open issues by repository and labels, estimate in secret and save estimate: N labels back automatically.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
+    <meta name="twitter:image:alt" content="Planning poker for GitHub Issues">
     <!-- SITE_HEAD -->
     <script type="application/ld+json">
 {
@@ -43,10 +46,11 @@
     },
     {
       "@type": "WebPage",
-      "name": "Planning poker for GitHub",
-      "description": "Free planning poker for GitHub: import issues, vote in secret with your team and save the agreed estimate back to GitHub. Open source, no sign-up for players.",
+      "@id": "https://openplanningpoker.com/planning-poker-for-github/#page",
+      "name": "Planning poker for GitHub Issues",
+      "description": "Free planning poker for GitHub Issues: filter open issues by repository and labels, estimate in secret and save estimate: N labels back automatically.",
       "url": "https://openplanningpoker.com/planning-poker-for-github/",
-      "dateModified": "2026-11-21",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -57,51 +61,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is the GitHub integration free?",
+          "name": "Is GitHub Issues integration free for private repositories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Every integration of Open Planning Poker is free, including import and saving estimates back."
+            "text": "Yes. Both public and private GitHub repositories are supported for free with no limits on contributors, rooms or saved estimates."
           }
         },
         {
           "@type": "Question",
-          "name": "Do players need a GitHub account?",
+          "name": "Do all voters need GitHub write access?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Only the host connects GitHub; players join the room with a link."
+            "text": "No. Only the host connects GitHub to import issues and write labels back. Everyone else joins the poker room via a link."
           }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to run planning poker with GitHub",
-      "inLanguage": "en",
-      "totalTime": "PT10M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Connect GitHub",
-          "text": "The host connects GitHub once from the import dialog. Players never need an account."
         },
         {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Import the issues",
-          "text": "Choose issues from a repository, filtered by labels. Each issue becomes a ticket with its link and description."
+          "@type": "Question",
+          "name": "Does importing a repository also pull open Pull Requests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. GitHub's REST API returns PRs in the issues endpoint, so Open Planning Poker filters out every item with a pull_request property automatically."
+          }
         },
         {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Vote and reveal",
-          "text": "Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Save the estimate",
-          "text": "After the reveal, save the agreed card to an \"estimate: N\" label with one click, or save all estimates of the session at once."
+          "@type": "Question",
+          "name": "Can we save T-shirt size estimates like S, M, L to GitHub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Because estimates are stored as 'estimate: <card>' labels, both numeric Fibonacci values and T-shirt sizes save directly to GitHub Issues."
+          }
         }
       ]
     }
@@ -121,36 +109,51 @@
             <li aria-current="page">Planning poker for GitHub</li>
           </ol>
         </nav>
-        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker for GitHub</h1>
-        <p class="mt-5 text-lg leading-relaxed">Estimate your GitHub backlog together. Import the issues, vote with hidden cards, reveal at once and write the agreed estimate back to GitHub in one click.</p>
+        <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker for GitHub Issues</h1>
+        <p class="mt-5 text-lg leading-relaxed">Estimate GitHub Issues directly with your engineering team. Import open issues from any repository, filter by labels, vote with hidden cards and write the agreed estimate back as a clean GitHub label.</p>
 
         <div class="guide mt-10">
-<h2>How to run planning poker with GitHub</h2>
+<h2>How GitHub Issues estimation works</h2>
 <ol>
-  <li><strong>Connect GitHub</strong>: The host connects GitHub once from the import dialog. Players never need an account.</li>
-  <li><strong>Import the issues</strong>: Choose issues from a repository, filtered by labels. Each issue becomes a ticket with its link and description.</li>
-  <li><strong>Vote and reveal</strong>: Everyone picks a card in secret. The host reveals, and the room shows the spread, the average and the notes of the lowest and highest voters.</li>
-  <li><strong>Save the estimate</strong>: After the reveal, save the agreed card to an "estimate: N" label with one click, or save all estimates of the session at once.</li>
+  <li><strong>Authorize GitHub once:</strong> Open <strong>Import → From GitHub</strong>. The host signs in via GitHub OAuth (<code>repo</code> scope so private repositories work when needed); voters never need to connect GitHub.</li>
+  <li><strong>Pick a repository and optional labels:</strong> Repositories with Issues enabled appear sorted by recent activity. Filter open issues with comma-separated labels such as <code>sprint-14, backend</code>. Pull requests are automatically excluded.</li>
+  <li><strong>Vote in secret and reveal together:</strong> Every issue becomes a ticket with its Markdown body, <code>repo#number</code> key and clickable GitHub link.</li>
+  <li><strong>Save back as an <code>estimate: N</code> label:</strong> Clicking <strong>Save</strong> applies <code>estimate: 5</code> (or <code>estimate: M</code> for T-shirt decks) to the issue and removes any previous <code>estimate: …</code> label automatically.</li>
 </ol>
-<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room after the reveal, with the votes and the agreed estimate" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
-<h2>Sort a long backlog first</h2>
-<p>With many issues, start with the sorting board: players drag issues onto card columns in silence, and only the ones they disagree on get a full vote. All estimates are then saved to GitHub together.</p>
-<h2>What is stored</h2>
-<p>The connection token is stored encrypted on the server and never reaches the browser. Disconnecting deletes it. Read the <a class="link" href="/privacy/">privacy policy</a> for details.</p>
+<figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room estimating GitHub Issues with hidden votes and label sync" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
+
+<h2>Why <code>estimate: N</code> labels work so well on GitHub</h2>
+<p>GitHub Issues do not have a universal built-in story-point column across all repositories, whereas labels work everywhere — in issue lists, search filters (<code>label:"estimate: 5"</code>), GitHub Projects workflows and the REST/GraphQL APIs:</p>
+<ul>
+  <li><strong>Works with every deck scale:</strong> Numeric Fibonacci cards (<code>estimate: 3</code>, <code>estimate: 8</code>) and T-shirt sizes (<code>estimate: S</code>, <code>estimate: XL</code>) both save cleanly.</li>
+  <li><strong>No duplicate estimate labels:</strong> Re-estimating an issue from <code>estimate: 8</code> to <code>estimate: 5</code> removes the old <code>estimate:</code> label first, keeping repository labels tidy.</li>
+  <li><strong>Reads existing estimates on import:</strong> If an issue already carries an <code>estimate: 3</code> label, Open Planning Poker parses that value when previewing and importing.</li>
+</ul>
+
+<h2>Size a long GitHub backlog in minutes</h2>
+<p>Before a milestone or open-source roadmap push, import up to 100 open issues and switch to <a class="link" href="/magic-estimation/">magic estimation</a>: contributors drag issues onto card columns in silence, discuss only the tickets that bounce between columns, and write all <code>estimate: N</code> labels back to GitHub in one batch.</p>
+
+<h2>Security and data privacy</h2>
+<p>The host's GitHub OAuth token is stored encrypted on the server and never sent to the browser. Disconnecting deletes the token immediately. Because Open Planning Poker is GPL-3.0 open source, you can also <a class="link" href="/self-hosted-planning-poker/">self-host the entire stack</a> with your own GitHub OAuth App. See the <a class="link" href="/privacy/">privacy policy</a>.</p>
 <h2 id="faq">Questions</h2>
-<h3>Is the GitHub integration free?</h3>
-<p>Yes. Every integration of Open Planning Poker is free, including import and saving estimates back.</p>
-<h3>Do players need a GitHub account?</h3>
-<p>No. Only the host connects GitHub; players join the room with a link.</p>
-<p class="mt-10 text-sm">Last updated: <time datetime="2026-11-21">2026-11-21</time></p>
+<h3>Is GitHub Issues integration free for private repositories?</h3>
+<p>Yes. Both public and private GitHub repositories are supported for free with no limits on contributors, rooms or saved estimates.</p>
+<h3>Do all voters need GitHub write access?</h3>
+<p>No. Only the host connects GitHub to import issues and write labels back. Everyone else joins the poker room via a link.</p>
+<h3>Does importing a repository also pull open Pull Requests?</h3>
+<p>No. GitHub&#x27;s REST API returns PRs in the issues endpoint, so Open Planning Poker filters out every item with a pull_request property automatically.</p>
+<h3>Can we save T-shirt size estimates like S, M, L to GitHub?</h3>
+<p>Yes. Because estimates are stored as &#x27;estimate: &lt;card&gt;&#x27; labels, both numeric Fibonacci values and T-shirt sizes save directly to GitHub Issues.</p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
           <h2 id="more-pages" class="font-display text-lg font-extrabold text-gray-900 dark:text-white">Related pages</h2>
           <ul class="mt-3 space-y-2">
           <li><a href="/planning-poker-for-linear/" class="link">Planning poker for Linear</a></li>
-          <li><a href="/magic-estimation/" class="link">Magic estimation</a></li>
-          <li><a href="/remote-planning-poker/" class="link">Remote teams</a></li>
+          <li><a href="/planning-poker-for-azure-devops/" class="link">Planning poker for Azure DevOps</a></li>
+          <li><a href="/public-api/" class="link">Public API</a></li>
+          <li><a href="/agile-backlog-refinement/" class="link">Backlog refinement</a></li>
           </ul>
         </aside>
       </article>
