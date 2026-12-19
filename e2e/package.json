@@ -8,9 +8,9 @@
     "lighthouse": "lhci autorun --config=lighthouserc.cjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@lhci/cli": "0.18.0",
-    "@playwright/test": "1.65.0",
-    "@types/node": "22.15.0"
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5"
   }
 }
