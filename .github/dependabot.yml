@@ -10,6 +10,9 @@ updates:
       # Angular pins the TypeScript range it supports; move TypeScript with the Angular upgrade.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # @types/node follows the Node.js runtime (Node 24 LTS in the Docker image and CI).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       angular:
         patterns: ["@angular/*", "@angular-devkit/*", "zone.js"]

@@ -86,7 +86,7 @@ Open Planning Poker is a free, open-source agile estimation tool for Scrum teams
 - `gateway.far` must be recomposed after schema changes (use `backend/open-planning-poker-graphql-gateway/compose-gateway.sh` or `regenerate-gateway.sh`)
 - Fusion Gateway HTTPS port removed in local override (no dev cert in Docker)
 - CORS only localhost in appsettings (CI/CD overwrites)
-- Node 22-alpine for both Docker stages
+- Node 24-alpine for both Docker stages
 - Apollo client uses `--legacy-peer-deps` due to version conflicts
 - App container runs Node.js SSR server on port 4000 (not nginx on 80)
 - All components are standalone (NgModules removed in 1.2.0)

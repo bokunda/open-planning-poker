@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build-stage
+FROM node:24-alpine AS build-stage
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . .
 
 RUN npm run build
 
-FROM node:22-alpine AS production-stage
+FROM node:24-alpine AS production-stage
 
 WORKDIR /app
 
