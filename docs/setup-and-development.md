@@ -154,7 +154,7 @@ Test types:
 ```bash
 cd frontend/open-planning-poker-web-app
 node scripts/check-i18n.mjs   # en, sr and de have the same keys; templates use only existing keys
-npm test
+npm test                      # unit tests with Vitest (add -- --watch=false for a single run)
 ```
 
 Texts live in `src/app/i18n/en.ts`, `sr.ts` and `de.ts`. Add a key to all three; templates use
