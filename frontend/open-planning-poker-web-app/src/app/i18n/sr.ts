@@ -206,9 +206,11 @@ const translation = {
     voteAgain: "Glasaj ponovo",
   },
   footer: {
+    bitcraftaUrl: "https://bitcrafta.com/sr/projekti/open-planning-poker/",
     dark: "Tamna",
     light: "Svetla",
     logoAlt: "Open Planning Poker logo",
+    poweredBy: "Razvija",
     rights: "Sva prava zadržana.",
     tagline: "Besplatno i otvorenog koda — za agilne timove",
   },

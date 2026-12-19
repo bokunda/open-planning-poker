@@ -206,9 +206,11 @@ const translation = {
     voteAgain: "Noch einmal abstimmen",
   },
   footer: {
+    bitcraftaUrl: "https://bitcrafta.com/projects/open-planning-poker/",
     dark: "Dunkel",
     light: "Hell",
     logoAlt: "Open-Planning-Poker-Logo",
+    poweredBy: "Entwickelt von",
     rights: "Alle Rechte vorbehalten.",
     tagline: "Kostenlos & Open Source — für agile Teams",
   },

@@ -104,6 +104,11 @@ function finishPage(html, lang, page) {
       .replace(/href="\/((?:[a-z0-9-]+\/)+)"/g, (match, target) => (PAGES.includes(target) ? `href="${l.path}${target}"` : match));
   }
 
+  // "Powered by Bitcrafta" links to Bitcrafta's case study, which has a Serbian page; German readers get the English one.
+  if (lang === 'sr') {
+    html = html.replaceAll('https://bitcrafta.com/projects/open-planning-poker/', 'https://bitcrafta.com/sr/projekti/open-planning-poker/');
+  }
+
   // Language switcher: <a href="…" hreflang="sr-Latn" …> goes to this page in that language.
   html = html.replace(/href="[^"]*"( hreflang="(en|sr-Latn|de)")/g, (_, attr, htmlLang) => {
     const code = Object.keys(LANGUAGES).find(c => LANGUAGES[c].htmlLang === htmlLang);
