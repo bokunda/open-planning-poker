@@ -110,6 +110,18 @@
   }
 }
 
+@utility powered-by {
+  /* "Powered by Bitcrafta": the agency that builds Open Planning Poker, in its own coral wordmark. */
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-wide uppercase text-gray-500 dark:text-gray-400
+      transition-colors hover:text-gray-900 dark:hover:text-white;
+  & img {
+    @apply h-4 w-auto transition-opacity opacity-90;
+  }
+  &:hover img {
+    @apply opacity-100;
+  }
+}
+
 @utility star-count {
   @apply pl-1.5 ml-0.5 border-l border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-300;
 }
