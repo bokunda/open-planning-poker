@@ -9,6 +9,6 @@ describe('comparisonCsv', () => {
     const lines = csv.trim().split('\n');
     expect(lines.length).toBe(3);
     expect(lines[1]).toBe('"Payments, EU",3,0.57,0.3,21,13 21 29');
-    expect(lines[2].startsWith(`"'=HYPERLINK`)).toBeTrue();
+    expect(lines[2].startsWith(`"'=HYPERLINK`)).toBe(true);
   });
 });
