@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planning Poker za Microsoft Teams | Open Planning Poker</title>
-    <meta name="description" content="Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva bez registracije.">
+    <meta name="description" content="Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva, u temi vašeg Teams-a, bez registracije.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/sr/planning-poker-for-microsoft-teams/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/sr/planning-poker-for-microsoft-teams/">
     <meta property="og:locale" content="sr_RS">
     <meta property="og:title" content="Planning poker za Microsoft Teams">
-    <meta property="og:description" content="Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva bez registracije.">
+    <meta property="og:description" content="Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva, u temi vašeg Teams-a, bez registracije.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning poker za Microsoft Teams">
-    <meta name="twitter:description" content="Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva bez registracije.">
+    <meta name="twitter:description" content="Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva, u temi vašeg Teams-a, bez registracije.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta name="twitter:image:alt" content="Planning poker za Microsoft Teams">
     <!-- SITE_HEAD -->
@@ -48,9 +48,9 @@
       "@type": "WebPage",
       "@id": "https://openplanningpoker.com/sr/planning-poker-for-microsoft-teams/#page",
       "name": "Planning poker za Microsoft Teams",
-      "description": "Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva bez registracije.",
+      "description": "Dodaj besplatan planning poker kao tab u Microsoft Teams sastanke, kanale i chatove. Glasajte u bočnom panelu poziva, u temi vašeg Teams-a, bez registracije.",
       "url": "https://openplanningpoker.com/sr/planning-poker-for-microsoft-teams/",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "inLanguage": "sr-Latn",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -72,7 +72,7 @@
           "name": "Da li IT administrator mora da odobri Microsoft Graph ili bot dozvole?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ne. Aplikacija je čist web tab bez bota, pa ne traži nikakve Graph API dozvole niti Azure resurse."
+            "text": "Ne. Aplikacija je web tab bez bota, pa ne traži registraciju bota niti Microsoft Graph dozvole. Samo deljenje na binu sastanka traži ID Entra aplikacije u sopstvenom paketu i dozvolu za prikaz sadržaja na bini."
           }
         },
         {
@@ -110,13 +110,14 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker za Microsoft Teams</h1>
-        <p class="mt-5 text-lg leading-relaxed">Zadržite ceo tim unutar Microsoft Teams poziva tokom planiranja sprinta i refinementa. Dodajte Open Planning Poker kao tab u sastanku: članovi glasaju direktno iz bočnog panela ili na glavnom ekranu poziva bez prebacivanja prozora.</p>
+        <p class="mt-5 text-lg leading-relaxed">Zadržite ceo tim unutar Microsoft Teams poziva tokom planiranja sprinta i refinementa. Dodajte Open Planning Poker kao tab u sastanku: članovi glasaju direktno iz bočnog panela bez prebacivanja prozora.</p>
 
         <div class="guide mt-10">
 <h2>Gde sve radi Microsoft Teams tab</h2>
 <p>Teams paket podržava sve površine za saradnju i automatski uklanja zaglavlje i futer sajta radi čistog prikaza u pozivu:</p>
 <ul>
-  <li><strong>Bočni panel i glavna bina sastanka (Side Panel &amp; Stage):</strong> Tajno glasanje u panelu pored videa ili zajednički prikaz stola prilikom otkrivanja karata.</li>
+  <li><strong>Bočni panel sastanka (Side Panel):</strong> Tajno glasanje u panelu pored videa. Tab prati temu Teams-a: svetlu, tamnu ili visoki kontrast.</li>
+  <li><strong>Glavna bina sastanka (Stage):</strong> Sa paketom napravljenim za tvoju organizaciju (vidi ispod), prezenteri i organizatori dobijaju dugme <em>Podeli na pozornicu</em> u bočnom panelu koje stavlja sto na glavnu binu sastanka.</li>
   <li><strong>Detalji i chat sastanka:</strong> Unapred zakači sobu na ponavljajući kalendarski poziv za refinement.</li>
   <li><strong>Tab u kanalu ili grupnom chatu:</strong> Zakači stalnu <a class="link" href="/sr/sprint-planning-tool/">timsku sobu</a> u Teams kanal svog tima za sprintove i retrospektive.</li>
 </ul>
@@ -129,6 +130,8 @@
   <li><strong>Otpremi jednom:</strong> Teams administrator otprema zip u <strong>Teams Admin Centru</strong> (<em>Teams apps → Manage apps → Upload new app</em>), ili ga otpremi samostalno ako organizacija dozvoljava prilagođene aplikacije.</li>
   <li><strong>Dodaj u sastanak ili kanal:</strong> Klikni <strong>+</strong>, izaberi <strong>Open Planning Poker</strong> i pokreni novu igru (postaješ host) ili nalepi link postojeće sobe.</li>
 </ol>
+<h3>Opciono: sto na glavnoj bini sastanka</h3>
+<p>Teams dozvoljava aplikaciji da deli sadržaj na binu sastanka samo kada njen paket deklariše delegiranu dozvolu <code>MeetingStage.Write.Chat</code> zajedno sa ID-jem Microsoft Entra aplikacije registrovane u tvojoj organizaciji, pa je javni paket nema. Administrator registruje aplikaciju (bez tajne i bez API dozvola), napravi paket komandom <code>TEAMS_ENTRA_APP_ID=&lt;client id&gt; sh integrations/teams/build-package.sh</code> i otpremi njega umesto javnog. Koraci su u <a class="link" href="https://github.com/bokunda/open-planning-poker/blob/main/docs/integrations.md#microsoft-teams">uputstvu za podešavanje</a>.</p>
 
 <h2>Prirodan par sa Azure DevOps i Jira alatima</h2>
 <p>Timovi na Microsoft 365 ekosistemu najčešće vode tikete u <a class="link" href="/sr/planning-poker-for-azure-devops/">Azure DevOps Boards-u</a> ili <a class="link" href="/sr/planning-poker-for-jira/">Jira Cloud-u</a>. Host uvozi stavke po putanji iteracije, WIQL ili JQL upitu, tim glasa uživo u Teams tabu, a poeni se čuvaju nazad jednim klikom.</p>
@@ -139,12 +142,12 @@
 <h3>Da li je Open Planning Poker za Microsoft Teams besplatan?</h3>
 <p>Da. Paket za Teams i aplikacija su 100% besplatni i otvorenog koda (GPL-3.0) bez limita na broj učesnika ili sastanaka.</p>
 <h3>Da li IT administrator mora da odobri Microsoft Graph ili bot dozvole?</h3>
-<p>Ne. Aplikacija je čist web tab bez bota, pa ne traži nikakve Graph API dozvole niti Azure resurse.</p>
+<p>Ne. Aplikacija je web tab bez bota, pa ne traži registraciju bota niti Microsoft Graph dozvole. Samo deljenje na binu sastanka traži ID Entra aplikacije u sopstvenom paketu i dozvolu za prikaz sadržaja na bini.</p>
 <h3>Mogu li eksterni gosti na Teams pozivu da glasaju?</h3>
 <p>Da — ili direktno u tabu ili otvaranjem običnog linka sobe iz chata sastanka u bilo kom browseru bez prijave.</p>
 <h3>Možemo li iz Teams taba da čuvamo procene u Azure DevOps i Jiru?</h3>
 <p>Da. Host direktno iz sobe uvozi tikete iz Azure DevOpsa, Jire, GitHuba ili Lineara i upisuje procene nazad.</p>
-<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-12-18">2026-12-18</time></p>
+<p class="mt-10 text-sm">Poslednja izmena: <time datetime="2026-12-20">2026-12-20</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">

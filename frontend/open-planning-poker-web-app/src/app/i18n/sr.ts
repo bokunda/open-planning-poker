@@ -893,6 +893,8 @@ const translation = {
     newGame: "Nova igra",
     notInTeams: "Ova stranica podešava Open Planning Poker tab u Microsoft Teams-u. Dodaj aplikaciju na sastanak, u kanal ili chat u Teams-u da bi je koristio.",
     saveFailed: "Igra nije napravljena. Pokušaj ponovo.",
+    shareFailed: "Igra nije podeljena na pozornicu. Pokušaj ponovo.",
+    shareToStage: "Podeli na pozornicu",
     title: "Open Planning Poker u Teams-u",
   },
   ticket: {

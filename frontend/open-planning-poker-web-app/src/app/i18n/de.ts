@@ -893,6 +893,8 @@ const translation = {
     newGame: "Neues Spiel",
     notInTeams: "Diese Seite richtet den Open-Planning-Poker-Tab in Microsoft Teams ein. Füge die App in Teams zu einem Meeting, Kanal oder Chat hinzu, um sie zu nutzen.",
     saveFailed: "Das Spiel konnte nicht erstellt werden. Versuch es noch einmal.",
+    shareFailed: "Das Spiel konnte nicht auf der Bühne geteilt werden. Versuch es noch einmal.",
+    shareToStage: "Auf der Bühne teilen",
     title: "Open Planning Poker in Teams",
   },
   ticket: {

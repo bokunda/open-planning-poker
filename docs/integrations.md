@@ -66,8 +66,19 @@ In a private channel, add the app first with `/invite @Open Planning Poker`.
 The Teams app (OPP-23) is a **tab**, without a bot: it needs no Azure resources and no secrets, and any
 organisation can add it. When someone adds the tab to a meeting, a channel or a chat, Teams opens
 `https://app.openplanningpoker.com/teams/config`. There they start a new game (they become the host) or paste the
-link of a game they already have. The tab then shows the game to everyone, in the side panel or on the meeting
-stage, without the site header and footer.
+link of a game they already have. The tab then shows the game to everyone, in a channel or chat tab or in the
+meeting side panel, without the site header and footer. Inside Teams the app loads the Teams JavaScript client
+(TeamsJS, from `res.cdn.office.net`) and follows the Teams theme: default is light, dark and high contrast are dark.
+The tab does not use single sign-on; people type a name as on the website.
+
+**Sharing to the meeting stage** needs more than the release package. Teams lets a tab share itself to the stage
+(the native share icon at the top of the side panel, and the app's own **Share to stage** button) only when the
+manifest declares the delegated resource-specific consent (RSC) permissions `MeetingStage.Write.Chat` and
+`ChannelMeetingStage.Write.Group`, and declaring RSC needs `webApplicationInfo.id`: the application (client) ID of a
+Microsoft Entra app registered **in the same organisation** as the uploaded custom app. One package cannot carry an ID
+for every organisation, so the release package has no RSC and no stage sharing. In the side panel the **Share to
+stage** button appears only when Teams reports, through `meeting.getAppContentStageSharingCapabilities`, that the
+user may share; outside the side panel and outside Teams it never appears.
 
 **For a Teams admin of any organisation:**
 
@@ -79,6 +90,25 @@ stage, without the site header and footer.
 
 Where the organisation allows custom apps, anyone can also upload the zip for themselves: **Apps → Manage your apps →
 Upload an app**.
+
+**To turn on sharing to the meeting stage (optional, admin):**
+
+1. In the [Microsoft Entra admin center](https://entra.microsoft.com/), go to **App registrations → New registration**
+   and register an app, for example "Open Planning Poker Teams", for accounts in this organisational directory only.
+   It needs no redirect URI, no secret and no API permissions; Teams only needs its ID.
+   Copy its **Application (client) ID**.
+2. Build your own package from a checkout of this repository:
+   `TEAMS_ENTRA_APP_ID=<client id> sh integrations/teams/build-package.sh`. The script adds `webApplicationInfo` and
+   the two RSC permissions to the manifest in the zip. `webApplicationInfo.resource` only matters for single sign-on,
+   which the tab does not use, but the schema asks for a value on a domain you control: it is
+   `https://app.openplanningpoker.com` unless you set `TEAMS_WEBAPP_RESOURCE` (for a self-hosted app, its own URL).
+3. Upload that zip instead of the release package. The manifest `id` is the same, so it replaces the release version.
+4. Whoever adds the app to a meeting, a chat or a team consents to the RSC permissions at install time; Teams shows
+   them on the app's details page and does not list them in Entra. Your RSC consent settings and app permission
+   policies can block that consent. The permissions only let the app show content on the stage of meetings in that
+   chat or team, and only presenters and organizers can share.
+
+Upload a new package after every release that raises the manifest `version`.
 
 **For this project:**
 
