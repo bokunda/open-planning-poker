@@ -67,7 +67,7 @@ public sealed class Game : Entity<Guid>
     }
 
     /// <summary>
-    /// SHA-256 of the one-time link that makes its opener the host, for games started from Slack or Teams
+    /// SHA-256 of the one-time link that makes its opener the host, for games started from Slack
     /// (OPP-22, OPP-23), which have no host until then. Null otherwise.
     /// </summary>
     public string? HostClaimHash { get; private set; }

@@ -26,6 +26,7 @@ internal sealed class ChatPostConfiguration : IEntityTypeConfiguration<ChatPost>
         builder.Property(item => item.WorkspaceId).IsRequired().HasMaxLength(64);
         builder.Property(item => item.ChannelId).IsRequired().HasMaxLength(512);
         builder.Property(item => item.MessageId).HasMaxLength(64);
-        builder.Property(item => item.ServiceUrl).HasMaxLength(512);
+        // Left over from the Teams bot that was never shipped: a shadow property keeps the column without a migration.
+        builder.Property<string?>("ServiceUrl").HasMaxLength(512);
     }
 }

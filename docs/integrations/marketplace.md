@@ -23,9 +23,15 @@ Before submitting, read the privacy policy and the terms once more. They describ
 2. **Basic Information**: icon (512×512, `integrations/store-assets/` once added), short and long description from
    the manifest (`integrations/slack/manifest.yml`), background colour `#6a3ae8`.
 3. Scopes: `commands`, `chat:write`, `chat:write.public`. These are the minimum: the app answers `/poker` and posts
-   the room and the results. It does not read messages.
+   the room and the results. It does not read messages. The manifest also subscribes to `app_uninstalled` and
+   `tokens_revoked` (they need no scope): on either, the workspace's bot token is deleted. Interactivity is on, so
+   the **Join** link button shows no warning, and `/poker help` explains the command.
+   Before submitting, deploy the Game Engine and then paste the current `integrations/slack/manifest.yml` in
+   **App Manifest** and **Save changes** (Slack verifies the events URL when it is saved). Do this again after every
+   change to the manifest.
 4. **Submit to the App Directory**: privacy policy, support page and terms (links above), a test workspace or the
-   steps for Slack's reviewers ("type `/poker Sprint 1` in any channel, open the room, vote, reveal").
+   steps for Slack's reviewers ("type `/poker help`, then `/poker Sprint 1` in any channel, open the room, vote,
+   reveal; uninstalling the app deletes its token").
 5. After approval, link the directory page from the integrations page and `docs/integrations.md`.
 
 ## Microsoft Teams Store (OPP-119)

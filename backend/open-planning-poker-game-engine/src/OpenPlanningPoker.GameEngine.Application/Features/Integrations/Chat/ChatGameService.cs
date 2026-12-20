@@ -110,6 +110,19 @@ public sealed class ChatGameService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
+    /// <summary>
+    /// Forgets the workspace's bot token after the app was uninstalled or its tokens were revoked. False when there
+    /// was nothing to remove.
+    /// </summary>
+    public async Task<bool> RemoveSlackInstallationAsync(string workspaceId, CancellationToken cancellationToken)
+    {
+        var installation = await chat.GetSlackInstallationAsync(workspaceId, cancellationToken);
+        if (installation is null) return false;
+        chat.RemoveSlackInstallation(installation);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     /// <summary>The workspace's bot token, or null when the app is not installed there.</summary>
     public async Task<string?> GetSlackBotTokenAsync(string workspaceId, CancellationToken cancellationToken)
     {

@@ -9,6 +9,8 @@ public sealed class ChatIntegrationRepository(OpenPlanningPokerGameEngineDbConte
 
     public void AddSlackInstallation(SlackInstallation installation) => dbContext.Set<SlackInstallation>().Add(installation);
 
+    public void RemoveSlackInstallation(SlackInstallation installation) => dbContext.Set<SlackInstallation>().Remove(installation);
+
     public Task<ChatPost?> GetPostAsync(Guid gameId, CancellationToken cancellationToken = default) =>
         dbContext.Set<ChatPost>().FirstOrDefaultAsync(item => item.GameId == gameId, cancellationToken);
 

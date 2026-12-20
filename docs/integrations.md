@@ -59,7 +59,22 @@ appears only when its secrets are set. The callback URL is `https://app.openplan
 
 In a channel, type `/poker Sprint 43`. Open Planning Poker posts the room with a **Join** button, and only the
 person who ran the command gets the **Open as host** link. After each reveal, the result is posted in the thread.
-In a private channel, add the app first with `/invite @Open Planning Poker`.
+In a private channel, add the app first with `/invite @Open Planning Poker`. `/poker help` shows these instructions
+only to the person who typed it and starts no game.
+
+Besides `/poker` (`/integrations/slack/commands`), the app has two more endpoints, both checked with the signing
+secret:
+
+- **Events** (`/integrations/slack/events`): answers Slack's URL check, and deletes the workspace's bot token when
+  the app is uninstalled (`app_uninstalled`) or its tokens are revoked (`tokens_revoked`). The workspace can install
+  the app again from the install link.
+- **Interactivity** (`/integrations/slack/interactions`): acknowledges a click on **Join** (a link button), so Slack
+  shows no warning next to it.
+
+**After changing the manifest**, open the app at [api.slack.com/apps](https://api.slack.com/apps) →
+**App Manifest**, paste the new [`manifest.yml`](../integrations/slack/manifest.yml) and **Save changes**. Slack
+sends a `url_verification` request to the events URL when it is saved, so deploy the Game Engine first. If Slack
+asks for new permissions, reinstall the app in the workspaces where it is installed.
 
 ## Microsoft Teams
 

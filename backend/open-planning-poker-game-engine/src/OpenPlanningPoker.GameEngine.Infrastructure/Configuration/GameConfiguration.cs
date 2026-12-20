@@ -17,7 +17,7 @@ internal sealed class GameConfiguration : IEntityTypeConfiguration<Game>
 
         builder.HasIndex(game => game.TeamId);
 
-        // One-time host link of games started from Slack or Teams (hex SHA-256).
+        // One-time host link of games started from Slack (hex SHA-256).
         builder.Property(game => game.HostClaimHash).HasMaxLength(64);
 
         // Public recap link (OPP-170): looked up by token, so it is unique and indexed.

@@ -18,7 +18,7 @@ features:
     - command: /poker
       url: https://ge.openplanningpoker.com/integrations/slack/commands
       description: Start a planning poker room
-      usage_hint: "[room name]"
+      usage_hint: "[room name] or help"
       should_escape: false
 oauth_config:
   redirect_urls:
@@ -29,6 +29,16 @@ oauth_config:
       - chat:write
       - chat:write.public
 settings:
+  event_subscriptions:
+    # Slack signs every event; on app_uninstalled and tokens_revoked the workspace's bot token is deleted.
+    request_url: https://ge.openplanningpoker.com/integrations/slack/events
+    bot_events:
+      - app_uninstalled
+      - tokens_revoked
+  interactivity:
+    # The Join button is a link; this endpoint only acknowledges the click so Slack shows no warning.
+    is_enabled: true
+    request_url: https://ge.openplanningpoker.com/integrations/slack/interactions
   org_deploy_enabled: false
   socket_mode_enabled: false
   token_rotation_enabled: false
