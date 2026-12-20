@@ -10,6 +10,47 @@ public interface IWebhookPoster
     Task<bool> PostAsync(string url, string text, CancellationToken cancellationToken);
 }
 
+/// <summary>The body sent to an incoming webhook, which depends on who receives it.</summary>
+public static class WebhookPayload
+{
+    /// <summary>
+    /// Microsoft Teams Workflows (Power Automate, which replaced the Office 365 connectors) take only an Adaptive
+    /// Card in <c>attachments</c>: they answer 202 to a plain <c>{ text }</c> body, and then the flow fails and
+    /// nothing reaches the channel. Slack and the old Office 365 connectors take <c>{ text }</c>.
+    /// </summary>
+    public static object For(string url, string text) => IsWorkflow(url) ? AdaptiveCard(text) : new { text };
+
+    public static bool IsWorkflow(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
+        var host = uri.Host.ToLowerInvariant();
+        return host.EndsWith(".logic.azure.com") || host.EndsWith(".powerplatform.com");
+    }
+
+    /// <summary>One text block per line: Teams joins single line breaks inside a text block.</summary>
+    private static object AdaptiveCard(string text) => new
+    {
+        type = "message",
+        attachments = new object[]
+        {
+            new
+            {
+                contentType = "application/vnd.microsoft.card.adaptive",
+                contentUrl = (string?)null,
+                content = new Dictionary<string, object>
+                {
+                    ["$schema"] = "http://adaptivecards.io/schemas/adaptive-card.json",
+                    ["type"] = "AdaptiveCard",
+                    ["version"] = "1.4",
+                    ["body"] = text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        .Select(line => new { type = "TextBlock", text = line, wrap = true })
+                        .ToArray(),
+                },
+            },
+        },
+    };
+}
+
 /// <summary>Cycle times of one card value (OPP-135). Days are from the first status change to the resolution.</summary>
 public sealed record CardAccuracy(string Value, int Count, double MedianDays, double MinDays, double MaxDays);
 
