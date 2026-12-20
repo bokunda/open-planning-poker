@@ -12,7 +12,7 @@ on:
         required: true
       REDIS_PASSWORD:
         required: true
-      # Integrations (OPP-10, OPP-22, OPP-23): each one is off while its secrets are empty.
+      # Integrations (OPP-10, OPP-22, OPP-130): each one is off while its secrets are empty.
       JIRA_CLIENT_ID:
         required: false
       JIRA_CLIENT_SECRET:
@@ -24,6 +24,18 @@ on:
       SLACK_CLIENT_SECRET:
         required: false
       SLACK_SIGNING_SECRET:
+        required: false
+      GH_TRACKER_CLIENT_ID:
+        required: false
+      GH_TRACKER_CLIENT_SECRET:
+        required: false
+      LINEAR_CLIENT_ID:
+        required: false
+      LINEAR_CLIENT_SECRET:
+        required: false
+      AZURE_DEVOPS_CLIENT_ID:
+        required: false
+      AZURE_DEVOPS_CLIENT_SECRET:
         required: false
 jobs:
   deploy-opp-game-engine:
