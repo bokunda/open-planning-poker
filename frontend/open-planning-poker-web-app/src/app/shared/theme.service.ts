@@ -29,15 +29,16 @@ export class ThemeService {
     this.apply(this._current.value === 'dark' ? 'light' : 'dark');
   }
 
-  set(mode: ThemeMode): void {
-    this.apply(mode);
+  /** `persist: false` follows a host's theme (the Teams tab) without changing the saved choice. */
+  set(mode: ThemeMode, persist = true): void {
+    this.apply(mode, persist);
   }
 
-  private apply(mode: ThemeMode): void {
+  private apply(mode: ThemeMode, persist = true): void {
     this._current.next(mode);
     if (this.isBrowser) {
       document.documentElement.classList.toggle('dark-theme', mode === 'dark');
-      localStorage.setItem(THEME_KEY, mode);
+      if (persist) localStorage.setItem(THEME_KEY, mode);
     }
   }
 }

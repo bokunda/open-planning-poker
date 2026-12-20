@@ -16,20 +16,9 @@ import { REGISTER_USER } from '../home/user/gql/registerUser.graphql';
 import { extractGameId } from '../home/game/join/extract-game-id';
 import { DECK_PRESETS, DEFAULT_DECK } from '../../shared/deck-presets';
 import { EMBED_TEAMS } from '../../shared/embed';
+import { TeamsSdk, connectTeams, followTeamsTheme } from '../../shared/teams-sdk';
+import { ThemeService } from '../../shared/theme.service';
 
-/** The part of the Teams JavaScript client this page uses. */
-interface TeamsSdk {
-  app: { initialize(): Promise<void> };
-  pages: {
-    config: {
-      setValidityState(valid: boolean): void;
-      registerOnSaveHandler(handler: (save: { notifySuccess(): void; notifyFailure(reason?: string): void }) => void): void;
-      setConfig(config: { entityId: string; contentUrl: string; websiteUrl: string; suggestedDisplayName: string }): Promise<void>;
-    };
-  };
-}
-
-const TEAMS_SDK_URL = 'https://res.cdn.office.net/teams-js/2.22.0/js/MicrosoftTeams.min.js';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
@@ -96,6 +85,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export class TeamsConfigComponent implements OnInit {
   private readonly apollo = inject(Apollo);
   private readonly i18n = inject(TranslocoService);
+  private readonly theme = inject(ThemeService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private teams?: TeamsSdk;
 
@@ -124,10 +114,10 @@ export class TeamsConfigComponent implements OnInit {
   }
 
   private async start(): Promise<void> {
-    const teams = await loadTeamsSdk();
-    // Outside Teams the SDK never answers.
-    await Promise.race([teams.app.initialize(), new Promise((_, reject) => setTimeout(() => reject(new Error('not in Teams')), 5000))]);
+    // Rejects outside Teams, where the SDK never answers.
+    const teams = await connectTeams();
     this.teams = teams;
+    followTeamsTheme(teams, mode => this.theme.set(mode, false)).catch(() => undefined);
     teams.pages.config.registerOnSaveHandler(save => {
       this.save().then(() => save.notifySuccess(), (err: Error) => {
         this.error = this.i18n.translate('teamsTab.saveFailed');
@@ -183,21 +173,4 @@ export class TeamsConfigComponent implements OnInit {
     if (!token) throw new Error('registerUser failed');
     localStorage.setItem('token', token);
   }
-}
-
-let sdk: Promise<TeamsSdk> | undefined;
-
-function loadTeamsSdk(): Promise<TeamsSdk> {
-  sdk ??= new Promise<TeamsSdk>((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = TEAMS_SDK_URL;
-    script.crossOrigin = 'anonymous';
-    script.onload = () => {
-      const teams = (window as unknown as { microsoftTeams?: TeamsSdk }).microsoftTeams;
-      teams ? resolve(teams) : reject(new Error('Teams SDK missing'));
-    };
-    script.onerror = () => reject(new Error('Teams SDK failed to load'));
-    document.head.appendChild(script);
-  });
-  return sdk;
 }

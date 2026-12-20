@@ -19,6 +19,9 @@
     <app-team class="center" [currentUserId]="userId"></app-team>
     }
     } @else {
+    @if (embedded && gameId) {
+    <app-teams-stage [gameId]="gameId"></app-teams-stage>
+    }
     <app-game class="center" style="width:100%" [currentUserId]="userId" [currentUserName]="username"></app-game>
     }
     @if (!embedded) {

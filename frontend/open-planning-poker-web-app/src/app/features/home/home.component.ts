@@ -16,6 +16,7 @@ import { RetroComponent } from './retro/retro.component';
 import { OrgComponent } from './org/org.component';
 import { TranslocoService } from '@jsverse/transloco';
 import { isEmbedded } from '../../shared/embed';
+import { TeamsStageComponent } from '../integrations/teams-stage.component';
 import { rememberRef } from '../../shared/site-ref';
 
 @Component({
@@ -24,7 +25,7 @@ import { rememberRef } from '../../shared/site-ref';
   styleUrl: './home.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [HeaderComponent, BreadcrumbComponent, GameComponent, TeamComponent, RetroComponent, OrgComponent, FooterComponent]
+  imports: [HeaderComponent, BreadcrumbComponent, GameComponent, TeamComponent, RetroComponent, OrgComponent, FooterComponent, TeamsStageComponent]
 })
 export class HomeComponent implements OnInit {
 
@@ -39,6 +40,8 @@ export class HomeComponent implements OnInit {
   isOrgView = false;
   /** Inside the Microsoft Teams tab: no site header, breadcrumb or footer (OPP-23). */
   embedded = false;
+  /** The game of /game/:id, for the Teams tab's "Share to stage". */
+  gameId: string | null = null;
 
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
@@ -72,6 +75,7 @@ export class HomeComponent implements OnInit {
       } else if (this.isTeamView) {
         this.updateTeamBreadcrumb(params.get('teamId'));
       } else {
+        this.gameId = params.get('id');
         this.updateBreadcrumb(params.get('id'), params.get('ticketId'));
       }
     });

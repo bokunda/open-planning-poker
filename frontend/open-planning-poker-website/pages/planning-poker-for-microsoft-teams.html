@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planning Poker for Microsoft Teams | Open Planning Poker</title>
-    <meta name="description" content="Add free planning poker as a native tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel or stage — no sign-up.">
+    <meta name="description" content="Add free planning poker as a tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel, in your Teams theme — no sign-up.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/planning-poker-for-microsoft-teams/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/planning-poker-for-microsoft-teams/">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Planning poker for Microsoft Teams">
-    <meta property="og:description" content="Add free planning poker as a native tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel or stage — no sign-up.">
+    <meta property="og:description" content="Add free planning poker as a tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel, in your Teams theme — no sign-up.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning poker for Microsoft Teams">
-    <meta name="twitter:description" content="Add free planning poker as a native tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel or stage — no sign-up.">
+    <meta name="twitter:description" content="Add free planning poker as a tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel, in your Teams theme — no sign-up.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta name="twitter:image:alt" content="Planning poker for Microsoft Teams">
     <!-- SITE_HEAD -->
@@ -48,9 +48,9 @@
       "@type": "WebPage",
       "@id": "https://openplanningpoker.com/planning-poker-for-microsoft-teams/#page",
       "name": "Planning poker for Microsoft Teams",
-      "description": "Add free planning poker as a native tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel or stage — no sign-up.",
+      "description": "Add free planning poker as a tab inside Microsoft Teams meetings, channels and chats. Vote in the meeting side panel, in your Teams theme — no sign-up.",
       "url": "https://openplanningpoker.com/planning-poker-for-microsoft-teams/",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -72,7 +72,7 @@
           "name": "Does it require Microsoft Graph or bot permissions from our IT admin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is a pure web tab without a bot, so it needs no Azure AD / Entra bot registration or Graph API consent."
+            "text": "No. It is a web tab without a bot, so it needs no bot registration and no Microsoft Graph consent. Only sharing to the meeting stage needs an Entra app ID in your own package and a permission to show content on the stage."
           }
         },
         {
@@ -110,13 +110,14 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning poker for Microsoft Teams</h1>
-        <p class="mt-5 text-lg leading-relaxed">Keep everyone inside your Microsoft Teams call during sprint planning and backlog refinement. Add Open Planning Poker as a meeting tab: teammates vote right from the side panel or shared meeting stage without juggling browser windows.</p>
+        <p class="mt-5 text-lg leading-relaxed">Keep everyone inside your Microsoft Teams call during sprint planning and backlog refinement. Add Open Planning Poker as a meeting tab: teammates vote right from the side panel without juggling browser windows.</p>
 
         <div class="guide mt-10">
 <h2>Where the Microsoft Teams tab works</h2>
 <p>The Teams package declares full configurable-tab support across every Teams collaboration surface, rendering in a clean embedded layout without website headers or footers:</p>
 <ul>
-  <li><strong>Meeting Side Panel &amp; Meeting Stage:</strong> Vote privately in the call sidebar or share the poker table onto the main meeting stage during reveals.</li>
+  <li><strong>Meeting Side Panel:</strong> Vote privately in the call sidebar. The tab follows your Teams theme: light, dark or high contrast.</li>
+  <li><strong>Meeting Stage:</strong> With a package built for your organisation (see below), presenters and organizers get a <em>Share to stage</em> button in the side panel that puts the poker table on the main meeting stage.</li>
   <li><strong>Meeting Chat &amp; Meeting Details tabs:</strong> Pre-configure the room on a recurring calendar invite before refinement starts.</li>
   <li><strong>Channel &amp; Group Chat tabs:</strong> Pin a persistent <a class="link" href="/sprint-planning-tool/">team room</a> to your squad's Teams channel for ongoing sprints and retrospectives.</li>
 </ul>
@@ -129,6 +130,8 @@
   <li><strong>Upload once:</strong> A Teams administrator uploads the zip in the <strong>Microsoft Teams Admin Center</strong> (<em>Teams apps → Manage apps → Upload new app</em>). If your org allows custom apps, any user can upload it directly via <em>Apps → Manage your apps → Upload an app</em>.</li>
   <li><strong>Add to a meeting or channel:</strong> Click <strong>+</strong>, select <strong>Open Planning Poker</strong>, and either start a brand-new game (you become host) or paste an existing room link.</li>
 </ol>
+<h3>Optional: share the table to the meeting stage</h3>
+<p>Teams lets an app share to the meeting stage only when its package declares the delegated permission <code>MeetingStage.Write.Chat</code> together with the ID of a Microsoft Entra app registered in your own organisation, so the public package leaves it out. An admin registers an app (no secret, no API permissions), builds the package with <code>TEAMS_ENTRA_APP_ID=&lt;client id&gt; sh integrations/teams/build-package.sh</code> and uploads that one instead. The <a class="link" href="https://github.com/bokunda/open-planning-poker/blob/main/docs/integrations.md#microsoft-teams">setup guide</a> has the steps.</p>
 
 <h2>Built for Azure DevOps and Jira teams on Microsoft 365</h2>
 <p>Most organizations running Microsoft Teams track work in <a class="link" href="/planning-poker-for-azure-devops/">Azure DevOps Boards</a> or <a class="link" href="/planning-poker-for-jira/">Jira Cloud</a>. The host imports work items by Iteration Path, WIQL or JQL, everyone votes live inside the Teams meeting tab, and agreed Story Points / Effort save back in one click.</p>
@@ -139,12 +142,12 @@
 <h3>Is Open Planning Poker free for Microsoft Teams?</h3>
 <p>Yes. The Teams tab package and hosted app are 100% free and open source (GPL-3.0) with no participant or meeting caps.</p>
 <h3>Does it require Microsoft Graph or bot permissions from our IT admin?</h3>
-<p>No. It is a pure web tab without a bot, so it needs no Azure AD / Entra bot registration or Graph API consent.</p>
+<p>No. It is a web tab without a bot, so it needs no bot registration and no Microsoft Graph consent. Only sharing to the meeting stage needs an Entra app ID in your own package and a permission to show content on the stage.</p>
 <h3>Can external guests on a Teams call vote in the tab?</h3>
 <p>Yes, or you can drop the room&#x27;s direct URL into the meeting chat so external guests vote in any browser with zero sign-in.</p>
 <h3>Does it sync estimates with Azure DevOps Boards and Jira?</h3>
 <p>Yes. The host can connect Azure DevOps, Jira, GitHub or Linear inside the room, import issues, and write estimates back right from Teams.</p>
-<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-18">2026-12-18</time></p>
+<p class="mt-10 text-sm">Last updated: <time datetime="2026-12-20">2026-12-20</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">

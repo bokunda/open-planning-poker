@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planning Poker für Microsoft Teams | Open Planning Poker</title>
-    <meta name="description" content="Kostenloses Planning Poker als nativer Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich oder auf der Bühne abstimmen.">
+    <meta name="description" content="Kostenloses Planning Poker als Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich abstimmen, im Design eures Teams.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://openplanningpoker.com/de/planning-poker-for-microsoft-teams/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openplanningpoker.com/de/planning-poker-for-microsoft-teams/">
     <meta property="og:locale" content="de_DE">
     <meta property="og:title" content="Planning Poker für Microsoft Teams">
-    <meta property="og:description" content="Kostenloses Planning Poker als nativer Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich oder auf der Bühne abstimmen.">
+    <meta property="og:description" content="Kostenloses Planning Poker als Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich abstimmen, im Design eures Teams.">
     <meta property="og:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Open Planning Poker">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Planning Poker für Microsoft Teams">
-    <meta name="twitter:description" content="Kostenloses Planning Poker als nativer Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich oder auf der Bühne abstimmen.">
+    <meta name="twitter:description" content="Kostenloses Planning Poker als Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich abstimmen, im Design eures Teams.">
     <meta name="twitter:image" content="https://openplanningpoker.com/images/og-card.png">
     <meta name="twitter:image:alt" content="Planning Poker für Microsoft Teams">
     <!-- SITE_HEAD -->
@@ -48,9 +48,9 @@
       "@type": "WebPage",
       "@id": "https://openplanningpoker.com/de/planning-poker-for-microsoft-teams/#page",
       "name": "Planning Poker für Microsoft Teams",
-      "description": "Kostenloses Planning Poker als nativer Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich oder auf der Bühne abstimmen.",
+      "description": "Kostenloses Planning Poker als Tab in Microsoft-Teams-Meetings, Kanälen und Chats: direkt im Seitenbereich abstimmen, im Design eures Teams.",
       "url": "https://openplanningpoker.com/de/planning-poker-for-microsoft-teams/",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "inLanguage": "de",
       "publisher": {
         "@id": "https://openplanningpoker.com/#org"
@@ -72,7 +72,7 @@
           "name": "Verlangt die App Microsoft-Graph- oder Bot-Berechtigungen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Als reiner Web-Tab ohne Bot sind weder Entra-Bot-Registrierungen noch Graph-Freigaben erforderlich."
+            "text": "Nein. Als Web-Tab ohne Bot braucht die App weder eine Bot-Registrierung noch Microsoft-Graph-Freigaben. Nur das Teilen auf der Meeting-Bühne braucht die ID einer Entra-App im eigenen Paket und eine Berechtigung, Inhalte auf der Bühne zu zeigen."
           }
         },
         {
@@ -110,13 +110,14 @@
           </ol>
         </nav>
         <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">Planning Poker für Microsoft Teams</h1>
-        <p class="mt-5 text-lg leading-relaxed">Behaltet beim Sprint Planning und Refinement alle direkt im Microsoft-Teams-Call. Mit Open Planning Poker als Meeting-Tab stimmt das gesamte Team im Seitenbereich oder auf der gemeinsamen Bühne ab — ohne Browserfenster zu wechseln.</p>
+        <p class="mt-5 text-lg leading-relaxed">Behaltet beim Sprint Planning und Refinement alle direkt im Microsoft-Teams-Call. Mit Open Planning Poker als Meeting-Tab stimmt das gesamte Team im Seitenbereich ab — ohne Browserfenster zu wechseln.</p>
 
         <div class="guide mt-10">
 <h2>Wo der Microsoft-Teams-Tab überall läuft</h2>
 <p>Das Teams-Paket unterstützt sämtliche Tab-Kontexte in einer aufgeräumten Embedded-Ansicht ohne Website-Header:</p>
 <ul>
-  <li><strong>Meeting-Seitenbereich &amp; Bühne (Side Panel &amp; Stage):</strong> Verdeckt in der Seitenleiste abstimmen oder den Tisch beim Aufdecken auf die Hauptbühne holen.</li>
+  <li><strong>Meeting-Seitenbereich (Side Panel):</strong> Verdeckt in der Seitenleiste abstimmen. Der Tab folgt dem Teams-Design: hell, dunkel oder hoher Kontrast.</li>
+  <li><strong>Meeting-Bühne (Stage):</strong> Mit einem Paket für eure Organisation (siehe unten) bekommen Referenten und Organisatoren im Seitenbereich die Schaltfläche <em>Auf der Bühne teilen</em>, die den Tisch auf die Hauptbühne holt.</li>
   <li><strong>Meeting-Chat &amp; Meeting-Details:</strong> Den Raum schon vorab im Serientermin fürs Refinement hinterlegen.</li>
   <li><strong>Kanal- &amp; Gruppenchat-Tab:</strong> Einen festen <a class="link" href="/de/sprint-planning-tool/">Team-Raum</a> dauerhaft im Team-Kanal für Sprints und Retros anheften.</li>
 </ul>
@@ -129,6 +130,8 @@
   <li><strong>Einmal hochladen:</strong> Ein Teams-Admin lädt die ZIP-Datei im <strong>Teams Admin Center</strong> hoch (<em>Teams-Apps → Apps verwalten → Neue App hochladen</em>) — oder Nutzer laden sie selbst hoch, sofern eigene Apps erlaubt sind.</li>
   <li><strong>Im Meeting oder Kanal hinzufügen:</strong> Auf <strong>+</strong> klicken, <strong>Open Planning Poker</strong> wählen und ein neues Spiel starten oder einen vorhandenen Link einfügen.</li>
 </ol>
+<h3>Optional: den Tisch auf der Meeting-Bühne teilen</h3>
+<p>Teams lässt eine App nur dann auf der Bühne teilen, wenn ihr Paket die delegierte Berechtigung <code>MeetingStage.Write.Chat</code> zusammen mit der ID einer in eurer eigenen Organisation registrierten Microsoft-Entra-App angibt; das öffentliche Paket enthält sie deshalb nicht. Ein Admin registriert eine App (ohne Geheimnis, ohne API-Berechtigungen), baut das Paket mit <code>TEAMS_ENTRA_APP_ID=&lt;client id&gt; sh integrations/teams/build-package.sh</code> und lädt dieses stattdessen hoch. Die Schritte stehen in der <a class="link" href="https://github.com/bokunda/open-planning-poker/blob/main/docs/integrations.md#microsoft-teams">Einrichtungsanleitung</a>.</p>
 
 <h2>Ideal für Azure DevOps und Jira unter Microsoft 365</h2>
 <p>Teams im Microsoft-Ökosystem verwalten Backlogs meist in <a class="link" href="/de/planning-poker-for-azure-devops/">Azure DevOps Boards</a> oder <a class="link" href="/de/planning-poker-for-jira/">Jira Cloud</a>. Der Host importiert per Iterationspfad, WIQL oder JQL, alle stimmen im Teams-Tab ab, und die Punkte wandern mit einem Klick zurück.</p>
@@ -139,12 +142,12 @@
 <h3>Ist Open Planning Poker für Microsoft Teams kostenlos?</h3>
 <p>Ja. Sowohl das Teams-Paket als auch die gehostete App sind komplett kostenlos und Open Source (GPL-3.0) ohne Teilnehmerlimits.</p>
 <h3>Verlangt die App Microsoft-Graph- oder Bot-Berechtigungen?</h3>
-<p>Nein. Als reiner Web-Tab ohne Bot sind weder Entra-Bot-Registrierungen noch Graph-Freigaben erforderlich.</p>
+<p>Nein. Als Web-Tab ohne Bot braucht die App weder eine Bot-Registrierung noch Microsoft-Graph-Freigaben. Nur das Teilen auf der Meeting-Bühne braucht die ID einer Entra-App im eigenen Paket und eine Berechtigung, Inhalte auf der Bühne zu zeigen.</p>
 <h3>Können externe Gäste im Teams-Meeting mit abstimmen?</h3>
 <p>Ja, entweder direkt im Tab oder über den Raum-Link im Meeting-Chat ganz ohne Anmeldung.</p>
 <h3>Funktioniert das Zurückspeichern nach Azure DevOps und Jira im Tab?</h3>
 <p>Ja. Der Host kann Azure DevOps, Jira, GitHub oder Linear direkt im Raum verbinden und Schätzungen zurückschreiben.</p>
-<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-18">2026-12-18</time></p>
+<p class="mt-10 text-sm">Zuletzt geändert: <time datetime="2026-12-20">2026-12-20</time></p>
         </div>
 
         <aside class="mt-12 p-6 border border-gray-200 rounded-2xl dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50" aria-labelledby="more-pages">
