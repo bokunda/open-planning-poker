@@ -6,6 +6,30 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 
 ## [Unveröffentlicht]
 
+## [3.11.0] — 2026-12-20
+
+Microsoft-Teams- und Slack-Integrationen, die tun, was die Website verspricht, GitHub, Linear und Azure DevOps bei jedem Deploy aktiv, und ein Link „Entwickelt von Bitcrafta“.
+
+### Hinzugefügt
+- **Microsoft Teams**: Der Spiel-Tab folgt dem Teams-Design (das dunkle und das kontrastreiche Teams-Design zeigen das dunkle Design der App). Im Seitenbereich der Besprechung bringt **Share to stage** das Spiel für alle auf die Besprechungsbühne. Dafür braucht es ein Paket, das eure Organisation mit ihrer eigenen Microsoft-Entra-App-ID baut; das öffentliche Paket hat den Seitenbereich und das Design (siehe `docs/integrations.md`)
+- **Slack**: `/poker help` (auch `?`, `-h`, `--help`) zeigt, wie der Befehl funktioniert, nur dir, und startet kein Spiel
+- **„Entwickelt von Bitcrafta“** in der Fußzeile der Website und der App, mit Link zu Bitcraftas Fallstudie über Open Planning Poker
+
+### Behoben
+- **GitHub, Linear und Azure DevOps**: Import und Zurückschreiben waren in Produktion aus, auch mit gesetzten Secrets: Deploy OPP gab die Secrets nicht an die Game Engine weiter
+- **Download des Teams-Pakets**: `open-planning-poker-teams.zip` hängt wieder an jedem Release, der Download-Link auf der Website und in der Doku funktioniert
+- **Sitzungs- und Retro-Zusammenfassungen an Microsoft-Teams-Workflows**-Webhooks gehen als Adaptive Card raus; vorher nahm Workflows die Nachricht an und verwarf sie
+- **Slack**: Wird die App aus einem Workspace entfernt oder ihr Token widerrufen, wird das gespeicherte Bot-Token gelöscht. Der **Join**-Button zeigt in Slack keine Warnung mehr
+
+### Für Entwickler
+- Smoke-Test der Integrationen (`.github/scripts/integrations-smoke.sh`, Workflow `integrations-smoke.yaml`): Nach jedem Deploy und Release und täglich prüft er, ob jede Integration, die die Website bewirbt, in Produktion funktioniert. Ein Fehler öffnet ein Issue mit dem Label `integrations`. Jede Seite `planning-poker-for-<slug>.html` braucht eine Prüfung
+- Slack: neue Endpunkte `POST /integrations/slack/events` und `/integrations/slack/interactions`; das Manifest bekommt `event_subscriptions` und `interactivity`. **Nach dem Deploy das Manifest in api.slack.com einfügen und speichern**
+- Teams: Manifest 2.2.0; der TeamsJS-Helper liegt in `src/app/shared/teams-sdk.ts`. `build-package.sh` fügt `webApplicationInfo` und die Bühnen-Berechtigungen hinzu, wenn `TEAMS_ENTRA_APP_ID` gesetzt ist
+- Reste des Teams-Bots entfernt (`ChatProviders.Teams`, `ChatPost.ServiceUrl` im Code; die Spalte bleibt)
+- Node 24 LTS in Docker-Images und CI; die Unit-Tests der App laufen mit Vitest statt Karma und laufen in der CI
+- `OpenPlanningPoker.Shared` 1.3.0 auf net10.0, von allen drei Diensten genutzt; Hot Chocolate 16.8.2, Microsoft.* 10.0.16; MediatR bleibt auf 12.x (letztes Apache-2.0-Release)
+- npm-Sicherheitswarnungen in App, E2E-Tests und Promo-Video behoben
+
 ## [3.10.0] — 2026-12-18
 
 Neue Leitfäden auf der Website zu Schätzung, Slack, Microsoft Teams und Retros, ein Blog-Feed und Korrekturen, damit Suchmaschinen die richtigen Seiten indexieren.
