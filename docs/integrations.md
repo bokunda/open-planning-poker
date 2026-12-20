@@ -93,6 +93,17 @@ add_header Content-Security-Policy "frame-ancestors 'self' https://teams.microso
 
 Without a bot, Teams does not get the result of each reveal in the chat; the result is in the tab.
 
+## Smoke test
+
+[`integrations-smoke.yaml`](../.github/workflows/integrations-smoke.yaml) runs
+[`.github/scripts/integrations-smoke.sh`](../.github/scripts/integrations-smoke.sh) after each deploy and release, and
+once a day. It checks from outside that every integration the website advertises works: Jira, GitHub, Linear and Azure
+DevOps are switched on, the Slack install link goes to Slack, the Teams package downloads and matches
+`integrations/teams/manifest.json`, and Teams may frame the app. A failure opens one issue labeled `integrations`.
+Every `planning-poker-for-<slug>.html` page needs a `check_<slug>` function in the script, so a new integration page
+fails the test until it has a check. Run it locally from the repository root with
+`bash .github/scripts/integrations-smoke.sh`.
+
 ## Forge
 
 The Forge issue panel was a spike; see [jira-forge-spike.md](integrations/jira-forge-spike.md).
