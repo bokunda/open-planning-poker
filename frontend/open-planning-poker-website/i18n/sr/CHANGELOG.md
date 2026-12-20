@@ -6,6 +6,30 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.0.0/), a verzije
 
 ## [Neobjavljeno]
 
+## [3.11.0] — 2026-12-20
+
+Microsoft Teams i Slack integracije koje rade ono što sajt kaže, GitHub, Linear i Azure DevOps uključeni pri svakom deployu i link „Razvija Bitcrafta”.
+
+### Dodato
+- **Microsoft Teams**: tab sa igrom prati Teams temu (tamna i tema visokog kontrasta u Teamsu daju tamnu temu aplikacije). U bočnom panelu sastanka **Share to stage** stavlja igru na glavni ekran sastanka za sve. Za deljenje na ekran sastanka treba paket koji vaša organizacija napravi sa svojim Microsoft Entra ID-jem; javni paket ima bočni panel i temu (vidi `docs/integrations.md`)
+- **Slack**: `/poker help` (i `?`, `-h`, `--help`) prikazuje kako se koristi komanda, samo vama, i ne pravi igru
+- **„Razvija Bitcrafta”** u podnožju sajta i aplikacije, sa linkom na Bitcraftinu studiju slučaja o Open Planning Pokeru
+
+### Ispravljeno
+- **GitHub, Linear i Azure DevOps** uvoz i čuvanje procene su u produkciji bili isključeni čak i sa postavljenim tajnama: Deploy OPP ih nije prosleđivao Game Engineu
+- **Preuzimanje Teams paketa**: `open-planning-poker-teams.zip` se ponovo kači uz svako izdanje, pa link za preuzimanje na sajtu i u dokumentaciji radi
+- **Rezimei sesija i retrospektiva za Microsoft Teams Workflows** webhookove šalju se kao Adaptive Card; ranije ih je Workflows primao pa odbacivao
+- **Slack**: kad se aplikacija ukloni iz workspacea ili joj se opozove token, sačuvani bot token se briše. Dugme **Join** u Slacku više ne prikazuje upozorenje
+
+### Za programere
+- Smoke test integracija (`.github/scripts/integrations-smoke.sh`, workflow `integrations-smoke.yaml`): posle svakog deploya i izdanja, i jednom dnevno, proverava da svaka integracija koju sajt reklamira radi u produkciji. Greška otvara jedan issue sa labelom `integrations`. Svaka stranica `planning-poker-for-<slug>.html` mora imati proveru
+- Slack: novi endpointi `POST /integrations/slack/events` i `/integrations/slack/interactions`; manifest dobija `event_subscriptions` i `interactivity`. **Posle deploya zalepite manifest u api.slack.com i sačuvajte ga**
+- Teams: manifest 2.2.0; TeamsJS helper je u `src/app/shared/teams-sdk.ts`. `build-package.sh` dodaje `webApplicationInfo` i dozvole za ekran sastanka kad je postavljen `TEAMS_ENTRA_APP_ID`
+- Uklonjeni ostaci Teams bota (`ChatProviders.Teams`, `ChatPost.ServiceUrl` u kodu; kolona ostaje)
+- Node 24 LTS u Docker slikama i CI-ju; unit testovi aplikacije rade na Vitestu umesto Karme i pokreću se u CI-ju
+- `OpenPlanningPoker.Shared` 1.3.0 na net10.0, koriste ga sva tri servisa; Hot Chocolate 16.8.2, Microsoft.* 10.0.16; MediatR ostaje na 12.x (poslednje Apache-2.0 izdanje)
+- Zakrpljena npm bezbednosna upozorenja u aplikaciji, e2e testovima i promo videu
+
 ## [3.10.0] — 2026-12-18
 
 Novi vodiči na sajtu o proceni, Slacku, Microsoft Teamsu i retrospektivama, feed bloga i ispravke koje pomažu pretraživačima da indeksiraju prave stranice.
