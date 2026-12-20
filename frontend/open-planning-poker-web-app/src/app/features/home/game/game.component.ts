@@ -566,7 +566,7 @@ export class GameComponent implements OnInit {
   }
 
   /**
-   * Games started from Slack or Teams have no host until someone opens the one-time host link
+   * Games started from Slack have no host until someone opens the one-time host link
    * (?claim=…, OPP-22, OPP-23). The token leaves the address bar right away, so it is not shared further.
    */
   private claimHostFromLink(gameId: string): void {

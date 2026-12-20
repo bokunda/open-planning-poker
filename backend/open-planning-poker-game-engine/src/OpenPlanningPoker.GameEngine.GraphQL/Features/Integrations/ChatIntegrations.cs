@@ -18,7 +18,7 @@ public sealed class ChatNotificationQueue : IChatNotifications
     public void TicketRevealed(Guid ticketId) => _channel.Writer.TryWrite(ticketId);
 }
 
-/// <summary>Posts each queued reveal to the chat the game was started from (OPP-22, OPP-23).</summary>
+/// <summary>Posts each queued reveal to the Slack thread the game was started from (OPP-22).</summary>
 public sealed class ChatNotificationWorker(ChatNotificationQueue queue, IServiceScopeFactory scopes, ILogger<ChatNotificationWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -42,7 +42,7 @@ public sealed class ChatNotificationWorker(ChatNotificationQueue queue, IService
 public class ChatMutations
 {
     /// <summary>
-    /// Makes the caller the host of a game started from Slack or Teams, with the one-time link from the chat.
+    /// Makes the caller the host of a game started from Slack, with the one-time link from the Slack message.
     /// False when the game already has a host or the link is not valid.
     /// </summary>
     public async Task<FieldResult<bool, ApplicationError>> ClaimGameHostAsync(
@@ -76,6 +76,8 @@ public static class ChatIntegrationEndpoints
         slack.MapGet("/install", SlackInstall);
         slack.MapGet("/oauth", SlackOAuthAsync);
         slack.MapPost("/commands", SlackCommandAsync);
+        slack.MapPost("/events", SlackEventsAsync);
+        slack.MapPost("/interactions", SlackInteractionsAsync);
     }
 
     // ---- Slack (OPP-22) ----
@@ -115,25 +117,31 @@ public static class ChatIntegrationEndpoints
         }
     }
 
-    private static async Task<IResult> SlackCommandAsync(
+    /// <summary>The body of a request signed with the app's signing secret, or null when the signature is not valid.</summary>
+    private static async Task<string?> ReadSignedBodyAsync(HttpRequest request, ChatOptions options, CancellationToken cancellationToken)
+    {
+        request.EnableBuffering();
+        using var reader = new StreamReader(request.Body, Encoding.UTF8, leaveOpen: true);
+        var body = await reader.ReadToEndAsync(cancellationToken);
+        return SlackSignature.IsValid(options.SlackSigningSecret, request.Headers["X-Slack-Request-Timestamp"], request.Headers["X-Slack-Signature"], body, DateTimeOffset.UtcNow)
+            ? body
+            : null;
+    }
+
+    public static async Task<IResult> SlackCommandAsync(
         HttpRequest request, IOptions<ChatOptions> options, ChatGameService chat, ISlackApi slack, CancellationToken cancellationToken)
     {
         var o = options.Value;
         if (!o.SlackEnabled) return Results.NotFound();
-
-        request.EnableBuffering();
-        using var reader = new StreamReader(request.Body, Encoding.UTF8, leaveOpen: true);
-        var body = await reader.ReadToEndAsync(cancellationToken);
-        if (!SlackSignature.IsValid(o.SlackSigningSecret, request.Headers["X-Slack-Request-Timestamp"], request.Headers["X-Slack-Signature"], body, DateTimeOffset.UtcNow))
-        {
-            return Results.Unauthorized();
-        }
+        if (await ReadSignedBodyAsync(request, o, cancellationToken) is not { } body) return Results.Unauthorized();
 
         var form = System.Web.HttpUtility.ParseQueryString(body);
         var workspaceId = form["team_id"] ?? string.Empty;
         var channelId = form["channel_id"] ?? string.Empty;
         var userId = form["user_id"] ?? string.Empty;
         var name = (form["text"] ?? string.Empty).Trim();
+
+        if (SlackHelp.IsHelp(name)) return Ephemeral(SlackHelp.Text);
 
         var botToken = await chat.GetSlackBotTokenAsync(workspaceId, cancellationToken);
         if (botToken is null)
@@ -158,7 +166,7 @@ public static class ChatIntegrationEndpoints
         try
         {
             var ts = await slack.PostMessageAsync(botToken, channelId, text, blocks, null, cancellationToken);
-            await chat.RecordPostAsync(ChatPost.Create(game.GameId, ChatProviders.Slack, workspaceId, channelId, ts, null), cancellationToken);
+            await chat.RecordPostAsync(ChatPost.Create(game.GameId, ChatProviders.Slack, workspaceId, channelId, ts), cancellationToken);
         }
         catch (ChatApiException)
         {
@@ -169,6 +177,51 @@ public static class ChatIntegrationEndpoints
         return Ephemeral(shared
             ? $"Your game is ready. {hostLink} (only you see this link; the first person to open it becomes the host). Results are posted in the thread after each reveal."
             : $"Your game is ready, but I could not post in this channel (add the app to it with /invite). Share this link: {game.JoinUrl}  {hostLink} (only you see this).");
+    }
+
+    /// <summary>
+    /// Slack Events API: answers the URL check and forgets the bot token of a workspace that uninstalled the app or
+    /// revoked its tokens.
+    /// </summary>
+    public static async Task<IResult> SlackEventsAsync(
+        HttpRequest request, IOptions<ChatOptions> options, ChatGameService chat, CancellationToken cancellationToken)
+    {
+        var o = options.Value;
+        if (!o.SlackEnabled) return Results.NotFound();
+        if (await ReadSignedBodyAsync(request, o, cancellationToken) is not { } body) return Results.Unauthorized();
+
+        SlackEvent slackEvent;
+        try
+        {
+            using var document = JsonDocument.Parse(body);
+            slackEvent = SlackEvents.Read(document.RootElement);
+        }
+        catch (JsonException)
+        {
+            return Results.BadRequest();
+        }
+
+        switch (slackEvent)
+        {
+            case SlackEvent.UrlVerification(var challenge):
+                return Results.Text(challenge, "text/plain");
+            case SlackEvent.Uninstalled(var workspaceId):
+                await chat.RemoveSlackInstallationAsync(workspaceId, cancellationToken);
+                return Results.Ok();
+            default:
+                return Results.Ok();
+        }
+    }
+
+    /// <summary>
+    /// Slack interactivity. The only interactive element is the Join button, which is a link, so nothing has to
+    /// happen: Slack only needs a 200 to stop showing a warning next to it.
+    /// </summary>
+    public static async Task<IResult> SlackInteractionsAsync(HttpRequest request, IOptions<ChatOptions> options, CancellationToken cancellationToken)
+    {
+        var o = options.Value;
+        if (!o.SlackEnabled) return Results.NotFound();
+        return await ReadSignedBodyAsync(request, o, cancellationToken) is null ? Results.Unauthorized() : Results.Ok();
     }
 
     private static IResult Ephemeral(string text) => Results.Json(new { response_type = "ephemeral", text });
@@ -193,4 +246,56 @@ public static class SlackSignature
         var expected = "v0=" + Convert.ToHexString(hmac.ComputeHash(Encoding.UTF8.GetBytes($"v0:{timestamp}:{body}"))).ToLowerInvariant();
         return CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(expected), Encoding.ASCII.GetBytes(signature));
     }
+}
+
+/// <summary>What <c>/poker help</c> answers, only to the person who asked.</summary>
+public static class SlackHelp
+{
+    public const string Text =
+        "*Open Planning Poker*\n"
+        + "• `/poker Sprint 43` starts a room named Sprint 43 and posts a *Join* button in this channel.\n"
+        + "• `/poker` alone starts a room called Planning poker.\n"
+        + "• Only you get the *Open as host* link: the first person to open it runs the game.\n"
+        + "• After each reveal, the ticket and its estimate are posted in the thread.\n"
+        + "• In a private channel, add the app first with `/invite @Open Planning Poker`.\n"
+        + "Help and privacy: https://openplanningpoker.com/";
+
+    public static bool IsHelp(string text) => text.Trim().ToLowerInvariant() is "help" or "-h" or "--help" or "?";
+}
+
+public abstract record SlackEvent
+{
+    public sealed record UrlVerification(string Challenge) : SlackEvent;
+
+    /// <summary><c>app_uninstalled</c> or <c>tokens_revoked</c>: the workspace's bot token is no longer valid.</summary>
+    public sealed record Uninstalled(string WorkspaceId) : SlackEvent;
+
+    public sealed record Other : SlackEvent;
+}
+
+public static class SlackEvents
+{
+    public static SlackEvent Read(JsonElement root)
+    {
+        var type = String(root, "type");
+        if (type == "url_verification") return new SlackEvent.UrlVerification(String(root, "challenge") ?? string.Empty);
+        if (type != "event_callback" || !root.TryGetProperty("event", out var inner)) return new SlackEvent.Other();
+
+        var workspaceId = String(root, "team_id");
+        if (string.IsNullOrEmpty(workspaceId)) return new SlackEvent.Other();
+        return String(inner, "type") switch
+        {
+            "app_uninstalled" => new SlackEvent.Uninstalled(workspaceId),
+            // Only the bot token is stored, so revoking user tokens alone changes nothing.
+            "tokens_revoked" when inner.TryGetProperty("tokens", out var tokens)
+                && tokens.TryGetProperty("bot", out var bot) && bot.ValueKind == JsonValueKind.Array && bot.GetArrayLength() > 0
+                => new SlackEvent.Uninstalled(workspaceId),
+            _ => new SlackEvent.Other(),
+        };
+    }
+
+    private static string? String(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+            ? value.GetString()
+            : null;
 }
