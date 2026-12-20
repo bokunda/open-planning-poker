@@ -99,7 +99,9 @@ Upload an app**.
    Copy its **Application (client) ID**.
 2. Build your own package from a checkout of this repository:
    `TEAMS_ENTRA_APP_ID=<client id> sh integrations/teams/build-package.sh`. The script adds `webApplicationInfo` and
-   the two RSC permissions to the manifest in the zip.
+   the two RSC permissions to the manifest in the zip. `webApplicationInfo.resource` only matters for single sign-on,
+   which the tab does not use, but the schema asks for a value on a domain you control: it is
+   `https://app.openplanningpoker.com` unless you set `TEAMS_WEBAPP_RESOURCE` (for a self-hosted app, its own URL).
 3. Upload that zip instead of the release package. The manifest `id` is the same, so it replaces the release version.
 4. Whoever adds the app to a meeting, a chat or a team consents to the RSC permissions at install time; Teams shows
    them on the app's details page and does not list them in Entra. Your RSC consent settings and app permission
