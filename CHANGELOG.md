@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.11.1] — 2026-12-22
+
+A small fix for the Bitcrafta links and up-to-date setup docs.
+
+### Fixed
+- The **Bitcrafta** links in the website and the app open the page again; before, Bitcrafta's host answered them with an error
+
+### Developers
+- README and setup docs match the code. The backend starts with `docker compose up -d --build openplanningpoker.fusion.gateway`; `dotnet run` is for a single subgraph
+- `launchSettings.json`: Game Engine on 9091, User Management on 9090, the gateway on 10010; the subgraphs use PostgreSQL and Redis on `localhost`
+- Hot Chocolate packages updated to 16.8.3
+
 ## [3.11.0] — 2026-12-20
 
 Microsoft Teams and Slack integrations that do what the website says, the GitHub, Linear and Azure DevOps trackers switched on with each deploy, and a "Powered by Bitcrafta" link.

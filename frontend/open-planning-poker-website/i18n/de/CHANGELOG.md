@@ -6,6 +6,18 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 
 ## [Unveröffentlicht]
 
+## [3.11.1] — 2026-12-22
+
+Eine kleine Korrektur der Bitcrafta-Links und eine aktuelle Einrichtungsanleitung.
+
+### Behoben
+- Die **Bitcrafta**-Links auf der Website und in der App öffnen die Seite wieder; vorher antwortete Bitcraftas Server darauf mit einem Fehler
+
+### Für Entwickler
+- README und Einrichtungsanleitung entsprechen dem Code. Das Backend startet mit `docker compose up -d --build openplanningpoker.fusion.gateway`; `dotnet run` ist für einen einzelnen Dienst
+- `launchSettings.json`: Game Engine auf 9091, User Management auf 9090, das Gateway auf 10010; die Dienste nutzen PostgreSQL und Redis auf `localhost`
+- Hot-Chocolate-Pakete auf 16.8.3 aktualisiert
+
 ## [3.11.0] — 2026-12-20
 
 Microsoft-Teams- und Slack-Integrationen, die tun, was die Website verspricht, GitHub, Linear und Azure DevOps bei jedem Deploy aktiv, und ein Link „Entwickelt von Bitcrafta“.

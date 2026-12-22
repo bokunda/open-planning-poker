@@ -6,6 +6,18 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.0.0/), a verzije
 
 ## [Neobjavljeno]
 
+## [3.11.1] — 2026-12-22
+
+Mala ispravka Bitcrafta linkova i ažurirana uputstva za pokretanje.
+
+### Ispravljeno
+- **Bitcrafta** linkovi na sajtu i u aplikaciji ponovo otvaraju stranicu; ranije je Bitcraftin server na njih odgovarao greškom
+
+### Za programere
+- README i uputstva za pokretanje odgovaraju kodu. Backend se pokreće sa `docker compose up -d --build openplanningpoker.fusion.gateway`; `dotnet run` je za pojedinačan servis
+- `launchSettings.json`: Game Engine na 9091, User Management na 9090, gateway na 10010; servisi koriste PostgreSQL i Redis na `localhost`
+- Hot Chocolate paketi ažurirani na 16.8.3
+
 ## [3.11.0] — 2026-12-20
 
 Microsoft Teams i Slack integracije koje rade ono što sajt kaže, GitHub, Linear i Azure DevOps uključeni pri svakom deployu i link „Razvija Bitcrafta”.
