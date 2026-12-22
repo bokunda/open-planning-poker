@@ -13,7 +13,7 @@ For mor details visit the main [Open Planning Poker page](https://github.com/bok
 
 ### Dependencies
 
-- [HotChocolate.Fusion](https://chillicream.com/docs/fusion/v15)
+- [HotChocolate.Fusion](https://chillicream.com/docs/fusion/v16)
 
 ## Requirements
 To run this project, the only thing that has to be installed on the machine is [Docker](https://www.docker.com/).

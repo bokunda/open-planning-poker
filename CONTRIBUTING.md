@@ -65,14 +65,11 @@ git clone https://github.com/bokunda/open-planning-poker.git
 cd open-planning-poker
 docker compose up -d opp-db OpenPlanningPoker.Cache
 
-# Start backend services (each in a separate terminal)
-cd backend/open-planning-poker-api-gateway && dotnet run
-cd backend/open-planning-poker-game-engine/src/OpenPlanningPoker.GameEngine.GraphQL && dotnet run
-cd backend/open-planning-poker-user-management/src/OpenPlanningPoker.UserManagement.GraphQL && dotnet run
-cd backend/open-planning-poker-graphql-gateway && dotnet run
+# Build and start the backend (gateway and both subgraphs)
+docker compose up -d --build openplanningpoker.fusion.gateway
 
 # Start frontend
-cd frontend/open-planning-poker-web-app && npm install && npm start
+cd frontend/open-planning-poker-web-app && npm install --legacy-peer-deps && npm start
 ```
 
 ## Coding Standards

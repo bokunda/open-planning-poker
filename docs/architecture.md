@@ -37,13 +37,13 @@ Open Planning Poker follows these architectural principles:
 
 | Service | Port | Framework | Responsibility |
 |---------|------|-----------|---------------|
-| **Fusion Gateway** | 10010 | .NET 10 + HotChocolate 15 | GraphQL schema stitching, header propagation, CORS |
-| **Game Engine** | 9091 | .NET 10 + EF Core + MediatR | Game rooms, tickets, voting, PDF reports, WebSocket subscriptions |
-| **User Management** | 9090 | .NET 10 + HotChocolate + FluentValidation | Registration, anonymous usernames, JWT auth (Redis-backed) |
-| **Web App** | 10000 | Angular 21 + SSR + PWA | SPA with server-side rendering, service worker, Apollo GraphQL client |
-| **Website** | 9010 | Tailwind CSS + Flowbite | Static landing/marketing page |
+| **Fusion Gateway** | 10010 | .NET 10 + HotChocolate Fusion 16 | GraphQL schema stitching, header propagation, CORS |
+| **Game Engine** | 9091 | .NET 10 + HotChocolate 16 + EF Core + MediatR | Game rooms, tickets, voting, PDF reports, WebSocket subscriptions |
+| **User Management** | 9090 | .NET 10 + HotChocolate 16 + FluentValidation | Registration, anonymous usernames, JWT auth (Redis-backed) |
+| **Web App** | 10000 | Angular 22 + SSR + PWA | SPA with server-side rendering, service worker, Apollo GraphQL client |
+| **Website** | 9010 | Tailwind CSS 4 | Static landing/marketing page |
 | **PostgreSQL** | 5432 | PostgreSQL 15.5 | Game data persistence |
-| **Redis** | 6379 | Redis 7 | User session cache |
+| **Redis** | 6379 | Redis 8.8 | User sessions, chat history, subscriptions (pub/sub) |
 | **Monitoring** | 3000–9050 | OpenTelemetry, Prometheus, Loki, Grafana | Metrics, logs, dashboards |
 
 ## Data Flow

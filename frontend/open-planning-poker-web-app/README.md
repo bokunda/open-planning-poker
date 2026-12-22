@@ -4,7 +4,7 @@ Web Application for Open Planning Poker game.
 
 ## Description
 
-[Angular 19](https://blog.angular.dev/meet-angular-v19-7b29dfd05b84) is used to create the app.
+[Angular 22](https://angular.dev/) is used to create the app.
 
 Important dependencies:
 - [Angular Material](https://material.angular.io/) with custom purple theme (#7e3af2)
@@ -29,14 +29,14 @@ You can run application using [Docker](https://docs.docker.com/engine/install/) 
 
 ### Local run
 
-Make sure you have installed [Angular 19](https://blog.angular.dev/meet-angular-v19-7b29dfd05b84).
+Make sure you have [Node.js](https://nodejs.org/en/) 24.15 or newer (or 22.22.3+).
 
 ```
 # Install node modules
-npm install
+npm install --legacy-peer-deps
 
 # Start the application
-ng s -o
+npm start -- --open
 ```
 
 Application will be running on 4200 port.

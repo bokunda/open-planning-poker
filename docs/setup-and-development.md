@@ -4,10 +4,10 @@
 
 | Tool | Minimum Version | Purpose |
 |------|----------------|---------|
-| [.NET SDK](https://dotnet.microsoft.com/download/dotnet/9.0) | 9.0 | Backend services |
-| [Node.js](https://nodejs.org/) | 22 LTS | Frontend build |
+| [.NET SDK](https://dotnet.microsoft.com/download/dotnet/10.0) | 10.0 | Backend services |
+| [Node.js](https://nodejs.org/) | 24.15 (or 22.22.3) | Frontend build |
 | [Docker](https://www.docker.com/) | 24+ | PostgreSQL, Redis, containerized builds |
-| [Angular CLI](https://angular.dev/cli) | 19.x | Frontend development server |
+| [Angular CLI](https://angular.dev/cli) | 22.x | Frontend development server |
 | [Git](https://git-scm.com/) | 2.40+ | Version control |
 | [PowerShell](https://learn.microsoft.com/powershell/) | 7+ | Schema generation scripts |
 
@@ -30,30 +30,40 @@ This starts PostgreSQL (port 5432) and Redis (port 6379).
 
 ### 3. Start Backend Services
 
-Open three terminals and run:
+```bash
+docker compose up -d --build openplanningpoker.fusion.gateway
+```
+
+This builds and starts the gateway and both subgraphs:
+
+| Service | URL |
+|---------|-----|
+| Fusion Gateway | http://localhost:10010/graphql |
+| Game Engine | http://localhost:9091/graphql |
+| User Management | http://localhost:9090/graphql |
+
+The Game Engine creates its database and applies the migrations on startup.
+
+#### Running one service with `dotnet run`
+
+To debug a subgraph outside Docker, stop its container and run it on the same port:
 
 ```bash
-# Terminal 1 — Game Engine (GraphQL subgraph)
+docker compose stop OpenPlanningPoker.GameEngine.GraphQL
 cd backend/open-planning-poker-game-engine/src/OpenPlanningPoker.GameEngine.GraphQL
 dotnet run
 # → http://localhost:9091/graphql
-
-# Terminal 2 — User Management (GraphQL subgraph)
-cd backend/open-planning-poker-user-management/src/OpenPlanningPoker.UserManagement.GraphQL
-dotnet run
-# → http://localhost:9090/graphql
-
-# Terminal 3 — Fusion Gateway (GraphQL schema stitching)
-cd backend/open-planning-poker-graphql-gateway
-dotnet run
-# → http://localhost:10010/graphql
 ```
+
+`launchSettings.json` points it at PostgreSQL and Redis on `localhost`. Use the service's own `/graphql` page to
+test it: the gateway reaches the subgraphs by their Docker DNS names (stored in `gateway.far`), so it does not
+see a service started with `dotnet run`, and the gateway itself has to run in Docker.
 
 ### 4. Start Frontend
 
 ```bash
 cd frontend/open-planning-poker-web-app
-npm install
+npm install --legacy-peer-deps
 npm start
 # → http://localhost:4200
 ```
@@ -84,7 +94,7 @@ open-planning-poker/
 │   ├── open-planning-poker-shared/               # NuGet package (auth, CORS, OTEL, cache)
 │   └── open-planning-poker-monitoring-services/  # Docker Compose (metrics stack)
 ├── frontend/
-│   ├── open-planning-poker-web-app/              # Angular 21 SPA + SSR + PWA
+│   ├── open-planning-poker-web-app/              # Angular 22 SPA + SSR + PWA
 │   └── open-planning-poker-website/              # Tailwind CSS landing page
 ├── nginx-config/                                 # Nginx reference configs for each subdomain
 ├── diagrams/                                     # Architecture and database diagrams

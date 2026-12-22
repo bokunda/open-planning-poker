@@ -3,13 +3,15 @@
     "http": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "http://localhost:5095/graphql",
+      "launchUrl": "http://localhost:9091/graphql",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "Authentication__Secret": "local-development-only-jwt-secret-not-for-production"
+        "Authentication__Secret": "local-development-only-jwt-secret-not-for-production",
+        "ConnectionStrings__Database": "Host=localhost;Port=5432;Database=opp-gameengine;Username=postgres;Password=postgres;",
+        "ConnectionStrings__Cache": "localhost:6379"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://localhost:5095"
+      "applicationUrl": "http://localhost:9091"
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",
