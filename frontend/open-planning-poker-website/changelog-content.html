@@ -1,4 +1,16 @@
-<div class="changelog-content"><h2>[3.11.0] — 2026-12-20</h2>
+<div class="changelog-content"><h2>[3.11.1] — 2026-12-22</h2>
+<p>A small fix for the Bitcrafta links and up-to-date setup docs.</p>
+<h3>Fixed</h3>
+<ul>
+<li>The <strong>Bitcrafta</strong> links in the website and the app open the page again; before, Bitcrafta&#39;s host answered them with an error</li>
+</ul>
+<h3>Developers</h3>
+<ul>
+<li>README and setup docs match the code. The backend starts with <code>docker compose up -d --build openplanningpoker.fusion.gateway</code>; <code>dotnet run</code> is for a single subgraph</li>
+<li><code>launchSettings.json</code>: Game Engine on 9091, User Management on 9090, the gateway on 10010; the subgraphs use PostgreSQL and Redis on <code>localhost</code></li>
+<li>Hot Chocolate packages updated to 16.8.3</li>
+</ul>
+<h2>[3.11.0] — 2026-12-20</h2>
 <p>Microsoft Teams and Slack integrations that do what the website says, the GitHub, Linear and Azure DevOps trackers switched on with each deploy, and a &quot;Powered by Bitcrafta&quot; link.</p>
 <h3>Added</h3>
 <ul>
