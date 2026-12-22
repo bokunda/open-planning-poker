@@ -3,13 +3,14 @@
     "http": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "http://localhost:5095/graphql",
+      "launchUrl": "http://localhost:9090/graphql",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "Authentication__Secret": "local-development-only-jwt-secret-not-for-production"
+        "Authentication__Secret": "local-development-only-jwt-secret-not-for-production",
+        "ConnectionStrings__Cache": "localhost:6379"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://localhost:5095"
+      "applicationUrl": "http://localhost:9090"
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",

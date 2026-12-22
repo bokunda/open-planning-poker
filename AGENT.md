@@ -1,7 +1,7 @@
 # Open Planning Poker — Agent Context
 
 ## Project Overview
-Open Planning Poker is a free, open-source agile estimation tool for Scrum teams. Microservices architecture with GraphQL Federation, Angular 19 frontend, .NET 9 backend.
+Open Planning Poker is a free, open-source agile estimation tool for Scrum teams. Microservices architecture with GraphQL Federation, Angular 22 frontend, .NET 10 backend.
 
 - **Website**: https://openplanningpoker.com
 - **App**: https://app.openplanningpoker.com
@@ -10,7 +10,7 @@ Open Planning Poker is a free, open-source agile estimation tool for Scrum teams
 
 ## Architecture
 
-### Backend Services (Docker, .NET 9)
+### Backend Services (Docker, .NET 10)
 | Service | Port | Purpose |
 |---------|------|---------|
 | Fusion Gateway (HotChocolate) | 10010 | GraphQL schema stitching, header propagation |
@@ -21,15 +21,15 @@ Open Planning Poker is a free, open-source agile estimation tool for Scrum teams
 ### Frontend
 | App | Port | Tech |
 |-----|------|------|
-| Web App | 4200/10000 (ext) / 4000 (container) | Angular 19, Apollo, Angular Material, SSR, PWA |
-| Website | 9010 | Tailwind CSS, Flowbite |
+| Web App | 4200/10000 (ext) / 4000 (container) | Angular 22, Apollo, Angular Material, SSR, PWA |
+| Website | 9010 | Tailwind CSS 4 |
 
 ### Infrastructure
 - PostgreSQL 15.5 (private server 91.99.28.247)
-- Redis 7 (private server)
+- Redis 8.8 (private server, password required)
 - Nginx reverse proxy with SSL (public server 162.55.213.9)
 - Monitoring: OpenTelemetry, Prometheus, Loki, Grafana
-- CI/CD: GitHub Actions (11 workflows)
+- CI/CD: GitHub Actions (15 workflows)
 
 ## Key Files & Paths
 
@@ -82,7 +82,7 @@ Open Planning Poker is a free, open-source agile estimation tool for Scrum teams
 - GA4: Website G-03VCK0K926, App G-DEXZ4JTESJ
 
 ## Known Limitations
-- .NET SDK 10 installed locally, projects target net9.0 — need .NET 9 runtime for `dotnet run`
+- All projects target net10.0; `dotnet run` works for a single subgraph only, the gateway needs the Docker DNS names in `gateway.far`
 - `gateway.far` must be recomposed after schema changes (use `backend/open-planning-poker-graphql-gateway/compose-gateway.sh` or `regenerate-gateway.sh`)
 - Fusion Gateway HTTPS port removed in local override (no dev cert in Docker)
 - CORS only localhost in appsettings (CI/CD overwrites)
@@ -130,7 +130,7 @@ npm start  # http://localhost:4200
 8. **Schema changes require gateway.far recomposition** — Run `compose-gateway.sh` (or `generate-schema.ps1`) then `docker compose build` + `up -d`.
 9. **takeUntilDestroyed context error (NG0203)** — Must inject `DestroyRef` and pass to `takeUntilDestroyed(this.destroyRef)` when used outside injection context (e.g., in paramMap subscription callbacks).
 10. **RedisValue ambiguity** — `JsonSerializer.Deserialize<T>(RedisValue)` is ambiguous; cast to `(string)value` explicitly.
-11. **Shared project is a NuGet package** — `OpenPlanningPoker.Shared` v1.0.1-preview1. Local changes to `backend/open-planning-poker-shared/` are **ignored by Docker**. Register services directly in the consuming project's `Program.cs` instead.
+11. **Shared project is a NuGet package** — `OpenPlanningPoker.Shared` 1.3.0. Local changes to `backend/open-planning-poker-shared/` are **ignored by Docker**. Register services directly in the consuming project's `Program.cs` instead.
 12. **Gateway regeneration workflow** — After schema/C# changes to GameEngine GraphQL types, run `compose-gateway.sh` (or `generate-schema.ps1`) for local Docker (`docker compose build` → `docker compose up -d --force-recreate`) and commit the updated `gateway.far`. The Deploy OPP Gateway workflow recomposes the same `backend/open-planning-poker-graphql-gateway/gateway.far` (the file the image copies) and fails if the composed schema lacks expected fields. Subgraph URLs inside it are Docker DNS names; do not point them at public URLs.
 13. **Nginx: `location ~*` blocks without `proxy_pass`** — These capture static asset requests but don't forward to containers. Remove them when proxying to Docker containers; use only `location /` with `proxy_pass`.
 14. **Nginx: use `127.0.0.1` not public IP** — Proxy to `127.0.0.1:PORT` for Docker containers on the same host. Public IP loops through external network.
@@ -202,7 +202,7 @@ npm start  # http://localhost:4200
 - Tokens are issued/validated with issuer + audience (`open-planning-poker`), registered locally in each service (`JwtAuthenticationExtensions`), not via the Shared NuGet
 - CI passes the DB password and the JWT secret as container env vars at `docker run`; they are no longer baked into images
 - Required GitHub secrets: `OPP_JWT_SECRET`, `POSTGRES_PASSWORD`
-- Redis has no password yet; it is reachable only via the private network (firewall). Adding `--requirepass` is planned
+- Redis requires a password (`REDIS_PASSWORD` secret, min. 32 letters and digits), set by the Deploy Redis workflow
 - Local dev: `launchSettings.json` and `docker-compose.override.yml` provide a local-only secret
 
 ### Multiple Voting Decks
@@ -265,7 +265,7 @@ npm start  # http://localhost:4200
 ### CI/CD Notes
 - **GitHub Actions**: `actions/checkout@v4.2.2`, `actions/setup-dotnet@v4.3.0` (Node 24 support)
 - **Lazy Redis connection**: `IConnectionMultiplexer` uses factory lambda to avoid connect during `schema export` in CI
-- **Angular 19 schema**: `serviceWorker` must be string path (`"ngsw-config.json"`), not boolean `true`
+- **Angular schema**: `serviceWorker` must be string path (`"ngsw-config.json"`), not boolean `true`
 - **Website Dockerfile fix**: Build script copies ALL assets (CSS, HTML, images, robots.txt, sitemap) to `dist/` before container packaging. Uses `cp` commands in `npm run build`.
 - **Nginx proxy**: Both website and app use `127.0.0.1` for Docker container proxy. No `location ~*` blocks — all traffic goes through `location /` with `proxy_pass`. Sitemap endpoint on app proxies to GameEngine on port 9091.
 

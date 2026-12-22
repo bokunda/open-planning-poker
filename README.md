@@ -4,9 +4,9 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![.NET](https://img.shields.io/badge/.NET-9.0-512bd4.svg)](https://dotnet.microsoft.com/)
-[![Angular](https://img.shields.io/badge/Angular-19.2-dd0031.svg)](https://angular.dev/)
-[![GraphQL](https://img.shields.io/badge/GraphQL-HotChocolate%2015-e10098.svg)](https://chillicream.com/)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512bd4.svg)](https://dotnet.microsoft.com/)
+[![Angular](https://img.shields.io/badge/Angular-22-dd0031.svg)](https://angular.dev/)
+[![GraphQL](https://img.shields.io/badge/GraphQL-HotChocolate%2016-e10098.svg)](https://chillicream.com/)
 
 **Open Planning Poker** is a free and open-source agile estimation tool for Scrum teams. Create game rooms, invite your team, estimate user stories collaboratively, and export results — all in real-time.
 
@@ -29,9 +29,10 @@
 - **Share the Recap** — A read-only recap link with a rich preview in Slack, Teams and email; confetti on consensus, room themes and emoji avatars
 - **Sprint Retros** — Write in silence, group, vote with dots and carry action items over to the next sprint, with the sprint's numbers on the board
 - **Public API and Webhooks** — Read a team's sessions and estimates with a token and get signed webhooks when tickets are estimated
+- **Activity Log** — Who revealed votes, edited tickets or changed options, for hosts, team owners and organization admins; votes are never logged
 - **Organizations** — Several team rooms of a company in one place, with every team's numbers side by side
 - **AI Assistant (optional)** — A clarity check, split ideas and a discussion summary; it never suggests a card
-- **Integrations** — Slack (/poker), a Microsoft Teams tab, Jira (import, save back, issue panel), GitHub, Linear and Azure DevOps
+- **Integrations** — Slack (/poker), a Microsoft Teams tab with a meeting side panel, Jira (import, save back, issue panel), GitHub, Linear and Azure DevOps
 - **No Registration Required** — Anonymous usernames, no passwords, no personal data
 - **English, Serbian and German** — The app follows the browser language and can be switched in the menu; the website, its guides and the changelog are translated too
 - **Installable App** — Install on mobile and desktop; opens offline with a friendly notice
@@ -75,13 +76,11 @@ cd open-planning-poker
 # Start infrastructure (PostgreSQL + Redis)
 docker compose up -d opp-db OpenPlanningPoker.Cache
 
-# Start backend services
-cd backend/open-planning-poker-game-engine/src/OpenPlanningPoker.GameEngine.GraphQL && dotnet run  # Terminal 1 — Game Engine :9091
-cd backend/open-planning-poker-user-management/src/OpenPlanningPoker.UserManagement.GraphQL && dotnet run  # Terminal 2 — User Mgmt :9090
-cd backend/open-planning-poker-graphql-gateway && dotnet run      # Terminal 3 — Fusion Gateway :10010
+# Build and start the backend: Game Engine :9091, User Management :9090, Fusion Gateway :10010
+docker compose up -d --build openplanningpoker.fusion.gateway
 
-# Start frontend
-cd frontend/open-planning-poker-web-app && npm install && npm start   # Angular dev server :4200
+# Start the frontend (Node.js 24.15+): Angular dev server :4200
+cd frontend/open-planning-poker-web-app && npm install --legacy-peer-deps && npm start
 ```
 
 Full setup guide: [docs/setup-and-development.md](docs/setup-and-development.md)
@@ -100,11 +99,13 @@ Full setup guide: [docs/setup-and-development.md](docs/setup-and-development.md)
 
 | Layer | Technology |
 |-------|-----------|
-| **Frontend** | Angular 21, TypeScript, Angular Material, Apollo Client, SCSS |
-| **Backend** | .NET 10, HotChocolate GraphQL, MediatR, Entity Framework Core |
-| **Gateway** | HotChocolate Fusion |
+| **Frontend** | Angular 22 (SSR, PWA), TypeScript 6, Angular Material, Apollo Client, SCSS |
+| **Website** | Static HTML, Tailwind CSS 4 |
+| **Backend** | .NET 10, HotChocolate 16 GraphQL, MediatR, Entity Framework Core |
+| **Gateway** | HotChocolate Fusion v2 |
 | **Database** | PostgreSQL 15.5 |
-| **Cache** | Redis 7 |
+| **Cache** | Redis 8.8 |
+| **Testing** | xUnit, Testcontainers, Vitest, Playwright, Lighthouse CI |
 | **Monitoring** | OpenTelemetry, Prometheus, Loki, Grafana |
 | **Infrastructure** | Docker, Nginx, GitHub Actions, Let's Encrypt |
 | **Shared** | OpenPlanningPoker.Shared NuGet package |
