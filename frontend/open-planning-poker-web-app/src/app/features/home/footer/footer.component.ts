@@ -25,7 +25,10 @@ export class FooterComponent {
   readonly websiteUrl = OPP_WEBSITE_URL;
   readonly support = OPP_SUPPORT;
   readonly currentYear = new Date().getFullYear();
-  /** "Powered by Bitcrafta" links to Bitcrafta's case study; the query tells Bitcrafta's analytics where the visit came from. */
+  /**
+   * "Powered by Bitcrafta" links to Bitcrafta's case study; the query tells Bitcrafta's analytics where the visit came from.
+   * The link needs rel="noreferrer": Bitcrafta's host answers 403 to any Referer that contains "poker".
+   */
   readonly bitcraftaUtm = '?utm_source=openplanningpoker&utm_medium=referral&utm_campaign=powered_by_app';
 
   get isDark(): boolean {
