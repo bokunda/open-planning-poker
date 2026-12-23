@@ -6,6 +6,16 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.0.0/), a verzije
 
 ## [Neobjavljeno]
 
+## [3.11.3] — 2026-12-23
+
+Uvoz iz Azure DevOps-a za projekte sa Basic procesom.
+
+### Ispravljeno
+- **Azure DevOps**: projekti sa **Basic** procesom prikazuju svoje Issue stavke; ranije je uvoz uvek javljao da nema tiketa. Pronalaze se i prilagođeni tipovi stavki backloga
+
+### Za programere
+- Dokumentacija integracija navodi koje stavke vraća podrazumevani Azure DevOps upit i da se povezati može samo poslovnim ili školskim nalogom
+
 ## [3.11.2] — 2026-12-23
 
 Svi izvori za uvoz na prvi pogled i pouzdanije povezivanje sa Azure DevOps-om.

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.11.3] — 2026-12-23
+
+Azure DevOps import for projects on the Basic process.
+
+### Fixed
+- **Azure DevOps**: projects on the **Basic** process list their Issues; before, the import always said "No issues found". Custom backlog item types are found too
+
+### Developers
+- The integration docs say which work items the default Azure DevOps query returns, and that only work or school accounts can connect
+
 ## [3.11.2] — 2026-12-23
 
 Every import source at a glance, and a more forgiving Azure DevOps connection.
