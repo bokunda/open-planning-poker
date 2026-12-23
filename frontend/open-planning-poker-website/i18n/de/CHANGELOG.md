@@ -6,6 +6,18 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 
 ## [Unveröffentlicht]
 
+## [3.11.2] — 2026-12-23
+
+Alle Importquellen auf einen Blick und eine robustere Verbindung zu Azure DevOps.
+
+### Behoben
+- Der Dialog **Tickets importieren** zeigt alle sechs Quellen auf einmal; GitHub, Linear und Azure DevOps sind nicht mehr hinter seitlichem Scrollen versteckt
+- Die Namen der Quellen sind besser lesbar, im hellen und im dunklen Design
+- **Azure DevOps**: Wenn eine Organisation den Zugriff verweigert, werden die Projekte der anderen Organisationen weiterhin angezeigt
+
+### Für Entwickler
+- Fehlgeschlagene Aufrufe an GitHub, Linear und Azure DevOps werden mit Host und Status protokolliert, nie mit dem Token
+
 ## [3.11.1] — 2026-12-22
 
 Eine kleine Korrektur der Bitcrafta-Links und eine aktuelle Einrichtungsanleitung.
