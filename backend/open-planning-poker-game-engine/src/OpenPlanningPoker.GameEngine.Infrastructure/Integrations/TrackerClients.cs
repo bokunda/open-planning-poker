@@ -1,9 +1,11 @@
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OpenPlanningPoker.GameEngine.Application.Features.Integrations.Trackers;
 
@@ -276,7 +278,7 @@ public sealed class LinearTrackerClient(HttpClient http, IOptions<LinearOptions>
 /// Azure DevOps Boards (OPP-132): projects of every organization the user belongs to; work items from a WIQL query
 /// or an iteration path; the estimate goes to Story Points, Effort or Size, whichever the work item type has.
 /// </summary>
-public sealed partial class AzureDevOpsTrackerClient(HttpClient http, IOptions<AzureDevOpsOptions> options) : TrackerClientBase(http), ITrackerClient
+public sealed partial class AzureDevOpsTrackerClient(HttpClient http, IOptions<AzureDevOpsOptions> options, ILogger<AzureDevOpsTrackerClient> logger) : TrackerClientBase(http), ITrackerClient
 {
     private const string Scope = "499b84ac-1321-427f-aa17-267ca6975798/user_impersonation offline_access";
     private const string Version = "api-version=7.1";
@@ -332,11 +334,25 @@ public sealed partial class AzureDevOpsTrackerClient(HttpClient http, IOptions<A
         var accounts = await SendAsync(Request(HttpMethod.Get,
             $"https://app.vssps.visualstudio.com/_apis/accounts?memberId={Text(me, "id")}&{Version}", accessToken), cancellationToken);
         var sources = new List<TrackerSource>();
+        var answered = false;
+        Exception? failure = null;
         foreach (var org in accounts.GetProperty("value").EnumerateArray().Select(a => Text(a, "accountName")).Take(10))
         {
-            var projects = await SendAsync(Request(HttpMethod.Get, $"https://dev.azure.com/{org}/_apis/projects?{Version}", accessToken), cancellationToken);
-            sources.AddRange(projects.GetProperty("value").EnumerateArray().Select(p => new TrackerSource($"{org}/{Text(p, "name")}", $"{org} / {Text(p, "name")}")));
+            try
+            {
+                var projects = await SendAsync(Request(HttpMethod.Get, $"https://dev.azure.com/{org}/_apis/projects?{Version}", accessToken), cancellationToken);
+                sources.AddRange(projects.GetProperty("value").EnumerateArray().Select(p => new TrackerSource($"{org}/{Text(p, "name")}", $"{org} / {Text(p, "name")}")));
+                answered = true;
+            }
+            catch (Exception exception) when (exception is TrackerApiException or HttpRequestException or JsonException)
+            {
+                // One organization can refuse the app (its policies, or it is still being set up); the others stay usable.
+                logger.LogWarning("Azure DevOps organization {Organization} skipped: {ErrorType}: {ErrorMessage}", org, exception.GetType().Name, exception.Message);
+                failure = exception;
+            }
         }
+
+        if (!answered && failure is not null) ExceptionDispatchInfo.Throw(failure);
         return sources;
     }
 

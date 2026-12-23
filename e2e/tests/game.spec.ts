@@ -109,3 +109,32 @@ test.describe('A planning session', () => {
     await expectNoA11yViolations(page);
   });
 });
+
+test.describe('The import dialog', () => {
+  // The service worker sends the requests itself, past page.route.
+  test.use({ serviceWorkers: 'block' });
+
+  for (const [width, colorScheme] of [[1280, 'light'], [360, 'dark']] as const) {
+    test(`every import source is visible without scrolling at ${width}px (${colorScheme})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme });
+      // The test backend has no tracker secrets: switch the trackers on in its answer.
+      await page.route('**/graphql', async (route) => {
+        if (!/\btrackers\s*\{/.test(route.request().postData() ?? '')) return route.fallback();
+        const response = await route.fetch();
+        const json = await response.json();
+        for (const tracker of json.data.trackers) tracker.enabled = true;
+        await route.fulfill({ response, json });
+      });
+      await createGame(page);
+      await page.getByRole('button', { name: /Import/ }).first().click();
+      const dialog = page.getByRole('dialog');
+      for (const name of ['Paste a list', 'Upload a file', 'From Jira', 'From GitHub', 'From Linear', 'From Azure DevOps']) {
+        await expect(dialog.getByRole('tab', { name })).toBeInViewport({ ratio: 1 });
+      }
+      await dialog.getByRole('tab', { name: 'From Azure DevOps' }).click();
+      await expect(dialog.getByRole('button', { name: 'Connect Azure DevOps' })).toBeVisible();
+      await expectNoA11yViolations(page);
+    });
+  }
+});
