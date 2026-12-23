@@ -122,9 +122,10 @@
 </ol>
 <figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning-Poker-Raum beim Schätzen von Azure-DevOps-Work-Items" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
 
-<h2>Unterstützt Agile-, Scrum- und CMMI-Prozessvorlagen</h2>
+<h2>Unterstützt Basic-, Agile-, Scrum- und CMMI-Prozessvorlagen</h2>
 <p>Je nach Azure-Boards-Prozess heißt das Schätzfeld anders. Open Planning Poker prüft die Felder des Work-Item-Typs automatisch und beschreibt das vorhandene Standardfeld:</p>
 <ul>
+  <li><strong>Basic-Prozess:</strong> <code>Effort</code> (Issues).</li>
   <li><strong>Agile-Prozess:</strong> <code>Story Points</code> (User Stories und Bugs).</li>
   <li><strong>Scrum-Prozess:</strong> <code>Effort</code> (Product Backlog Items und Bugs).</li>
   <li><strong>CMMI-Prozess:</strong> <code>Size</code> (Requirements).</li>
@@ -132,7 +133,7 @@
 
 <h2>Drei Filterwege: Offen, Iterationspfad oder WIQL</h2>
 <ul>
-  <li><strong>Leerer Filter:</strong> Lädt offene <code>User Story</code>-, <code>Product Backlog Item</code>-, <code>Requirement</code>- und <code>Bug</code>-Einträge (außer <code>Done</code>, <code>Closed</code>, <code>Removed</code>).</li>
+  <li><strong>Leerer Filter:</strong> Lädt offene Backlog-Einträge (<code>User Story</code>, <code>Product Backlog Item</code>, <code>Requirement</code> oder <code>Issue</code> im Basic-Prozess) und <code>Bug</code>-Einträge (außer <code>Done</code>, <code>Closed</code>, <code>Removed</code>).</li>
   <li><strong>Iterationspfad:</strong> Gib z. B. <code>MeinProjekt\Sprint 14</code> ein, sortiert nach <code>BacklogPriority</code>.</li>
   <li><strong>Eigene WIQL-Abfrage:</strong> Beginne mit <code>SELECT</code> für beliebige WIQL-Filter:</li>
 </ul>

@@ -24,6 +24,15 @@ public class AzureDevOpsSourcesTests
         await Assert.ThrowsAsync<TrackerApiException>(() => Client(refused: ["closed", "open"]).GetSourcesAsync("token", default));
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("Shop\\Sprint 4")]
+    public void TheDefaultQuery_FindsTheBacklogItemsOfEveryProcess(string filter)
+    {
+        // The Basic process calls them "Issue", so a fixed list of type names missed them.
+        Assert.Contains("[System.WorkItemType] IN GROUP 'Microsoft.RequirementCategory'", AzureDevOpsTrackerClient.BuildWiql(filter));
+    }
+
     private static AzureDevOpsTrackerClient Client(string[] refused) => new(
         new HttpClient(new FakeAzure(refused)), Options.Create(new AzureDevOpsOptions()), NullLogger<AzureDevOpsTrackerClient>.Instance);
 

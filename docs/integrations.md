@@ -46,7 +46,9 @@ appears only when its secrets are set. The callback URL is `https://app.openplan
 - **Azure DevOps**: register an app in Microsoft Entra ID (multi-tenant, web redirect
   `…/integrations/tracker/azure-devops/callback`) with the delegated Azure DevOps permission `user_impersonation`, and
   create a client secret. Work items come from a project, filtered by an iteration path or a WIQL query. The estimate
-  goes to Story Points, Effort or Size, whichever the work item type has.
+  goes to Story Points, Effort or Size, whichever the work item type has. Without a query, open items of the
+  requirement category (User Story, Product Backlog Item, Requirement, or Issue in the Basic process) and bugs are
+  listed; epics and tasks need a WIQL query. People can connect only with a work or school account.
 
 ## Slack
 

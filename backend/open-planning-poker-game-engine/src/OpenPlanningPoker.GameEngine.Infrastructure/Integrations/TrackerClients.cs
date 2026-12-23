@@ -404,7 +404,9 @@ public sealed partial class AzureDevOpsTrackerClient(HttpClient http, IOptions<A
         if (q.StartsWith("SELECT", StringComparison.OrdinalIgnoreCase)) return q;
         const string open = "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project " +
             "AND [System.State] NOT IN ('Done', 'Closed', 'Removed') " +
-            "AND [System.WorkItemType] IN ('User Story', 'Product Backlog Item', 'Requirement', 'Bug')";
+            // The category holds the backlog type of every process: User Story, Product Backlog Item, Requirement,
+            // Issue in Basic, and custom types. Bugs belong to it only in some processes.
+            "AND ([System.WorkItemType] IN GROUP 'Microsoft.RequirementCategory' OR [System.WorkItemType] = 'Bug')";
         return q.Length == 0
             ? $"{open} ORDER BY [System.ChangedDate] DESC"
             : $"{open} AND [System.IterationPath] UNDER '{q.Replace("'", "''")}' ORDER BY [Microsoft.VSTS.Common.BacklogPriority]";

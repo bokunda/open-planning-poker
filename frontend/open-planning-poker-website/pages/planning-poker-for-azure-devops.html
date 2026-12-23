@@ -122,9 +122,10 @@
 </ol>
 <figure class="not-prose my-8"><img src="/images/app-room-light-800.webp" srcset="/images/app-room-light-480.webp 480w, /images/app-room-light-800.webp 800w, /images/app-room-light-1200.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Planning poker room estimating Azure DevOps work items" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"></figure>
 
-<h2>Works with Agile, Scrum and CMMI process templates</h2>
+<h2>Works with Basic, Agile, Scrum and CMMI process templates</h2>
 <p>Different Azure Boards process templates name their estimation fields differently. Before saving, Open Planning Poker inspects the work item type's schema and writes to whichever standard scheduling field exists:</p>
 <ul>
+  <li><strong>Basic process:</strong> <code>Microsoft.VSTS.Scheduling.Effort</code> (Effort on Issues).</li>
   <li><strong>Agile process:</strong> <code>Microsoft.VSTS.Scheduling.StoryPoints</code> (Story Points on User Stories and Bugs).</li>
   <li><strong>Scrum process:</strong> <code>Microsoft.VSTS.Scheduling.Effort</code> (Effort on Product Backlog Items and Bugs).</li>
   <li><strong>CMMI process:</strong> <code>Microsoft.VSTS.Scheduling.Size</code> (Size on Requirements).</li>
@@ -132,7 +133,7 @@
 
 <h2>Three ways to filter work items (Iteration Path &amp; WIQL)</h2>
 <ul>
-  <li><strong>Leave the filter empty:</strong> Imports open <code>User Story</code>, <code>Product Backlog Item</code>, <code>Requirement</code> and <code>Bug</code> items not in <code>Done</code>, <code>Closed</code> or <code>Removed</code>, newest changes first.</li>
+  <li><strong>Leave the filter empty:</strong> Imports open backlog items (<code>User Story</code>, <code>Product Backlog Item</code>, <code>Requirement</code>, or <code>Issue</code> in the Basic process) and <code>Bug</code> items not in <code>Done</code>, <code>Closed</code> or <code>Removed</code>, newest changes first.</li>
   <li><strong>Enter an Iteration Path:</strong> Type e.g. <code>MyProject\Sprint 14</code> to load open items under that iteration ordered by <code>BacklogPriority</code>.</li>
   <li><strong>Run a custom WIQL query:</strong> Start the filter with <code>SELECT</code> to execute any Work Item Query Language statement (up to 200 items):</li>
 </ul>
