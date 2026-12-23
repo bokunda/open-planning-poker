@@ -1,7 +1,7 @@
 <h2 mat-dialog-title>{{ 'import.title' | transloco }}</h2>
 
 <mat-dialog-content>
-  <mat-tab-group [(selectedIndex)]="activeTab" animationDuration="200ms">
+  <mat-tab-group class="import-sources" [(selectedIndex)]="activeTab" animationDuration="200ms" disablePagination>
     <!-- Tab 1: Bulk Paste -->
     <mat-tab [label]="'import.pasteTab' | transloco">
       <div class="import-tab-content">

@@ -8,6 +8,63 @@ mat-dialog-content {
   padding-top: var(--opp-space-2) !important;
 }
 
+/* ── Sources ──
+   Six tabs do not fit in one row, so they wrap into a grid instead of scrolling sideways. */
+:host ::ng-deep .import-sources > .mat-mdc-tab-header {
+  .mat-mdc-tab-label-container {
+    border-bottom: 0;
+  }
+
+  .mat-mdc-tab-labels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--opp-space-2);
+  }
+
+  .mat-mdc-tab {
+    min-width: 0;
+    height: auto;
+    min-height: 44px;
+    padding: var(--opp-space-1) var(--opp-space-2);
+    border: 1px solid var(--opp-border);
+    border-radius: var(--opp-radius-md);
+    overflow: hidden;
+  }
+
+  .mat-mdc-tab.mdc-tab--active {
+    border-color: var(--opp-primary);
+    background: var(--opp-primary-50);
+  }
+
+  .mat-mdc-tab:focus-visible {
+    outline: 2px solid var(--opp-primary);
+    outline-offset: -2px;
+  }
+
+  .mdc-tab__text-label {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: normal;
+    color: var(--opp-text);
+  }
+
+  .mdc-tab--active .mdc-tab__text-label {
+    color: var(--opp-primary-600);
+  }
+
+  /* The border marks the selected source; the underline belongs to a single row. */
+  .mdc-tab-indicator {
+    display: none;
+  }
+
+  @media (max-width: 500px) {
+    .mat-mdc-tab-labels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
 .import-tab-content {
   padding: var(--opp-space-4) 0;
 }

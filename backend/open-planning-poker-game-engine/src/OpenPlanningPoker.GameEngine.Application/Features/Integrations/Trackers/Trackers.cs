@@ -106,7 +106,8 @@ public sealed class TrackerService(
     ITicketRepository tickets,
     IVoteRepository votes,
     IUnitOfWork unitOfWork,
-    IAuditLog auditLog)
+    IAuditLog auditLog,
+    ILogger<TrackerService> logger)
 {
     public const int MaxImport = 100;
     private static readonly TimeSpan StateLifetime = TimeSpan.FromMinutes(15);
@@ -292,6 +293,8 @@ public sealed class TrackerService(
         }
         catch (Exception exception) when (exception is TrackerApiException or HttpRequestException or JsonException or TaskCanceledException)
         {
+            // The message names the host and the status, never the token.
+            logger.LogWarning("Tracker {Provider} failed: {ErrorType}: {ErrorMessage}", client.Provider, exception.GetType().Name, exception.Message);
             return TrackerErrors.Failed;
         }
     }
