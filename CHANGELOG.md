@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.11.2] — 2026-12-23
+
+Every import source at a glance, and a more forgiving Azure DevOps connection.
+
+### Fixed
+- The **Import tickets** dialog shows all six sources at once; GitHub, Linear and Azure DevOps are no longer hidden behind a sideways scroll
+- The names of the sources are easier to read, in the light and the dark theme
+- **Azure DevOps**: when one organization refuses access, the projects of your other organizations are still listed
+
+### Developers
+- Failed GitHub, Linear and Azure DevOps calls are logged with the host and status, never the token
+
 ## [3.11.1] — 2026-12-22
 
 A small fix for the Bitcrafta links and up-to-date setup docs.

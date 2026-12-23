@@ -6,6 +6,18 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.0.0/), a verzije
 
 ## [Neobjavljeno]
 
+## [3.11.2] — 2026-12-23
+
+Svi izvori za uvoz na prvi pogled i pouzdanije povezivanje sa Azure DevOps-om.
+
+### Ispravljeno
+- Dijalog **Uvoz tiketa** prikazuje svih šest izvora odjednom; GitHub, Linear i Azure DevOps više nisu sakriveni iza bočnog skrolovanja
+- Nazivi izvora se lakše čitaju, u svetloj i tamnoj temi
+- **Azure DevOps**: kad jedna organizacija odbije pristup, projekti iz ostalih organizacija se i dalje prikazuju
+
+### Za programere
+- Neuspeli pozivi ka GitHub-u, Linear-u i Azure DevOps-u upisuju se u log sa hostom i statusom, nikad sa tokenom
+
 ## [3.11.1] — 2026-12-22
 
 Mala ispravka Bitcrafta linkova i ažurirana uputstva za pokretanje.
