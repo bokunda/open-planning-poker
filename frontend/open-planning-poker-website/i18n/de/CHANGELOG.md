@@ -6,6 +6,16 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 
 ## [Unveröffentlicht]
 
+## [3.11.3] — 2026-12-23
+
+Azure-DevOps-Import für Projekte mit dem Basic-Prozess.
+
+### Behoben
+- **Azure DevOps**: Projekte mit dem **Basic**-Prozess zeigen ihre Issues an; vorher meldete der Import immer, dass es keine Tickets gibt. Auch eigene Backlog-Typen werden gefunden
+
+### Für Entwickler
+- Die Integrationsdokumentation nennt die Einträge, die die Standardabfrage für Azure DevOps liefert, und dass sich nur Geschäfts-, Schul- oder Unikonten verbinden können
+
 ## [3.11.2] — 2026-12-23
 
 Alle Importquellen auf einen Blick und eine robustere Verbindung zu Azure DevOps.
