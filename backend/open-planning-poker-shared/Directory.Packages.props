@@ -4,11 +4,11 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="HotChocolate" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate" Version="16.8.3" />
     <PackageVersion Include="HotChocolate.Abstractions" Version="16.8.3" />
-    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.2" />
-    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.8.2" />
-    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.3" />
+    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.8.3" />
+    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.8.3" />
     <PackageVersion Include="HotChocolate.Diagnostics" Version="16.8.2" />
     <PackageVersion Include="HotChocolate.Execution.Abstractions" Version="16.8.3" />
     <PackageVersion Include="HotChocolate.Subscriptions.Redis" Version="16.8.2" />

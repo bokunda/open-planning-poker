@@ -12,11 +12,11 @@
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.AspNetCore" Version="11.3.1" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
-    <PackageVersion Include="HotChocolate" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate" Version="16.8.3" />
     <PackageVersion Include="HotChocolate.Abstractions" Version="16.8.3" />
-    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.2" />
-    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.8.2" />
-    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.8.2" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.3" />
+    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.8.3" />
+    <PackageVersion Include="HotChocolate.AspNetCore.CommandLine" Version="16.8.3" />
     <PackageVersion Include="HotChocolate.Diagnostics" Version="16.8.2" />
     <PackageVersion Include="HotChocolate.Execution.Abstractions" Version="16.8.3" />
     <PackageVersion Include="HotChocolate.Subscriptions.Redis" Version="16.8.3" />
